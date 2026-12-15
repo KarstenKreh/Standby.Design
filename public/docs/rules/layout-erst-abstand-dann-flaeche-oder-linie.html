@@ -197,7 +197,7 @@
     <h1>Erst Abstand, dann Fläche oder Linie</h1>
     <dl class="rule-meta"><div><dt>Geltung</dt><dd>universal · web, react-native</dd></div><div><dt>Korridor</dt><dd>Abstand zwischen Einträgen mindestens doppelter Durchschuss</dd></div><div><dt>Vorgabe</dt><dd>1rem bei Fließtext 14px, Zeilenhöhe 1.5</dd></div></dl>
 
-<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Gruppiere über Abstand: Was zusammengehört, steht dichter beieinander als zu allem anderen. Reicht der Abstand nicht, entscheidet die Größe der Gruppe. Einträge einer Liste trennt eine feine Linie, große Bereiche trennt ein Wechsel der Fläche. Eine kräftige Linie ist ein Signal und bleibt dem vorbehalten, was hervorgehoben werden soll.</p>
+<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Gruppiere über Abstand: Was zusammengehört, steht dichter beieinander als zu allem anderen. Reicht der Abstand nicht, entscheidet die Größe der Gruppe. Einträge einer Liste trennt eine feine Linie, große Bereiche trennt ein Wechsel der Fläche. Eine kräftige Linie ist ein Signal und bleibt dem vorbehalten, was hervorgehoben werden soll. Gleiche Beziehung, gleicher Abstand: Gleichrangige Elemente stehen gleich weit auseinander, und ein Element, das für einen ganzen Block gilt, steht nicht dichter an dessen letztem Teil als die Teile untereinander.</p>
 </aside>
 <h2>Begriffe</h2>
 <ul>
@@ -238,6 +238,10 @@
 <td>hart</td>
 </tr>
 <tr>
+<td>Gleichrangige Elemente haben gleiche Abstände</td>
+<td>hart</td>
+</tr>
+<tr>
 <td>Die Stufe aus der Skala</td>
 <td>weich, Vorgabe die erste Stufe über dem Doppelten</td>
 </tr>
@@ -272,12 +276,16 @@
 <li>Alle Abstände in einer Ansicht sind gleich groß, und die Struktur entsteht nur aus Linien und Rahmen.</li>
 <li>Ein Formular trennt jedes einzelne Feld mit einer Linie, statt zusammengehörige Felder als Block zu setzen.</li>
 <li>Mehrzeilige Einträge einer Liste stehen so dicht wie ihre eigenen Zeilen.</li>
+<li>Gleichrangige Elemente einer Reihe, etwa Buttons oder Karten, haben verschieden große Abstände.</li>
+<li>Ein Button für die ganze Karte steht näher an der letzten Zeile als die Absätze der Karte zueinander.</li>
+<li>Ein Rahmen hat oben einen anderen Innenabstand als unten, ohne dass der Inhalt das verlangt.</li>
 <li>Jede Fläche auf der Seite hat eine sichtbare Umrandung.</li>
 <li>Jeder Eintrag einer Liste steht auf einer eigenen getönten Fläche.</li>
 <li>Die kräftige Stärke kommt so oft vor, dass sie nichts mehr hervorhebt.</li>
 <li>Eine Linie trennt Dinge, die schon durch Abstand getrennt sind.</li>
 <li>Eine Linie wird pro Stelle als Hex- oder Grauwert gesetzt.</li>
 <li>Es gibt drei oder vier Linienstärken, und niemand kann sagen, wann welche gilt.</li>
+<li>Rahmen derselben Rolle haben in einer Ansicht verschiedene Stärken oder Farben.</li>
 </ul>
 <h2>Richtig / falsch</h2>
 <pre><code>        RICHTIG                             FALSCH

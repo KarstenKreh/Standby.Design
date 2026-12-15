@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rot ist nicht ein Rot — Design Rules — standby.design</title>
+  <title>Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus — Design Rules — standby.design</title>
   <meta name="description" content="Dieselbe Bedeutung braucht verschiedene Werte, je nachdem worauf sie landet. Ein Wert kann nicht Text und Fläche zugleich sein." />
-  <link rel="canonical" href="https://standby.design/docs/rules/zustand-rot-ist-nicht-ein-rot" />
+  <link rel="canonical" href="https://standby.design/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus" />
   <link rel="alternate" type="text/markdown" href="https://standby.design/docs/rules.md" title="Design Rules (Markdown)" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Rot ist nicht ein Rot — Design Rules — standby.design" />
+  <meta property="og:title" content="Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus — Design Rules — standby.design" />
   <meta property="og:description" content="Dieselbe Bedeutung braucht verschiedene Werte, je nachdem worauf sie landet. Ein Wert kann nicht Text und Fläche zugleich sein." />
-  <meta property="og:url" content="https://standby.design/docs/rules/zustand-rot-ist-nicht-ein-rot" />
+  <meta property="og:url" content="https://standby.design/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus" />
   <meta property="og:site_name" content="standby.design" />
   <meta property="og:image" content="https://standby.design/og-image?tool=github" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -194,10 +194,10 @@
     <a class="back" href="/docs/rules">&larr; Design Rules</a>
 
     <p class="eyebrow">Zustand</p>
-    <h1>Rot ist nicht ein Rot</h1>
+    <h1>Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus</h1>
     <dl class="rule-meta"><div><dt>Geltung</dt><dd>universal · web, react-native</dd></div></dl>
 
-<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Lege für jede Zustandsbedeutung (Fehler, Warnung, Erfolg, Hinweis) mehrere Werte fest, nicht einen. Welcher gilt, entscheidet der Untergrund, auf dem die Farbe landet.</p>
+<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Lege für jede Zustandsbedeutung (Fehler, Warnung, Erfolg, Hinweis) mehrere Werte fest, nicht einen. Welcher gilt, entscheidet der Untergrund, auf dem die Farbe landet. Fläche, Rand, Icon und Text eines Hinweises kommen aus derselben Zustandsfamilie.</p>
 </aside>
 <h2>Warum</h2>
 <p>Nimm ein einziges Rot und lass es drei Aufgaben erledigen:</p>
@@ -243,6 +243,8 @@
 <li>Ein voll eingefärbter Knopf hat weißen Text statt der zugehörigen Gegenfarbe.</li>
 <li>Dieselbe Zustandsfarbe steht einmal als Fläche und einmal als Fließtext, und der Text ist schwer zu lesen.</li>
 <li>Ein Zustand ist in einer Erscheinung gut lesbar und in der anderen nicht.</li>
+<li>Ein Warn-Icon steht auf neutraler Fläche, etwa Gelb auf Grau.</li>
+<li>Im Fehlerhinweis steht ein Teil in einer anderen Zustandsfarbe, etwa ein bläuliches Icon auf Rot.</li>
 </ul>
 <h2>Zustandsfarben neben Markenfarben</h2>
 <p><strong>Empfehlung, keine Vorschrift:</strong> Grün und Rot möglichst nicht auch als Marken- oder Strukturfarbe einsetzen. Sonst kann der Nutzer nicht mehr unterscheiden, ob eine grüne Fläche etwas bedeutet oder nur zur Marke gehört. Hat er das einmal falsch gelernt, übersieht er später die Fläche, die wirklich etwas bedeutet.</p>

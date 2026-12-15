@@ -53,5 +53,5 @@ Deckkraft auf einer **Ebene** ist etwas anderes als Deckkraft auf einer Farbe: e
 
 ## Verwandt
 
-- [[Zustand - Rot ist nicht ein Rot]]
+- [[Zustand - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus]]
 - [[Farbe - Werte kommen aus Tokens, nie aus der Hand]]

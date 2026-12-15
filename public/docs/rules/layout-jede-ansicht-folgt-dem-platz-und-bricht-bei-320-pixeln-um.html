@@ -197,7 +197,7 @@
     <h1>Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um</h1>
     <dl class="rule-meta"><div><dt>Geltung</dt><dd>universal · web, react-native</dd></div></dl>
 
-<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Entscheide das Layout nach dem verfügbaren Platz, nie nach Gerätetyp oder Ausrichtung, und sperr die Ausrichtung nicht. Bau jede Ansicht so, dass der Inhalt bei 320 CSS-Pixeln umbricht, ohne waagerechtes Scrollen. Nichts wird abgeschnitten, nichts überlappt, und Text und Bedienelemente halten Abstand zu den Rändern des Geräts.</p>
+<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Entscheide das Layout nach dem verfügbaren Platz, nie nach Gerätetyp oder Ausrichtung, und sperr die Ausrichtung nicht. Bau jede Ansicht so, dass der Inhalt bei 320 CSS-Pixeln umbricht, ohne waagerechtes Scrollen. Nichts wird abgeschnitten, nichts überlappt, und Text und Bedienelemente halten Abstand zu den Rändern des Geräts und zu eigenen fixierten Leisten.</p>
 </aside>
 <h2>Warum</h2>
 <p>Die 320 kommen nicht vom kleinsten Telefon. Sie kommen aus <strong>WCAG 2.1, Erfolgskriterium 1.4.10 Reflow</strong>, Stufe AA, und die Rechnung dahinter ist: 1280 Pixel bei 400 Prozent Vergrößerung ergeben ein Sichtfenster von 320 Pixeln.</p>
@@ -255,6 +255,9 @@
 <li>Beim Vergrößern auf 400 Prozent am Desktop bricht die Ansicht auseinander, obwohl sie am Telefon in Ordnung aussieht.</li>
 <li>Eine fixierte Leiste unten sitzt auf dem Home-Strich oder der Navigationsleiste des Systems, oder ein Titel oben liegt unter der Statusleiste.</li>
 <li><code>viewport-fit=cover</code> ohne <code>env(safe-area-inset-*)</code>.</li>
+<li>Inhalt liegt dauerhaft unter einer fixierten Leiste, weil darunter Platz in ihrer Höhe fehlt.</li>
+<li>Logo oder Titel verschwindet unter einem fixierten Kopf.</li>
+<li>Eine fixierte Leiste zeigt eine Trennlinie, obwohl kein Inhalt darunter läuft.</li>
 <li>Layout hängt an <code>navigator.userAgent</code>, <code>isMobile</code> oder <code>Platform.isPad</code>.</li>
 <li>Media Query auf <code>orientation</code>, die Inhalt ausblendet.</li>
 <li><code>screen.orientation.lock()</code>.</li>

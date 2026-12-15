@@ -543,7 +543,7 @@ Eine Regel zählt in jeder Prüfart, in der sie mindestens ein Merkmal hat, desh
 | Eine Bedeutung, überall gleich | Zustand | Ein fehlender Wert wird zu null gemacht und dann eingefärbt. | Visuell | review-checklist |
 | Eine Bedeutung, überall gleich | Zustand | Ein Feld ohne Daten ist grün, weil „kein Problem gemeldet" als gut gewertet wird. | Visuell | review-checklist |
 | Eine Bedeutung, überall gleich | Zustand | Eine Kennzahl zeigt einen Strich und trotzdem einen farbigen Rand oder ein farbiges Badge. | Visuell | review-checklist |
-| Rot ist nicht ein Rot | Zustand | Ein Badge wird aus der Grundfarbe mit Deckkraft und derselben Grundfarbe als Text gebaut. | Lint | standby/no-opacity-on-semantic-colors |
-| Rot ist nicht ein Rot | Zustand | Ein voll eingefärbter Knopf hat weißen Text statt der zugehörigen Gegenfarbe. | Lint | neu: no-text-white-on-fill |
-| Rot ist nicht ein Rot | Zustand | Dieselbe Zustandsfarbe steht einmal als Fläche und einmal als Fließtext, und beim Text muss man die Augen zusammenkneifen. | DOM | axe |
-| Rot ist nicht ein Rot | Zustand | Ein Zustand ist in einer Erscheinung gut lesbar und in der anderen nicht. | DOM | axe |
+| Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus | Zustand | Ein Badge wird aus der Grundfarbe mit Deckkraft und derselben Grundfarbe als Text gebaut. | Lint | standby/no-opacity-on-semantic-colors |
+| Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus | Zustand | Ein voll eingefärbter Knopf hat weißen Text statt der zugehörigen Gegenfarbe. | Lint | neu: no-text-white-on-fill |
+| Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus | Zustand | Dieselbe Zustandsfarbe steht einmal als Fläche und einmal als Fließtext, und beim Text muss man die Augen zusammenkneifen. | DOM | axe |
+| Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus | Zustand | Ein Zustand ist in einer Erscheinung gut lesbar und in der anderen nicht. | DOM | axe |

@@ -19,7 +19,7 @@ tags:
 # Erst Abstand, dann Fläche oder Linie
 
 > [!TIP] Regel
-> Gruppiere über Abstand: Was zusammengehört, steht dichter beieinander als zu allem anderen. Reicht der Abstand nicht, entscheidet die Größe der Gruppe. Einträge einer Liste trennt eine feine Linie, große Bereiche trennt ein Wechsel der Fläche. Eine kräftige Linie ist ein Signal und bleibt dem vorbehalten, was hervorgehoben werden soll.
+> Gruppiere über Abstand: Was zusammengehört, steht dichter beieinander als zu allem anderen. Reicht der Abstand nicht, entscheidet die Größe der Gruppe. Einträge einer Liste trennt eine feine Linie, große Bereiche trennt ein Wechsel der Fläche. Eine kräftige Linie ist ein Signal und bleibt dem vorbehalten, was hervorgehoben werden soll. Gleiche Beziehung, gleicher Abstand: Gleichrangige Elemente stehen gleich weit auseinander, und ein Element, das für einen ganzen Block gilt, steht nicht dichter an dessen letztem Teil als die Teile untereinander.
 
 ## Begriffe
 
@@ -59,6 +59,7 @@ Messbar wird das über den Durchschuss, also Zeilenhöhe minus Schriftgröße. B
 |---|---|
 | Abstand zwischen Einträgen größer als der Durchschuss innerhalb | hart |
 | Mindestens das Doppelte des Durchschusses | hart |
+| Gleichrangige Elemente haben gleiche Abstände | hart |
 | Die Stufe aus der Skala | weich, Vorgabe die erste Stufe über dem Doppelten |
 | Eine Linie ist ein Mittel unter mehreren, nicht die Voreinstellung | hart |
 | Gibt es mehrere Stärken, ist die feine der Alltag | hart |
@@ -73,12 +74,16 @@ Messbar wird das über den Durchschuss, also Zeilenhöhe minus Schriftgröße. B
 - Alle Abstände in einer Ansicht sind gleich groß, und die Struktur entsteht nur aus Linien und Rahmen.
 - Ein Formular trennt jedes einzelne Feld mit einer Linie, statt zusammengehörige Felder als Block zu setzen.
 - Mehrzeilige Einträge einer Liste stehen so dicht wie ihre eigenen Zeilen.
+- Gleichrangige Elemente einer Reihe, etwa Buttons oder Karten, haben verschieden große Abstände.
+- Ein Button für die ganze Karte steht näher an der letzten Zeile als die Absätze der Karte zueinander.
+- Ein Rahmen hat oben einen anderen Innenabstand als unten, ohne dass der Inhalt das verlangt.
 - Jede Fläche auf der Seite hat eine sichtbare Umrandung.
 - Jeder Eintrag einer Liste steht auf einer eigenen getönten Fläche.
 - Die kräftige Stärke kommt so oft vor, dass sie nichts mehr hervorhebt.
 - Eine Linie trennt Dinge, die schon durch Abstand getrennt sind.
 - Eine Linie wird pro Stelle als Hex- oder Grauwert gesetzt.
 - Es gibt drei oder vier Linienstärken, und niemand kann sagen, wann welche gilt.
+- Rahmen derselben Rolle haben in einer Ansicht verschiedene Stärken oder Farben.
 
 ## Richtig / falsch
 

@@ -283,17 +283,17 @@
 <tr>
 <td><a href="/docs/rules/layout-jeder-textbehaelter-haelt-jede-textmenge-aus">Jeder Textbehälter hält jede Textmenge aus</a></td>
 <td>universal</td>
-<td>Keine feste Höhe, Schrift relativ, Überlänge bricht um oder wird gekürzt</td>
+<td>Keine feste Höhe, Schrift relativ, Überlänge bricht um oder wird gekürzt. Nichts endet an einer Kante</td>
 </tr>
 <tr>
 <td><a href="/docs/rules/layout-erst-abstand-dann-flaeche-oder-linie">Erst Abstand, dann Fläche oder Linie</a></td>
 <td>universal</td>
-<td>Abstand gruppiert. Danach feine Linie für Einträge, Fläche für große Bereiche. Kräftige Linie nur zur Hervorhebung</td>
+<td>Abstand gruppiert, Gleichrangiges gleich weit. Danach feine Linie für Einträge, Fläche für große Bereiche. Kräftige Linie nur zur Hervorhebung</td>
 </tr>
 <tr>
 <td><a href="/docs/rules/layout-jede-ansicht-folgt-dem-platz-und-bricht-bei-320-pixeln-um">Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um</a></td>
 <td>universal</td>
-<td>Layout nach Platz, nicht Gerät. Umbruch bei 320 ohne waagerechtes Scrollen. Abstand zu Systemleisten</td>
+<td>Layout nach Platz, nicht Gerät. Umbruch bei 320 ohne waagerechtes Scrollen. Abstand zu System- und fixierten Leisten</td>
 </tr>
 </tbody></table></div>
 <h2>Fluss</h2>
@@ -328,7 +328,7 @@
 <tr>
 <td><a href="/docs/rules/fluss-der-platz-ist-da-bevor-die-daten-kommen">Der Platz ist da, bevor die Daten kommen</a></td>
 <td>universal</td>
-<td>Nichts springt. Unter 200ms gar kein Ladehinweis</td>
+<td>Nichts springt, auch nicht durch die Scrollleiste. Unter 200ms gar kein Ladehinweis</td>
 </tr>
 <tr>
 <td><a href="/docs/rules/fluss-der-zustand-der-ansicht-steht-in-der-adresse">Der Zustand der Ansicht steht in der Adresse</a></td>
@@ -498,7 +498,7 @@
 <tr>
 <td><a href="/docs/rules/bedienung-klickbares-hat-eine-flaeche-und-nur-klickbares-sieht-so-aus">Klickbares hat eine Fläche, und nur Klickbares sieht so aus</a></td>
 <td>universal</td>
-<td>Echte Trefferfläche, nie unter 24 Pixel. Was nichts tut, sieht nicht klickbar aus</td>
+<td>Echte Trefferfläche, nie unter 24 Pixel. Was nichts tut, hebt sich nicht ab und sieht nicht klickbar aus</td>
 </tr>
 </tbody></table></div>
 <h2>Formular</h2>
@@ -571,9 +571,9 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="/docs/rules/zustand-rot-ist-nicht-ein-rot">Rot ist nicht ein Rot</a></td>
+<td><a href="/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus">Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus</a></td>
 <td>universal</td>
-<td>Ein Wert kann nicht Text und Fläche zugleich sein. Der Untergrund entscheidet</td>
+<td>Ein Wert kann nicht Text und Fläche zugleich sein. Der Untergrund entscheidet. Ein Hinweis bleibt in einer Familie</td>
 </tr>
 <tr>
 <td><a href="/docs/rules/zustand-eine-bedeutung-ueberall-gleich">Eine Bedeutung, überall gleich</a></td>

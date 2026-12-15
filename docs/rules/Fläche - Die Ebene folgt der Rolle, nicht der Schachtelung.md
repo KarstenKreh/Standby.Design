@@ -46,7 +46,7 @@ Seite            ──  die Seite selbst
        └─ erhoben ─  liegt auf einer Karte
 ```
 
-Auf die erhobene Ebene gehören Eingabefelder, Options- und Einstellungszeilen samt ihrem Container, einzeln gerahmte Auswahl-Kacheln und andere Flächen, die man drücken kann.
+Auf die erhobene Ebene gehören Eingabefelder, bedienbare Options- und Einstellungszeilen, einzeln gerahmte Auswahl-Kacheln und andere Flächen, die man drücken kann. Zeilen, die nur etwas anzeigen, bleiben auf der Karte.
 
 Manche Systeme kommen mit zwei aus, weil sie Trennung über Abstand und Linien lösen. Andere brauchen eine vierte, weil sie eine echte Stapelung darstellen müssen, etwa in einem Editor mit Werkzeugfenstern. Beides ist in Ordnung, solange die Menge benannt und geschlossen bleibt.
 

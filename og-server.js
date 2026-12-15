@@ -25,6 +25,7 @@ const MOTION_INDEX = path.join(STATIC_ROOT, 'motion', 'index.html');
 const QA_INDEX = path.join(STATIC_ROOT, 'qa', 'index.html');
 const MOVED_DOCS = {
   '/docs/rules/layout-erst-abstand-dann-flaeche-dann-linie': '/docs/rules/layout-erst-abstand-dann-flaeche-oder-linie',
+  '/docs/rules/zustand-rot-ist-nicht-ein-rot': '/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus',
 };
 const ROOT_INDEX = path.join(STATIC_ROOT, 'index.html');
 

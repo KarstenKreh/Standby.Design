@@ -65,6 +65,8 @@ Ist ein Ladehinweis einmal erschienen, bleibt er eine Mindestzeit stehen. Kommt 
 - Ein Ladehinweis verschwindet wenige Millisekunden nach dem Erscheinen.
 - Ein einzelner ladender Bereich sperrt die ganze Ansicht.
 - Der Platzhalter hat eine andere Höhe als der echte Inhalt.
+- Erscheint die Scrollleiste, rückt der Inhalt zur Seite oder das Padding wird schmaler. Dagegen hilft `scrollbar-gutter: stable`.
+- Rahmen oder Trennlinie enden vor der Scrollleiste statt am Rand.
 - Bei einem langen Vorgang steht minutenlang ein sich drehender Kreis ohne Auskunft.
 - Es gibt keine Möglichkeit, einen langen Vorgang zu verlassen.
 

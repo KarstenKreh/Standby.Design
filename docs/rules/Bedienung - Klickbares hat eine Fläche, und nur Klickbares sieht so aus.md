@@ -17,7 +17,7 @@ tags:
 # Klickbares hat eine Fläche, und nur Klickbares sieht so aus
 
 > [!TIP] Regel
-> Alles, was man anklicken kann, ist ein Button, mindestens in der stillsten Variante (`ghost`), für Navigation als Button um einen Link herum. Nackte Textlinks sind nicht erlaubt, auch nicht in Fußzeilen. Umgekehrt bekommt nichts das Aussehen eines Bedienelements, das keine Handlung hat.
+> Alles, was man anklicken kann, ist ein Button, mindestens in der stillsten Variante (`ghost`), für Navigation als Button um einen Link herum. Nackte Textlinks sind nicht erlaubt, auch nicht in Fußzeilen. Umgekehrt bekommt nichts das Aussehen eines Bedienelements, das keine Handlung hat. Was sich vom Untergrund abhebt wie ein Bedienelement, ist eines: Eigene Fläche, Rahmen in Knopfgröße oder Schatten tragen nur Dinge mit Handlung. Angaben und Etiketten bleiben auf der Fläche ihres Containers. Ein Etikett hat nie Größe und Füllung eines Knopfs.
 
 ## Warum
 
@@ -53,6 +53,9 @@ Klickt der Nutzer auf etwas, das nichts tut, fragt er sich, ob die Seite kaputt 
 - Pfeil-Icon in einer Zeile, die sich nicht öffnet.
 - Unterstrichener Text, der kein Link ist.
 - Ein Teil der Karte ist klickbar, der Rest sieht gleich aus und ist es nicht.
+- Angaben ohne Handlung stehen auf derselben Fläche wie Bedienelemente.
+- In einer Liste sehen bedienbare Zeilen und reine Angaben gleich aus.
+- Ein Etikett ist so hoch und so gefüllt wie ein Knopf daneben.
 
 ## Richtig / falsch
 
@@ -71,6 +74,8 @@ Klickt der Nutzer auf etwas, das nichts tut, fragt er sich, ob die Seite kaputt 
 ## Grenzen
 
 Die einzige Ausnahme ist ein Wort oder eine Wortgruppe **mitten im Fließtext**, etwa ein Verweis innerhalb eines Absatzes in den Rechtstexten. Dort passt eine Fläche nicht in den Text. Sobald der Link auf einer eigenen Zeile steht, gilt die Regel wieder.
+
+Liegen Einträge direkt auf dem Seitenhintergrund, bekommen sie die Fläche einer Karte. Sie gruppiert dann und kündigt keine Handlung an.
 
 ## Quelle
 

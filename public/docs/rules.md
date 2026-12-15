@@ -392,7 +392,7 @@ Layout · https://standby.design/docs/rules/layout-jeder-textbehaelter-haelt-jed
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Setz Schriftgrößen relativ, gib Textbehältern keine feste Höhe und sperr nie den Zoom. Leg für jeden Text fest, ob er umbricht oder gekürzt wird, und halte Gekürztes vollständig erreichbar. Die Ansicht hält 200 % Schrift und den längsten echten Inhalt aus.
+> Setz Schriftgrößen relativ, gib Textbehältern keine feste Höhe und sperr nie den Zoom. Leg für jeden Text fest, ob er umbricht oder gekürzt wird, und halte Gekürztes vollständig erreichbar. Die Ansicht hält 200 % Schrift und den längsten echten Inhalt aus. Nichts endet an einer Kante: Gekürzt wird mit Auslassungspunkten an einer Stelle, am Ende oder in der Mitte, wenn das Ende den Unterschied macht, etwa bei Links, Dateinamen und IDs. Was nicht gekürzt werden darf, scrollt sichtbar. Das gilt auch für Fokusring, Schatten, Bild und Logo.
 
 ### Warum
 
@@ -406,6 +406,8 @@ Hart. Die Höhen aus Die Höhe gehört der Zeile, nicht dem Element stehen in `r
 
 Hart: jeder Text hat ein Verhalten für Überlänge. Weich: welches. Vorgabe: Fließtext bricht um, Zellen und Beschriftungen kürzen.
 
+Hart: Was nicht passt, wird gekürzt oder scrollt. Es endet nie an der Kante.
+
 ### Woran Du den Verstoß erkennst
 
 - `user-scalable=no` oder `maximum-scale=1`.
@@ -415,6 +417,11 @@ Hart: jeder Text hat ein Verhalten für Überlänge. Weich: welches. Vorgabe: Fl
 - Flex-Kind mit Text ohne `min-w-0`.
 - `truncate` ohne Weg zum vollen Text.
 - Lange URL oder E-Mail ohne `break-words` läuft über die Karte hinaus.
+- Text oder Platzhalter endet mitten im Wort, ohne Auslassungspunkte.
+- Auslassungspunkte stehen am Anfang und am Ende derselben Zeile.
+- Unterlängen, Akzente oder der erste Buchstabe sind angeschnitten, weil `line-height` oder `overflow` zu knapp ist.
+- Fokusring oder Schatten wird vom `overflow: hidden` des Elternelements abgeschnitten.
+- Der letzte Block eines Pop-ups oder eine Filterzeile ist angeschnitten und lässt sich nicht scrollen.
 
 ### Grenzen
 
@@ -442,7 +449,7 @@ Layout · https://standby.design/docs/rules/layout-erst-abstand-dann-flaeche-ode
 **Geltung:** universal · web, react-native · **Korridor:** Abstand zwischen Einträgen mindestens doppelter Durchschuss · **Vorgabe:** 1rem bei Fließtext 14px, Zeilenhöhe 1.5
 
 > **Regel**
-> Gruppiere über Abstand: Was zusammengehört, steht dichter beieinander als zu allem anderen. Reicht der Abstand nicht, entscheidet die Größe der Gruppe. Einträge einer Liste trennt eine feine Linie, große Bereiche trennt ein Wechsel der Fläche. Eine kräftige Linie ist ein Signal und bleibt dem vorbehalten, was hervorgehoben werden soll.
+> Gruppiere über Abstand: Was zusammengehört, steht dichter beieinander als zu allem anderen. Reicht der Abstand nicht, entscheidet die Größe der Gruppe. Einträge einer Liste trennt eine feine Linie, große Bereiche trennt ein Wechsel der Fläche. Eine kräftige Linie ist ein Signal und bleibt dem vorbehalten, was hervorgehoben werden soll. Gleiche Beziehung, gleicher Abstand: Gleichrangige Elemente stehen gleich weit auseinander, und ein Element, das für einen ganzen Block gilt, steht nicht dichter an dessen letztem Teil als die Teile untereinander.
 
 ### Begriffe
 
@@ -482,6 +489,7 @@ Messbar wird das über den Durchschuss, also Zeilenhöhe minus Schriftgröße. B
 |---|---|
 | Abstand zwischen Einträgen größer als der Durchschuss innerhalb | hart |
 | Mindestens das Doppelte des Durchschusses | hart |
+| Gleichrangige Elemente haben gleiche Abstände | hart |
 | Die Stufe aus der Skala | weich, Vorgabe die erste Stufe über dem Doppelten |
 | Eine Linie ist ein Mittel unter mehreren, nicht die Voreinstellung | hart |
 | Gibt es mehrere Stärken, ist die feine der Alltag | hart |
@@ -496,12 +504,16 @@ Messbar wird das über den Durchschuss, also Zeilenhöhe minus Schriftgröße. B
 - Alle Abstände in einer Ansicht sind gleich groß, und die Struktur entsteht nur aus Linien und Rahmen.
 - Ein Formular trennt jedes einzelne Feld mit einer Linie, statt zusammengehörige Felder als Block zu setzen.
 - Mehrzeilige Einträge einer Liste stehen so dicht wie ihre eigenen Zeilen.
+- Gleichrangige Elemente einer Reihe, etwa Buttons oder Karten, haben verschieden große Abstände.
+- Ein Button für die ganze Karte steht näher an der letzten Zeile als die Absätze der Karte zueinander.
+- Ein Rahmen hat oben einen anderen Innenabstand als unten, ohne dass der Inhalt das verlangt.
 - Jede Fläche auf der Seite hat eine sichtbare Umrandung.
 - Jeder Eintrag einer Liste steht auf einer eigenen getönten Fläche.
 - Die kräftige Stärke kommt so oft vor, dass sie nichts mehr hervorhebt.
 - Eine Linie trennt Dinge, die schon durch Abstand getrennt sind.
 - Eine Linie wird pro Stelle als Hex- oder Grauwert gesetzt.
 - Es gibt drei oder vier Linienstärken, und niemand kann sagen, wann welche gilt.
+- Rahmen derselben Rolle haben in einer Ansicht verschiedene Stärken oder Farben.
 
 ### Richtig / falsch
 
@@ -541,7 +553,7 @@ Layout · https://standby.design/docs/rules/layout-jede-ansicht-folgt-dem-platz-
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Entscheide das Layout nach dem verfügbaren Platz, nie nach Gerätetyp oder Ausrichtung, und sperr die Ausrichtung nicht. Bau jede Ansicht so, dass der Inhalt bei 320 CSS-Pixeln umbricht, ohne waagerechtes Scrollen. Nichts wird abgeschnitten, nichts überlappt, und Text und Bedienelemente halten Abstand zu den Rändern des Geräts.
+> Entscheide das Layout nach dem verfügbaren Platz, nie nach Gerätetyp oder Ausrichtung, und sperr die Ausrichtung nicht. Bau jede Ansicht so, dass der Inhalt bei 320 CSS-Pixeln umbricht, ohne waagerechtes Scrollen. Nichts wird abgeschnitten, nichts überlappt, und Text und Bedienelemente halten Abstand zu den Rändern des Geräts und zu eigenen fixierten Leisten.
 
 ### Warum
 
@@ -584,6 +596,9 @@ Hart.
 - Beim Vergrößern auf 400 Prozent am Desktop bricht die Ansicht auseinander, obwohl sie am Telefon in Ordnung aussieht.
 - Eine fixierte Leiste unten sitzt auf dem Home-Strich oder der Navigationsleiste des Systems, oder ein Titel oben liegt unter der Statusleiste.
 - `viewport-fit=cover` ohne `env(safe-area-inset-*)`.
+- Inhalt liegt dauerhaft unter einer fixierten Leiste, weil darunter Platz in ihrer Höhe fehlt.
+- Logo oder Titel verschwindet unter einem fixierten Kopf.
+- Eine fixierte Leiste zeigt eine Trennlinie, obwohl kein Inhalt darunter läuft.
 - Layout hängt an `navigator.userAgent`, `isMobile` oder `Platform.isPad`.
 - Media Query auf `orientation`, die Inhalt ausblendet.
 - `screen.orientation.lock()`.
@@ -1007,6 +1022,8 @@ Ist ein Ladehinweis einmal erschienen, bleibt er eine Mindestzeit stehen. Kommt 
 - Ein Ladehinweis verschwindet wenige Millisekunden nach dem Erscheinen.
 - Ein einzelner ladender Bereich sperrt die ganze Ansicht.
 - Der Platzhalter hat eine andere Höhe als der echte Inhalt.
+- Erscheint die Scrollleiste, rückt der Inhalt zur Seite oder das Padding wird schmaler. Dagegen hilft `scrollbar-gutter: stable`.
+- Rahmen oder Trennlinie enden vor der Scrollleiste statt am Rand.
 - Bei einem langen Vorgang steht minutenlang ein sich drehender Kreis ohne Auskunft.
 - Es gibt keine Möglichkeit, einen langen Vorgang zu verlassen.
 
@@ -1396,7 +1413,7 @@ WCAG 4.1.3 Status Messages. Vercel › Feedback („Use polite `aria-live` for t
 
 - Ein Pop-up unterbricht, es führt nicht
 - Leer ist ein Zustand, keine Lücke
-- Rot ist nicht ein Rot
+- Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 - Der Platz ist da, bevor die Daten kommen
 - Der Fokus ist sichtbar und hat immer einen Ort
 
@@ -1565,7 +1582,7 @@ Seite            ──  die Seite selbst
        └─ erhoben ─  liegt auf einer Karte
 ```
 
-Auf die erhobene Ebene gehören Eingabefelder, Options- und Einstellungszeilen samt ihrem Container, einzeln gerahmte Auswahl-Kacheln und andere Flächen, die man drücken kann.
+Auf die erhobene Ebene gehören Eingabefelder, bedienbare Options- und Einstellungszeilen, einzeln gerahmte Auswahl-Kacheln und andere Flächen, die man drücken kann. Zeilen, die nur etwas anzeigen, bleiben auf der Karte.
 
 Manche Systeme kommen mit zwei aus, weil sie Trennung über Abstand und Linien lösen. Andere brauchen eine vierte, weil sie eine echte Stapelung darstellen müssen, etwa in einem Editor mit Werkzeugfenstern. Beides ist in Ordnung, solange die Menge benannt und geschlossen bleibt.
 
@@ -1650,7 +1667,7 @@ Bekannte Paare aus Verhalten und Aussehen, die einen Namen tragen. Der Name der 
 | Fließtext-Link | navigable | text | verdickte Unterstreichung | `a` mit `href` |
 | Badge | readable | badge | — | Text |
 
-Chip und Badge sind verwandt, aber nicht gleich. Der Chip ist ein kleiner Umschalter, etwa ein Filter, der an oder aus ist. Das Badge hebt nur eine Information als Etikett hervor. Was gleich aussieht, hält der Nutzer für gleichartig. Deshalb sehen die beiden verschieden aus. Das Badge ist schmaler und hat nur ein knappes Padding, der Chip hat die Polsterung eines Bedienelements. So sieht man vor dem Klick, was sich drücken lässt.
+Chip und Badge sind verwandt, aber nicht gleich. Der Chip ist ein kleiner Umschalter, etwa ein Filter, der an oder aus ist. Das Badge hebt nur eine Information als Etikett hervor. Was gleich aussieht, hält der Nutzer für gleichartig. Deshalb sehen die beiden verschieden aus. Das Badge ist schmaler und hat nur ein knappes Padding, der Chip hat die Polsterung eines Bedienelements. So sieht man vor dem Klick, was sich drücken lässt. Alle Badges eines Produkts haben eine Form: gleiche Höhe, gleiches, optisch ausgeglichenes Padding, entweder alle mit Rahmen oder alle ohne.
 
 ### Woran Du den Verstoß erkennst
 
@@ -2478,7 +2495,7 @@ Bedienung · https://standby.design/docs/rules/bedienung-klickbares-hat-eine-fla
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Alles, was man anklicken kann, ist ein Button, mindestens in der stillsten Variante (`ghost`), für Navigation als Button um einen Link herum. Nackte Textlinks sind nicht erlaubt, auch nicht in Fußzeilen. Umgekehrt bekommt nichts das Aussehen eines Bedienelements, das keine Handlung hat.
+> Alles, was man anklicken kann, ist ein Button, mindestens in der stillsten Variante (`ghost`), für Navigation als Button um einen Link herum. Nackte Textlinks sind nicht erlaubt, auch nicht in Fußzeilen. Umgekehrt bekommt nichts das Aussehen eines Bedienelements, das keine Handlung hat. Was sich vom Untergrund abhebt wie ein Bedienelement, ist eines: Eigene Fläche, Rahmen in Knopfgröße oder Schatten tragen nur Dinge mit Handlung. Angaben und Etiketten bleiben auf der Fläche ihres Containers. Ein Etikett hat nie Größe und Füllung eines Knopfs.
 
 ### Warum
 
@@ -2514,6 +2531,9 @@ Klickt der Nutzer auf etwas, das nichts tut, fragt er sich, ob die Seite kaputt 
 - Pfeil-Icon in einer Zeile, die sich nicht öffnet.
 - Unterstrichener Text, der kein Link ist.
 - Ein Teil der Karte ist klickbar, der Rest sieht gleich aus und ist es nicht.
+- Angaben ohne Handlung stehen auf derselben Fläche wie Bedienelemente.
+- In einer Liste sehen bedienbare Zeilen und reine Angaben gleich aus.
+- Ein Etikett ist so hoch und so gefüllt wie ein Knopf daneben.
 
 ### Richtig / falsch
 
@@ -2532,6 +2552,8 @@ Klickt der Nutzer auf etwas, das nichts tut, fragt er sich, ob die Seite kaputt 
 ### Grenzen
 
 Die einzige Ausnahme ist ein Wort oder eine Wortgruppe **mitten im Fließtext**, etwa ein Verweis innerhalb eines Absatzes in den Rechtstexten. Dort passt eine Fläche nicht in den Text. Sobald der Link auf einer eigenen Zeile steht, gilt die Regel wieder.
+
+Liegen Einträge direkt auf dem Seitenhintergrund, bekommen sie die Fläche einer Karte. Sie gruppiert dann und kündigt keine Handlung an.
 
 ### Quelle
 
@@ -2965,14 +2987,14 @@ Unicode CLDR, https://www.unicode.org/cldr/charts/latest/by_type/index.html. Mic
 - Was der Nutzer tippt oder einfügt, kommt an
 - Zahlenspalten stehen rechtsbündig
 
-## Rot ist nicht ein Rot
+## Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 
-Zustand · https://standby.design/docs/rules/zustand-rot-ist-nicht-ein-rot
+Zustand · https://standby.design/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus
 
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Lege für jede Zustandsbedeutung (Fehler, Warnung, Erfolg, Hinweis) mehrere Werte fest, nicht einen. Welcher gilt, entscheidet der Untergrund, auf dem die Farbe landet.
+> Lege für jede Zustandsbedeutung (Fehler, Warnung, Erfolg, Hinweis) mehrere Werte fest, nicht einen. Welcher gilt, entscheidet der Untergrund, auf dem die Farbe landet. Fläche, Rand, Icon und Text eines Hinweises kommen aus derselben Zustandsfamilie.
 
 ### Warum
 
@@ -3013,6 +3035,8 @@ Wie die Werte heißen und wie viele es genau sind, entscheidet das Projekt. Dass
 - Ein voll eingefärbter Knopf hat weißen Text statt der zugehörigen Gegenfarbe.
 - Dieselbe Zustandsfarbe steht einmal als Fläche und einmal als Fließtext, und der Text ist schwer zu lesen.
 - Ein Zustand ist in einer Erscheinung gut lesbar und in der anderen nicht.
+- Ein Warn-Icon steht auf neutraler Fläche, etwa Gelb auf Grau.
+- Im Fehlerhinweis steht ein Teil in einer anderen Zustandsfarbe, etwa ein bläuliches Icon auf Rot.
 
 ### Zustandsfarben neben Markenfarben
 
@@ -3105,7 +3129,7 @@ Laws of UX › Jakob’s Law, https://lawsofux.com/jakobs-law/. WCAG 3.2.4 Consi
 ### Verwandt
 
 - Verhalten und Aussehen bleiben getrennt
-- Rot ist nicht ein Rot
+- Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 - Farbe trägt nie allein
 
 ## Betone mit einem Mittel, nicht mit zweien
@@ -3531,7 +3555,7 @@ Marketing- und Titelseiten mit eigener Haut können bei einer Erscheinung bleibe
 
 - Werte kommen aus Tokens, nie aus der Hand
 - Die Ebene folgt der Rolle, nicht der Schachtelung
-- Rot ist nicht ein Rot
+- Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 
 ## Kontrast hat eine Untergrenze
 
@@ -3581,7 +3605,7 @@ WCAG 1.4.3 Contrast (Minimum), 1.4.11 Non-text Contrast. Vercel › Design („M
 
 ### Verwandt
 
-- Rot ist nicht ein Rot
+- Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 - Erst Abstand, dann Fläche oder Linie
 - Kurze Zustände verschieben, dauerhafte wechseln die Palette
 - Was der Browser mitbringt, wird gestaltet oder ersetzt
@@ -3679,7 +3703,7 @@ WCAG 1.4.1 Use of Color mit der Erklärung „Understanding 1.4.1“: Ein Hellig
 ### Verwandt
 
 - Kurze Zustände verschieben, dauerhafte wechseln die Palette
-- Rot ist nicht ein Rot
+- Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 - Kontrast hat eine Untergrenze
 - Eine Bedeutung, überall gleich
 
@@ -3821,7 +3845,7 @@ Deckkraft auf einer **Ebene** ist etwas anderes als Deckkraft auf einer Farbe: e
 
 ### Verwandt
 
-- Rot ist nicht ein Rot
+- Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 - Werte kommen aus Tokens, nie aus der Hand
 
 ## Was der Browser mitbringt, wird gestaltet oder ersetzt

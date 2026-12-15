@@ -63,4 +63,4 @@ Marketing- und Titelseiten mit eigener Haut können bei einer Erscheinung bleibe
 
 - [[Farbe - Werte kommen aus Tokens, nie aus der Hand]]
 - [[Fläche - Die Ebene folgt der Rolle, nicht der Schachtelung]]
-- [[Zustand - Rot ist nicht ein Rot]]
+- [[Zustand - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus]]
