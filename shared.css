@@ -610,3 +610,141 @@
 [data-tool='symbol'] { --tool-hue: 330; }
 [data-tool='type'] { --tool-hue: 290; }
 [data-tool='system'] { --tool-hue: 165; --tool-chroma: 0; }
+[data-tool='home'] { --tool-figure: var(--foreground); --tool-surface: var(--muted); }
+
+:root {
+  --launcher-offset: calc(1rem + env(safe-area-inset-bottom, 0px));
+  --launcher-motion: 150ms;
+}
+
+.tool-launcher-trigger {
+  position: fixed;
+  z-index: 40;
+  bottom: var(--launcher-offset);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding: 0 1rem;
+  translate: -50% 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-body-s);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tool-launcher {
+  inset: auto 0 var(--launcher-offset);
+  width: min(22rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: 0 auto;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-xl);
+  transform-origin: bottom center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity var(--launcher-motion) ease-out,
+    transform var(--launcher-motion) ease-out,
+    overlay var(--launcher-motion) allow-discrete,
+    display var(--launcher-motion) allow-discrete;
+}
+.tool-launcher::backdrop {
+  background: oklch(0.05 0.01 89.88 / 0.6);
+  opacity: 0;
+  transition:
+    opacity var(--launcher-motion) ease-out,
+    overlay var(--launcher-motion) allow-discrete,
+    display var(--launcher-motion) allow-discrete;
+}
+.tool-launcher[open] {
+  opacity: 1;
+  transform: none;
+}
+.tool-launcher[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .tool-launcher[open] {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  .tool-launcher[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.tool-launcher-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 5.5rem;
+  border-radius: 1rem;
+  color: var(--muted-foreground);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+.tool-launcher-tile[aria-current] {
+  background: var(--tool-surface);
+  color: var(--foreground);
+}
+
+.tool-launcher-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0.25rem auto 0;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.tool-launcher-trigger:active,
+.tool-launcher-tile:active,
+.tool-launcher-close:active {
+  background: var(--muted);
+}
+.tool-launcher-trigger:focus-visible,
+.tool-launcher-tile:focus-visible,
+.tool-launcher-close:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .tool-launcher-tile:not([aria-current]):hover,
+  .tool-launcher-trigger:hover,
+  .tool-launcher-close:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  html:has(.tool-launcher) {
+    scroll-padding-bottom: 5rem;
+  }
+  html:has(.tool-launcher[open]) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --launcher-motion: 0ms;
+  }
+}

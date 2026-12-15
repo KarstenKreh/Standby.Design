@@ -1,4 +1,5 @@
 import { ToolIcon, type ToolKey } from './tool-figures';
+import { ToolLauncher } from './tool-launcher';
 
 export type Tool = 'home' | ToolKey;
 
@@ -27,11 +28,10 @@ const tools: { key: ToolKey; label: string }[] = [
 
 const systemTool = { key: 'system' as const, label: 'System' };
 
-function NavLink({ tool, activeTool, hash, className }: {
+function NavLink({ tool, activeTool, hash }: {
   tool: { key: ToolKey; label: string };
   activeTool: Tool;
   hash: string;
-  className?: string;
 }) {
   const isActive = tool.key === activeTool;
   return (
@@ -42,7 +42,7 @@ function NavLink({ tool, activeTool, hash, className }: {
         isActive
           ? 'bg-tool-surface text-foreground'
           : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-      } ${className || ''}`}
+      }`}
       aria-current={isActive ? 'page' : undefined}
     >
       <ToolIcon tool={tool.key} className={`size-5 ${isActive ? 'text-tool-figure' : ''}`} />
@@ -83,11 +83,9 @@ export function DesktopToolNav({ activeTool, hash }: ToolNavProps) {
 }
 
 export function MobileToolNav({ activeTool, hash }: ToolNavProps) {
-  return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center bg-background border-t border-border px-1 py-1 safe-bottom">
-      {[...tools, systemTool].map((tool) => (
-        <NavLink key={tool.key} tool={tool} activeTool={activeTool} hash={hash} className="min-w-0 max-w-18 flex-1 max-[25rem]:tracking-tighter" />
-      ))}
-    </nav>
-  );
+  const entries = [{ key: 'home' as const, label: 'Home' }, ...tools, systemTool].map((entry) => ({
+    ...entry,
+    href: entry.key === 'home' ? toolUrl('home') : toolUrl(entry.key, hash),
+  }));
+  return <ToolLauncher entries={entries} activeKey={activeTool} />;
 }
