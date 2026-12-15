@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { buildUnifiedHash, readSegments } from '@core/unified-hash';
 import { AppShell } from '@core/app-shell';
+import { ToolHeader } from '@core/tool-header';
 import { toolUrl } from '@core/tool-nav';
 import { encodeState as encodeColorState, DEFAULT_THEME_NAME } from '@core/url-state/color';
 import { DEFAULT_SYMBOL_STATE } from '@core/url-state/symbol';
@@ -58,10 +59,12 @@ function App() {
   return (
     <>
       <AppShell activeTool="system" hash={hash}>
-          {/* Header */}
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex-1 min-w-0">
-              <label className="text-xs text-muted-foreground mb-1 block">Name your Design System</label>
+        <ToolHeader
+          tool="system"
+          wideTitle
+          title={(
+            <label className="grid gap-1">
+              <span className="text-caption text-muted-foreground">Name your design system</span>
               <input
                 type="text"
                 value={themeName}
@@ -70,14 +73,15 @@ function App() {
                 className="text-foreground font-semibold w-full rounded-lg border border-border bg-card px-3 py-2 outline-none focus:ring-2 focus:ring-ring placeholder:text-muted-foreground/40"
                 style={{ fontSize: 'var(--text-h4)', lineHeight: 'var(--leading-h4)' }}
               />
-            </div>
-            <Button variant="default" onClick={handleShare} className="shrink-0 ml-4">
+            </label>
+          )}
+          description="All parts together, with live preview and one export."
+          action={(
+            <Button variant="default" onClick={handleShare}>
               Share System
             </Button>
-          </div>
-        <p className="text-muted-foreground mb-6" style={{ fontSize: 'var(--text-body-s)' }}>
-          Combined view of your design system &mdash; color palette, typography, spacing, shadows, and motion in one export.
-        </p>
+          )}
+        />
 
         {/* Live App Preview */}
         <div className="mb-6">

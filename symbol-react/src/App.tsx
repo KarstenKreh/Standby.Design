@@ -7,6 +7,7 @@ import { SymbolControls } from '@/components/symbol-controls';
 import { SymbolPreview } from '@/components/symbol-preview';
 import { CodeExport } from '@/components/code-export';
 import { AppShell } from '@core/app-shell';
+import { ToolHeader, ToolTitle } from '@core/tool-header';
 import { useCurrentHash } from '@core/use-hash';
 import { pageShareUrl } from '@core/share-link';
 import { hashSync } from '@/lib/hash-sync';
@@ -22,18 +23,16 @@ function App() {
   return (
     <TooltipProvider>
       <AppShell activeTool="symbol" hash={hash}>
-        {/* Header */}
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="font-semibold" style={{ fontSize: 'var(--text-h4)', lineHeight: 'var(--leading-h4)' }}>
-            Symbol
-          </h1>
-          <Button variant="default" onClick={handleShare}>
-            Share Config
-          </Button>
-        </div>
-        <p className="text-muted-foreground mb-6" style={{ fontSize: 'var(--text-body-s)' }}>
-          Find the icon set that matches your brand &mdash; get sizing tokens and export recommendations.
-        </p>
+        <ToolHeader
+          tool="symbol"
+          title={<ToolTitle>Symbol</ToolTitle>}
+          description="Find the icon set that fits your brand, with matching sizes."
+          action={(
+            <Button variant="default" onClick={handleShare}>
+              Share Config
+            </Button>
+          )}
+        />
 
         {/* Main layout: controls + preview */}
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,520px)_minmax(0,1fr)] gap-6 mb-8">

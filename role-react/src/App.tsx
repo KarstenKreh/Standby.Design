@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { AppShell } from '@core/app-shell';
+import { ToolHeader, ToolTitle } from '@core/tool-header';
 import { staticHash } from '@core/hash-sync';
 import { toolUrl } from '@core/tool-nav';
 import { pageShareUrl } from '@core/share-link';
@@ -31,24 +32,24 @@ function App() {
 
   return (
     <AppShell activeTool="role" hash={hash}>
-      <div className="flex items-center justify-between mb-2">
-        <h1 className="font-semibold" style={{ fontSize: 'var(--text-h4)', lineHeight: 'var(--leading-h4)' }}>
-          Role
-        </h1>
-        <button
-          onClick={handleShare}
-          className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2 text-caption font-medium cursor-pointer transition-colors"
-        >
-          {copied ? 'Copied!' : 'Share Config'}
-        </button>
-      </div>
-      <p className="text-muted-foreground mb-4 max-w-4xl" style={{ fontSize: 'var(--text-body-s)' }}>
-        Behavior is platform truth &mdash; there is nothing to configure, only to understand.
-        Roles emit state; your palette, shape and motion decide what that state looks like:
-        momentary states (hover, pressed) shift <em className="text-foreground not-italic">within</em> the active
-        palette, persistent ones (on, current, invalid) <em className="text-foreground not-italic">switch</em> it.
-        {theme.themeName ? <> Themed from <span className="text-foreground font-medium">{theme.themeName}</span>.</> : null}
-      </p>
+      <ToolHeader
+        tool="role"
+        title={<ToolTitle>Role</ToolTitle>}
+        description={(
+          <>
+            See how your palette, shape and motion draw every state, from hover to invalid.
+            {theme.themeName ? <> Themed from <span className="text-foreground font-medium">{theme.themeName}</span>.</> : null}
+          </>
+        )}
+        action={(
+          <button
+            onClick={handleShare}
+            className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-caption font-medium cursor-pointer transition-opacity hover:opacity-90"
+          >
+            {copied ? 'Copied!' : 'Share Config'}
+          </button>
+        )}
+      />
 
       <div className="flex items-center justify-end gap-3 mb-4">
         <span className="text-caption text-muted-foreground">

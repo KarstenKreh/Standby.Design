@@ -19,7 +19,7 @@ export function AppShell({ activeTool, hash, children, overflowXHidden }: AppShe
     document.documentElement.classList.add('dark');
   }, []);
 
-  const contentCol = `flex-1 min-w-0 pb-16 md:pb-0${overflowXHidden ? ' overflow-x-hidden' : ''}`;
+  const contentCol = `flex-1 min-w-0 pb-20 md:pb-0${overflowXHidden ? ' overflow-x-hidden' : ''}`;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex">

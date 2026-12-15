@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { toast } from 'sonner';
 import { AppShell } from '@core/app-shell';
+import { ToolHeader, ToolTitle } from '@core/tool-header';
 import { useCurrentHash } from '@core/use-hash';
 import { pageShareUrl } from '@core/share-link';
 import { useSpaceStore } from '@/store/space-store';
@@ -31,17 +32,16 @@ function App() {
   return (
     <TooltipProvider>
       <AppShell activeTool="space" hash={hash}>
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="font-semibold" style={{ fontSize: 'var(--text-h4)', lineHeight: 'var(--leading-h4)' }}>
-            Space
-          </h1>
-          <Button variant="default" onClick={handleShare}>
-            Share Config
-          </Button>
-        </div>
-        <p className="text-muted-foreground mb-6" style={{ fontSize: 'var(--text-body-s)' }}>
-          Spacing scale, breakpoints, container widths, and aspect ratios &mdash; production-ready layout tokens.
-        </p>
+        <ToolHeader
+          tool="space"
+          title={<ToolTitle>Space</ToolTitle>}
+          description="Set the spacing scale, breakpoints, container widths and aspect ratios for your layouts."
+          action={(
+            <Button variant="default" onClick={handleShare}>
+              Share Config
+            </Button>
+          )}
+        />
 
         <SectionNav />
 

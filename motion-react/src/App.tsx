@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { Button } from '@/components/ui/button';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppShell } from '@core/app-shell';
+import { ToolHeader, ToolTitle } from '@core/tool-header';
 import { useCurrentHash } from '@core/use-hash';
 import { SHARE_BASE_URL, pageShareUrl } from '@core/share-link';
 import { hashSync } from '@/lib/hash-sync';
@@ -25,17 +26,16 @@ function App() {
   return (
     <TooltipProvider>
       <AppShell activeTool="motion" hash={hash}>
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="font-semibold" style={{ fontSize: 'var(--text-h4)', lineHeight: 'var(--leading-h4)' }}>
-            Motion
-          </h1>
-          <Button variant="default" onClick={handleShare}>
-            Share Config
-          </Button>
-        </div>
-        <p className="text-muted-foreground mb-6 max-w-4xl" style={{ fontSize: 'var(--text-body-s)' }}>
-          Describe your brand&rsquo;s character on two axes. Motion turns it into springs &mdash; spatial ones that may overshoot, effect ones that never do &mdash; and exports them as tokens for CSS, SwiftUI, Compose and Motion.
-        </p>
+        <ToolHeader
+          tool="motion"
+          title={<ToolTitle>Motion</ToolTitle>}
+          description="Describe your brand&rsquo;s character on two axes and get springs for CSS, SwiftUI, Compose and Motion."
+          action={(
+            <Button variant="default" onClick={handleShare}>
+              Share Config
+            </Button>
+          )}
+        />
 
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-6 mb-6">
           <div className="bg-card border border-border rounded-lg p-4">
