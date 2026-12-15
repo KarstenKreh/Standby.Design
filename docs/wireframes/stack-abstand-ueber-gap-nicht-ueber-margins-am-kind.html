@@ -1,0 +1,19 @@
+<!-- falsch: Jede Zeile bringt ihren Abstand selbst mit. Unter der letzten bleibt ein Rest übrig. -->
+<div class="wf-code">Zeile: <span class="wf-accent">mb-4</span></div>
+<div class="wf-card" style="min-height: 152px">
+  <div style="margin: 0 12px; padding-top: 12px">
+    <div style="padding: 4px 8px; border-radius: 4px; background: var(--wf-raised)">Zahnarzt</div><div class="wf-mark" style="height: 16px; outline-offset: -1px"></div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: var(--wf-raised)">Elternabend</div><div class="wf-mark" style="height: 16px; outline-offset: -1px"></div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: var(--wf-raised)">Friseur</div><div class="wf-mark wf-center wf-accent" style="height: 16px; outline-offset: -1px; font-size: 11px; line-height: 16px; background: var(--wf-canvas)">Rest</div>
+    <div style="height: 12px"></div>
+  </div>
+</div>
+<!-- richtig: Die Liste setzt den Abstand, und zwar nur zwischen den Zeilen. Am Ende bleibt nichts übrig. -->
+<div class="wf-code">Liste: flex flex-col <span class="wf-accent">gap-4</span></div>
+<div class="wf-card">
+  <div style="margin: 0 12px; padding: 12px 0">
+    <div style="padding: 4px 8px; border-radius: 4px; background: var(--wf-raised)">Zahnarzt</div><div class="wf-mark" style="height: 16px; outline-offset: -1px"></div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: var(--wf-raised)">Elternabend</div><div class="wf-mark" style="height: 16px; outline-offset: -1px"></div>
+    <div style="padding: 4px 8px; border-radius: 4px; background: var(--wf-raised)">Friseur</div>
+  </div>
+</div>

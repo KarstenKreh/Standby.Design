@@ -28,7 +28,7 @@
       --text-h3: clamp(1.9344rem, 0.2719vw + 1.8707rem, 2.197rem);
       --text-h5: clamp(1.246rem, 0.0559vw + 1.2329rem, 1.3rem);
       --text-body-s: 1rem;
-      --text-caption: 0.7692rem;
+      --text-small: 0.875rem;
       --leading-h3: 1.2;
       --leading-h5: 1.3;
       --leading-body-s: 1.5;
@@ -37,6 +37,7 @@
       --background: oklch(0.145 0 0);
       --foreground: oklch(0.985 0 0);
       --card: oklch(0.205 0 0);
+      --card-hover: oklch(0.26 0 0);
       --muted-foreground: oklch(0.708 0 0);
       --border: oklch(1 0 0 / 10%);
       --emphasis: oklch(0.78 0.1 230);
@@ -62,13 +63,6 @@
       transition: color 0.2s, background 0.2s;
     }
     .back:hover { color: var(--foreground); background: var(--card); }
-    .eyebrow {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.5rem;
-    }
     h1 {
       font-family: var(--font-heading);
       font-size: var(--text-h3);
@@ -95,11 +89,13 @@
     p, li { color: var(--muted-foreground); margin-bottom: 0.75em; }
     strong { color: var(--foreground); font-weight: 500; }
     ul, ol { padding-left: 1.25rem; margin-bottom: 0.75em; }
-    a { color: var(--emphasis); overflow-wrap: anywhere; }
+    a { color: var(--foreground); text-underline-offset: 0.2em; text-decoration-color: var(--muted-foreground); overflow-wrap: anywhere; }
+    a:hover { text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid var(--emphasis); outline-offset: 2px; }
     code { font-family: var(--font-mono); font-size: 0.9em; }
     pre {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: var(--text-small);
       line-height: 1.5;
       background: var(--card);
       border: 1px solid var(--border);
@@ -111,7 +107,6 @@
     }
     pre code { font-size: inherit; color: var(--foreground); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
-    .lead { font-size: 1.125rem; }
     .table-wrap { overflow-x: auto; margin-bottom: 1rem; }
     table { width: 100%; border-collapse: collapse; }
     th, td {
@@ -136,28 +131,31 @@
       margin-bottom: 1.25rem;
     }
     .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
-    .callout-title {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.35rem;
+    .callout-title { color: var(--foreground); font-weight: 500; margin-bottom: 0.25rem; }
+    .callout-tip p, .callout-tip li { color: var(--foreground); }
+    .meta { font-size: var(--text-small); margin-bottom: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+    .action {
+      padding: 0.5rem 0.875rem;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--foreground);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
     }
-    .callout-tip p:not(.callout-title) { color: var(--foreground); font-size: 1.125rem; }
-    .callout-tip .callout-title { color: var(--emphasis); }
-    .rule-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
-    }
-    .rule-meta dt { color: var(--muted-foreground); }
-    .rule-meta dd { color: var(--foreground); }
-    .agent-hint { font-size: 0.875rem; }
+    .action:hover { background: var(--card-hover); }
+    .link-list { list-style: none; padding: 0; margin: 0 0 1rem; background: var(--card); border-radius: 8px; overflow: hidden; }
+    .link-list li { margin: 0; }
+    .link-list li + li { border-top: 1px solid var(--border); }
+    .link-list a { display: block; padding: 0.75rem 1rem; text-decoration: none; transition: background 0.2s; }
+    .link-list a:hover { background: var(--card-hover); }
+    .link-list a:focus-visible { outline-offset: -2px; }
+    .link-title { display: block; color: var(--foreground); font-weight: 500; }
+    .link-text { display: block; color: var(--muted-foreground); }
     .site-footer {
       margin-top: 4rem;
-      font-size: var(--text-caption);
+      font-size: var(--text-small);
       color: var(--muted-foreground);
       display: flex;
       flex-direction: column;
@@ -169,7 +167,6 @@
       align-items: center;
       gap: 0.5rem;
       margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
     }
     .site-footer svg { width: 1.8em; height: 1.8em; }
     .legal-links {
@@ -194,20 +191,116 @@
     <a class="back" href="/">&larr; standby.design</a>
 
     <h1>Design Rules</h1>
-    <p class="lead">Übersicht über das qualitative Regelwerk für Layout und Bedienung. Eine Notiz pro Regel, hier die Tabelle mit Geltungsbereich und Einzeiler.</p>
 
-    <p class="agent-hint">Für Agenten: alle Regeln in einer Datei als <a href="/docs/rules.md">Markdown</a>. Die Begründungen hinter den Werkzeugen stehen unter <a href="/docs/research">Research</a>.</p>
-<aside class="callout callout-summary"><p class="callout-title">Was ist das?</p><p>Das qualitative Gegenstück zum Token-Generator. Der Generator liefert die messbaren Werte: Farben, Skalen, Radien, Schatten. Diese Sammlung liefert die Regeln, die man nicht exportieren kann: welches Verhalten wofür, wie eine Karte innen aufgebaut ist, wie Elemente gruppiert werden, wann Farbe etwas bedeuten darf. Zielgruppe sind Agenten, die Layouts bauen, und Menschen, die deren Ergebnis prüfen.</p>
-</aside>
-<p>Wie die Regeln im Code geprüft werden, steht unter <a href="https://standby.design/docs/lint">standby.design/docs/lint</a>.</p>
-<hr>
+<p>Das qualitative Gegenstück zum Token-Generator. Der Generator liefert die messbaren Werte: Farben, Skalen, Radien, Schatten. Diese Sammlung liefert die Regeln, die man nicht exportieren kann: welches Verhalten wofür, wie eine Karte innen aufgebaut ist, wie Elemente gruppiert werden, wann Farbe etwas bedeuten darf. Zielgruppe sind Agenten, die Layouts bauen, und Menschen, die deren Ergebnis prüfen.</p>
+
+<nav class="actions"><a class="action" href="/docs/rules.md">Alle Regeln als Markdown</a><a class="action" href="/docs/lint">Design Lint</a><a class="action" href="/docs/research">Research</a></nav>
+<h2>Layout</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/layout-die-karte-hat-kein-padding"><span class="link-title">Die Karte hat kein Padding</span><span class="link-text">Padding im Abschnitt, nicht in der Karte. Nur so darf ein Bild randlos laufen</span></a></li>
+<li><a href="/docs/rules/layout-der-divider-ist-die-unterkante-einer-section"><span class="link-title">Der Divider ist die Unterkante einer Section</span><span class="link-text">Die Linie ist keine Komponente, sondern eine Kante. Der letzte Abschnitt hat keine</span></a></li>
+<li><a href="/docs/rules/layout-weniger-kanten-ruhigere-ansicht"><span class="link-title">Weniger Kanten, ruhigere Ansicht</span><span class="link-text">Ausrichtungskanten zählen und zusammenlegen. Nicht linksbündig mit zentriert mischen</span></a></li>
+<li><a href="/docs/rules/layout-die-titel-bilden-eine-gliederung"><span class="link-title">Die Titel bilden eine Gliederung</span><span class="link-text">Titel als Inhaltsverzeichnis. Titelstufe 1 einmal, nichts doppelt, jede Titelstufe sichtbar. Ein Titel benennt eine Sammlung, nie einen Zustand</span></a></li>
+<li><a href="/docs/rules/layout-eine-schmale-spalte-steht-in-der-mitte"><span class="link-title">Eine schmale Spalte steht in der Mitte</span><span class="link-text">Schmale Spalte mittig, Zurück und Titel an ihrer Kante. Vorgabe 48rem für Formulare</span></a></li>
+<li><a href="/docs/rules/layout-ein-bedienelement-steht-bei-dem-was-es-veraendert"><span class="link-title">Ein Bedienelement steht bei dem, was es verändert</span><span class="link-text">Steuerung steht in der Fläche dessen, was sie verändert. Aktionen einer Liste stehen über ihr</span></a></li>
+<li><a href="/docs/rules/layout-jeder-textbehaelter-haelt-jede-textmenge-aus"><span class="link-title">Jeder Textbehälter hält jede Textmenge aus</span><span class="link-text">Keine feste Höhe, Schrift relativ, Überlänge bricht um oder wird gekürzt. Nichts endet an einer Kante</span></a></li>
+<li><a href="/docs/rules/layout-erst-abstand-dann-flaeche-oder-linie"><span class="link-title">Erst Abstand, dann Fläche oder Linie</span><span class="link-text">Abstand gruppiert, Gleichrangiges gleich weit. Danach feine Linie für Einträge, Fläche für große Bereiche. Kräftige Linie nur zur Hervorhebung</span></a></li>
+<li><a href="/docs/rules/layout-jede-ansicht-folgt-dem-platz-und-bricht-bei-320-pixeln-um"><span class="link-title">Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um</span><span class="link-text">Layout nach Platz, nicht Gerät. Umbruch bei 320 ohne waagerechtes Scrollen. Abstand zu System- und fixierten Leisten</span></a></li>
+</ul>
+<h2>Fluss</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/fluss-eine-entitaet-hat-ihren-screen-ein-teil-bleibt-bei-ihr"><span class="link-title">Eine Entität hat ihren Screen, ein Teil bleibt bei ihr</span><span class="link-text">Jede Entität hat einen Screen mit allen Details. Listen zeigen Kurzform. Teile bleiben bei ihrer Entität</span></a></li>
+<li><a href="/docs/rules/fluss-der-anlass-schneidet-die-menge-waehlt-die-form"><span class="link-title">Der Anlass schneidet, die Menge wählt die Form</span><span class="link-text">Ein Anlass, ein Abschnitt. Die Menge macht Screens daraus. Nie ein Menü im Menü</span></a></li>
+<li><a href="/docs/rules/fluss-ein-pop-up-unterbricht-es-fuehrt-nicht"><span class="link-title">Ein Pop-up unterbricht, es führt nicht</span><span class="link-text">Mehr als eine Eingabe oder mehr als ein Hinweis: dann ein eigener Screen</span></a></li>
+<li><a href="/docs/rules/fluss-leer-ist-ein-zustand-keine-luecke"><span class="link-title">Leer ist ein Zustand, keine Lücke</span><span class="link-text">Drei Sorten leer, drei Antworten. Eine unbeschriebene Fläche ist keine</span></a></li>
+<li><a href="/docs/rules/fluss-der-platz-ist-da-bevor-die-daten-kommen"><span class="link-title">Der Platz ist da, bevor die Daten kommen</span><span class="link-text">Nichts springt, auch nicht durch die Scrollleiste. Unter 200ms gar kein Ladehinweis</span></a></li>
+<li><a href="/docs/rules/fluss-der-zustand-der-ansicht-steht-in-der-adresse"><span class="link-title">Der Zustand der Ansicht steht in der Adresse</span><span class="link-text">Filter, Tab, Seite in der URL. Zurück stellt alles wieder her</span></a></li>
+<li><a href="/docs/rules/fluss-eine-eingabe-wechselt-nie-von-selbst-den-ort"><span class="link-title">Eine Eingabe wechselt nie von selbst den Ort</span><span class="link-text">Eine Auswahl allein öffnet keine Seite und sendet nichts ab</span></a></li>
+<li><a href="/docs/rules/fluss-eine-zeitgrenze-warnt-vorher"><span class="link-title">Eine Zeitgrenze warnt vorher</span><span class="link-text">Warnung vor Ablauf, Verlängern, Eingaben bleiben</span></a></li>
+<li><a href="/docs/rules/fluss-was-vorweg-angezeigt-wird-wird-bei-fehler-zurueckgenommen"><span class="link-title">Was vorweg angezeigt wird, wird bei Fehler zurückgenommen</span><span class="link-text">Lehnt der Server ab, verschwindet die Änderung sichtbar</span></a></li>
+<li><a href="/docs/rules/fluss-die-sprache-kommt-aus-der-einstellung-nicht-aus-dem-ort"><span class="link-title">Die Sprache kommt aus der Einstellung, nicht aus dem Ort</span><span class="link-text">Aus Browser oder Konto, nie aus IP oder Standort</span></a></li>
+<li><a href="/docs/rules/fluss-konfiguration-bekommt-eine-seite-ansichts-einstellungen-bleiben"><span class="link-title">Konfiguration bekommt eine Seite, Ansichts-Einstellungen bleiben</span><span class="link-text">Filter wirken sofort auf der Seite. Was gespeichert wird, bekommt eine eigene Seite</span></a></li>
+<li><a href="/docs/rules/fluss-ein-ablauf-mit-schritten-zeigt-wie-weit-man-ist"><span class="link-title">Ein Ablauf mit Schritten zeigt, wie weit man ist</span><span class="link-text">Fortschritt sichtbar, ein Balken reicht. Zurück ohne Verlust</span></a></li>
+<li><a href="/docs/rules/fluss-ein-fehler-steht-dort-wo-er-entstanden-ist"><span class="link-title">Ein Fehler steht dort, wo er entstanden ist</span><span class="link-text">Am Feld, nicht im Pop-up. Sagt was zu tun ist. Eingaben bleiben. Wird angesagt. Ein Hinweis lässt sich schließen</span></a></li>
+</ul>
+<h2>Form</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/form-konzentrische-radien"><span class="link-title">Konzentrische Radien</span><span class="link-text"><code>r_innen = r_außen − Abstand</code></span></a></li>
+<li><a href="/docs/rules/form-senkrechtes-padding-wird-optisch-ausgeglichen"><span class="link-title">Senkrechtes Padding wird optisch ausgeglichen</span><span class="link-text">14 senkrecht gegen 16 waagerecht, damit es gleich aussieht</span></a></li>
+</ul>
+<h2>Fläche</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/flaeche-die-ebene-folgt-der-rolle-nicht-der-schachtelung"><span class="link-title">Die Ebene folgt der Rolle, nicht der Schachtelung</span><span class="link-text">Geschlossene Menge, Ebene folgt der Rolle. Vorgabe drei</span></a></li>
+</ul>
+<h2>Bedienung</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/bedienung-verhalten-und-aussehen-bleiben-getrennt"><span class="link-title">Verhalten und Aussehen bleiben getrennt</span><span class="link-text">Fünf Verhaltensarten, Aussehen austauschbar. Das Wörterbuch sagt, welche Kombination wofür</span></a></li>
+<li><a href="/docs/rules/bedienung-verhalten-und-aussehen-werden-nicht-in-der-ansicht-nachgebaut"><span class="link-title">Verhalten und Aussehen werden nicht in der Ansicht nachgebaut</span><span class="link-text">Die Ansicht benutzt vorhandene Elemente. Sie definiert Verhalten und Aussehen nicht neu</span></a></li>
+<li><a href="/docs/rules/bedienung-die-hoehe-gehoert-der-zeile-nicht-dem-element"><span class="link-title">Die Höhe gehört der Zeile, nicht dem Element</span><span class="link-text">Alles in einer Zeile gleich hoch. Der Kontext sagt welche Höhe, nicht das Bauteil</span></a></li>
+<li><a href="/docs/rules/bedienung-kurze-zustaende-verschieben-dauerhafte-wechseln-die-palette"><span class="link-title">Kurze Zustände verschieben, dauerhafte wechseln die Palette</span><span class="link-text">Hover eine Stufe heller, Gedrückt eine dunkler, in beiden Modi gleich. „An&quot; wechselt die Palette</span></a></li>
+<li><a href="/docs/rules/bedienung-ein-tooltip-ergaenzt-er-traegt-nie-allein"><span class="link-title">Ein Tooltip ergänzt, er trägt nie allein</span><span class="link-text">Wichtiges steht sichtbar. Tooltip auch per Fokus, schließt mit Esc</span></a></li>
+<li><a href="/docs/rules/bedienung-eine-handlung-loest-beim-loslassen-aus"><span class="link-title">Eine Handlung löst beim Loslassen aus</span><span class="link-text">Beim Loslassen, nicht beim Drücken. Wer abrutscht, bricht ab</span></a></li>
+<li><a href="/docs/rules/bedienung-was-sich-von-selbst-bewegt-laesst-sich-anhalten"><span class="link-title">Was sich von selbst bewegt, lässt sich anhalten</span><span class="link-text">Über fünf Sekunden Bewegung: Pause-Knopf. Ton nie von selbst</span></a></li>
+<li><a href="/docs/rules/bedienung-gewicht-ist-ein-budget-ein-primary-pro-ansicht"><span class="link-title">Gewicht ist ein Budget, ein Primary pro Ansicht</span><span class="link-text">Höchstens ein Primary pro Ansicht. Beschriftung ist eine Handlung, kein Zustand</span></a></li>
+<li><a href="/docs/rules/bedienung-ein-button-ist-nie-gesperrt"><span class="link-title">Ein Button ist nie gesperrt</span><span class="link-text">Aktiv lassen und beim Klick zeigen, was fehlt. Gesperrt nur während der Anfrage</span></a></li>
+<li><a href="/docs/rules/bedienung-eine-lange-auswahl-laesst-sich-durchsuchen"><span class="link-title">Eine lange Auswahl lässt sich durchsuchen</span><span class="link-text">Ab einer Schwelle Suche oder Gruppen. Korridor 7-15, Vorgabe 10</span></a></li>
+<li><a href="/docs/rules/bedienung-jede-geste-hat-einen-zweiten-weg-per-klick"><span class="link-title">Jede Geste hat einen zweiten Weg per Klick</span><span class="link-text">Ziehen, Wischen, Schütteln: dasselbe Ergebnis auch per Klick und Tastatur</span></a></li>
+<li><a href="/docs/rules/bedienung-bewegung-hat-einen-wert-und-haelt-nichts-auf"><span class="link-title">Bewegung hat einen Wert und hält nichts auf</span><span class="link-text">Eine Dauer als Token, nur <code>transform</code> und <code>opacity</code>, Eingabe bricht ab. Reduziert: sofort</span></a></li>
+<li><a href="/docs/rules/bedienung-alles-geht-mit-der-tastatur-in-der-reihenfolge-des-bildes"><span class="link-title">Alles geht mit der Tastatur, in der Reihenfolge des Bildes</span><span class="link-text">Alles per Tab, in der Reihenfolge des Bildes. Globale Kürzel mit Strg, Alt oder Cmd</span></a></li>
+<li><a href="/docs/rules/bedienung-der-fokus-ist-sichtbar-und-hat-immer-einen-ort"><span class="link-title">Der Fokus ist sichtbar und hat immer einen Ort</span><span class="link-text">Immer sichtbar, gleich gebaut, nie verdeckt. Nach jedem Wechsel ein festes Ziel</span></a></li>
+<li><a href="/docs/rules/bedienung-name-und-zustand-stehen-im-code"><span class="link-title">Name und Zustand stehen im Code</span><span class="link-text">Zugänglicher Name mit sichtbarem Text, Zustand als Attribut</span></a></li>
+<li><a href="/docs/rules/bedienung-zerstoerendes-trifft-man-nicht-aus-versehen"><span class="link-title">Zerstörendes trifft man nicht aus Versehen</span><span class="link-text">Nie neben dem Häufigen. Im Dialog Fokus auf Abbrechen, Gegenstand genannt</span></a></li>
+<li><a href="/docs/rules/bedienung-klickbares-hat-eine-flaeche-und-nur-klickbares-sieht-so-aus"><span class="link-title">Klickbares hat eine Fläche, und nur Klickbares sieht so aus</span><span class="link-text">Echte Trefferfläche, nie unter 24 Pixel. Was nichts tut, hebt sich nicht ab und sieht nicht klickbar aus</span></a></li>
+</ul>
+<h2>Formular</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/formular-was-der-nutzer-tippt-oder-einfuegt-kommt-an"><span class="link-title">Was der Nutzer tippt oder einfügt, kommt an</span><span class="link-text">Nie Einfügen sperren, nie still Zeichen schlucken</span></a></li>
+<li><a href="/docs/rules/formular-was-ein-feld-beschreibt-steht-im-feld"><span class="link-title">Was ein Feld beschreibt, steht im Feld</span><span class="link-text">Lupe, Einheit, Vorzeichen im Rahmen. Handelndes am Ende</span></a></li>
+<li><a href="/docs/rules/formular-was-zusammen-gespeichert-wird-steht-in-einem-formular"><span class="link-title">Was zusammen gespeichert wird, steht in einem Formular</span><span class="link-text">Ein <code>form</code> um gemeinsam gespeicherte Felder. Enter speichert</span></a></li>
+<li><a href="/docs/rules/formular-der-nutzer-tippt-nur-was-das-system-nicht-weiss"><span class="link-title">Der Nutzer tippt nur, was das System nicht weiß</span><span class="link-text">Nichts abfragen, was das System weiß. <code>type</code>, <code>inputmode</code>, <code>autocomplete</code></span></a></li>
+</ul>
+<h2>Inhalt</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/inhalt-lange-zeichenketten-stehen-in-gruppen"><span class="link-title">Lange Zeichenketten stehen in Gruppen</span><span class="link-text">IBAN, Telefon, Codes in Gruppen. Kopieren ohne Trennzeichen</span></a></li>
+<li><a href="/docs/rules/inhalt-struktur-steckt-im-element"><span class="link-title">Struktur steckt im Element</span><span class="link-text"><code>table</code>, Liste, Feldgruppe, benannte Seitenbereiche, Sprung zum Inhalt</span></a></li>
+<li><a href="/docs/rules/inhalt-text-spricht-die-sprache-des-nutzers"><span class="link-title">Text spricht die Sprache des Nutzers</span><span class="link-text">Sagen, was für den Nutzer passiert. Keine Codes, keine internen Namen</span></a></li>
+<li><a href="/docs/rules/inhalt-alles-hat-eine-textfassung"><span class="link-title">Alles hat eine Textfassung</span><span class="link-text">Alternativtext, Untertitel, Transkript. Text nie als Grafik</span></a></li>
+<li><a href="/docs/rules/inhalt-zahlen-daten-und-betraege-folgen-dem-sprachraum"><span class="link-title">Zahlen, Daten und Beträge folgen dem Sprachraum</span><span class="link-text">Format aus CLDR für den Sprachraum der Einstellung. Gespeichert wird neutral. Gruppiert ab 5 Stellen</span></a></li>
+</ul>
+<h2>Zustand</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus"><span class="link-title">Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus</span><span class="link-text">Ein Wert kann nicht Text und Fläche zugleich sein. Der Untergrund entscheidet. Ein Hinweis bleibt in einer Familie</span></a></li>
+<li><a href="/docs/rules/zustand-eine-bedeutung-ueberall-gleich"><span class="link-title">Eine Bedeutung, überall gleich</span><span class="link-text">Eine Handlung, ein Name, ein Icon. Ein Wert, eine Grenze, überall. Eine Sorte Inhalt, eine Form</span></a></li>
+</ul>
+<h2>Typografie</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/typografie-betone-mit-einem-mittel-nicht-mit-zweien"><span class="link-title">Betone mit einem Mittel, nicht mit zweien</span><span class="link-text">Größe oder Gewicht, nie beides. Die große Zahl läuft normal. Titelstufen ausgenommen</span></a></li>
+<li><a href="/docs/rules/typografie-zahlenspalten-stehen-rechtsbuendig"><span class="link-title">Zahlenspalten stehen rechtsbündig</span><span class="link-text">Größenordnung wird an der Länge lesbar</span></a></li>
+<li><a href="/docs/rules/typografie-icons-sind-auf-die-schrift-abgestimmt"><span class="link-title">Icons sind auf die Schrift abgestimmt</span><span class="link-text">Wie ein Schriftzeichen behandeln. Abstand optisch je Icon, nicht ein fester gap</span></a></li>
+<li><a href="/docs/rules/typografie-fliesstext-hat-eine-hoechstbreite"><span class="link-title">Fließtext hat eine Höchstbreite</span><span class="link-text">Höchstbreite in Zeichen als Token. Korridor 45-80, Vorgabe 65</span></a></li>
+<li><a href="/docs/rules/typografie-jeder-textstil-hat-eine-rolle"><span class="link-title">Jeder Textstil hat eine Rolle</span><span class="link-text">Jeder Stil eine Rolle, nie nach Datentyp, zwei Stufen Abstand, Display-Schrift nur an einer Rolle. Korridor 4-7, Vorgabe 5</span></a></li>
+</ul>
+<h2>Farbe und Tokens</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/farbe-werte-kommen-aus-tokens-nie-aus-der-hand"><span class="link-title">Werte kommen aus Tokens, nie aus der Hand</span><span class="link-text">Kein Hex, keine Pixelzahl in der Ansicht. Dazu: was Material ist</span></a></li>
+<li><a href="/docs/rules/farbe-hell-und-dunkel-sind-zwei-entwuerfe-keine-umkehrung"><span class="link-title">Hell und Dunkel sind zwei Entwürfe, keine Umkehrung</span><span class="link-text">Beide Erscheinungen einzeln festgelegt und einzeln geprüft. Der Nutzer entscheidet</span></a></li>
+<li><a href="/docs/rules/farbe-kontrast-hat-eine-untergrenze"><span class="link-title">Kontrast hat eine Untergrenze</span><span class="link-text">Text 4,5:1, Grenzen 3:1, in jedem Zustand. Systemkontrast wird beachtet</span></a></li>
+<li><a href="/docs/rules/farbe-farbe-traegt-nie-allein"><span class="link-title">Farbe trägt nie allein</span><span class="link-text">Zustände und Datenreihen sind ohne Farbton erkennbar. Ein Merkmal reicht: Fläche, Rand, Strich, Punkt, Fett oder Helligkeit</span></a></li>
+</ul>
+<h2>Stack</h2>
+<ul class="link-list">
+<li><a href="/docs/rules/stack-utility-klassen-statt-inline-styles"><span class="link-title">Utility-Klassen statt Inline-Styles</span><span class="link-text">Inline-Style ist der Ausstieg aus dem System</span></a></li>
+<li><a href="/docs/rules/stack-abstand-ueber-gap-nicht-ueber-margins-am-kind"><span class="link-title">Abstand über gap, nicht über Margins am Kind</span><span class="link-text">Der Abstand gehört dem Container</span></a></li>
+<li><a href="/docs/rules/stack-keine-deckkraft-modifier-auf-semantischen-farben"><span class="link-title">Keine Deckkraft-Modifier auf semantischen Farben</span><span class="link-text">Kein <code>bg-primary/10</code>. Benannte Stufen statt Deckkraft</span></a></li>
+<li><a href="/docs/rules/stack-was-der-browser-mitbringt-wird-gestaltet-oder-ersetzt"><span class="link-title">Was der Browser mitbringt, wird gestaltet oder ersetzt</span><span class="link-text">Nichts im Browser-Aussehen. <code>color-scheme</code>, gestalten oder ersetzen</span></a></li>
+</ul>
 <h2>Wie eine Regel aufgebaut ist</h2>
 <p>Jede Notiz folgt demselben Schnitt:</p>
 <ul>
 <li><strong>Regel</strong> — ein Satz, Imperativ, ohne Einschränkung</li>
 <li><strong>Warum</strong> — der Grund, aus dem sich die Regel im Zweifel selbst herleiten lässt</li>
 <li><strong>Woran Du den Verstoß erkennst</strong> — das Merkmal, nach dem im Code gesucht werden kann</li>
-<li><strong>Richtig / falsch</strong> — Wireframe oder Minimalbeispiel</li>
+<li><strong>Richtig / falsch</strong> — Wireframe als Bild, dazu ein Minimalbeispiel, wo es hilft</li>
 <li><strong>Grenzen</strong> — wann die Regel nicht greift</li>
 </ul>
 <p>Das Warum ist kein Beiwerk. Ohne Grund baut ein Agent die Regel weg, sobald sie im konkreten Fall unbequem wird.</p>
@@ -240,448 +333,6 @@
 </tr>
 </tbody></table></div>
 <p>Dazu sagt <code>applies-to</code>, für welche Techniken eine Regel gedacht ist. Damit lässt sich die Sammlung später gefiltert exportieren: ein Agent bekommt genau die Regeln, die zu seinem Projekt passen, statt aller.</p>
-<hr>
-<h2>Layout</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/layout-die-karte-hat-kein-padding">Die Karte hat kein Padding</a></td>
-<td>universal</td>
-<td>Padding im Abschnitt, nicht in der Karte. Nur so darf ein Bild randlos laufen</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-der-divider-ist-die-unterkante-einer-section">Der Divider ist die Unterkante einer Section</a></td>
-<td>universal</td>
-<td>Die Linie ist keine Komponente, sondern eine Kante. Der letzte Abschnitt hat keine</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-weniger-kanten-ruhigere-ansicht">Weniger Kanten, ruhigere Ansicht</a></td>
-<td>universal</td>
-<td>Ausrichtungskanten zählen und zusammenlegen. Nicht linksbündig mit zentriert mischen</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-die-titel-bilden-eine-gliederung">Die Titel bilden eine Gliederung</a></td>
-<td>universal</td>
-<td>Titel als Inhaltsverzeichnis. Titelstufe 1 einmal, nichts doppelt, jede Titelstufe sichtbar. Ein Titel benennt eine Sammlung, nie einen Zustand</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-eine-schmale-spalte-steht-in-der-mitte">Eine schmale Spalte steht in der Mitte</a></td>
-<td>universal</td>
-<td>Schmale Spalte mittig, Zurück und Titel an ihrer Kante. Vorgabe 48rem für Formulare</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-ein-bedienelement-steht-bei-dem-was-es-veraendert">Ein Bedienelement steht bei dem, was es verändert</a></td>
-<td>universal</td>
-<td>Steuerung steht in der Fläche dessen, was sie verändert. Aktionen einer Liste stehen über ihr</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-jeder-textbehaelter-haelt-jede-textmenge-aus">Jeder Textbehälter hält jede Textmenge aus</a></td>
-<td>universal</td>
-<td>Keine feste Höhe, Schrift relativ, Überlänge bricht um oder wird gekürzt. Nichts endet an einer Kante</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-erst-abstand-dann-flaeche-oder-linie">Erst Abstand, dann Fläche oder Linie</a></td>
-<td>universal</td>
-<td>Abstand gruppiert, Gleichrangiges gleich weit. Danach feine Linie für Einträge, Fläche für große Bereiche. Kräftige Linie nur zur Hervorhebung</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/layout-jede-ansicht-folgt-dem-platz-und-bricht-bei-320-pixeln-um">Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um</a></td>
-<td>universal</td>
-<td>Layout nach Platz, nicht Gerät. Umbruch bei 320 ohne waagerechtes Scrollen. Abstand zu System- und fixierten Leisten</td>
-</tr>
-</tbody></table></div>
-<h2>Fluss</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/fluss-eine-entitaet-hat-ihren-screen-ein-teil-bleibt-bei-ihr">Eine Entität hat ihren Screen, ein Teil bleibt bei ihr</a></td>
-<td>universal</td>
-<td>Jede Entität hat einen Screen mit allen Details. Listen zeigen Kurzform. Teile bleiben bei ihrer Entität</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-der-anlass-schneidet-die-menge-waehlt-die-form">Der Anlass schneidet, die Menge wählt die Form</a></td>
-<td>universal</td>
-<td>Ein Anlass, ein Abschnitt. Die Menge macht Screens daraus. Nie ein Menü im Menü</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-ein-pop-up-unterbricht-es-fuehrt-nicht">Ein Pop-up unterbricht, es führt nicht</a></td>
-<td>universal</td>
-<td>Mehr als eine Eingabe oder mehr als ein Hinweis: dann ein eigener Screen</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-leer-ist-ein-zustand-keine-luecke">Leer ist ein Zustand, keine Lücke</a></td>
-<td>universal</td>
-<td>Drei Sorten leer, drei Antworten. Eine unbeschriebene Fläche ist keine</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-der-platz-ist-da-bevor-die-daten-kommen">Der Platz ist da, bevor die Daten kommen</a></td>
-<td>universal</td>
-<td>Nichts springt, auch nicht durch die Scrollleiste. Unter 200ms gar kein Ladehinweis</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-der-zustand-der-ansicht-steht-in-der-adresse">Der Zustand der Ansicht steht in der Adresse</a></td>
-<td>universal</td>
-<td>Filter, Tab, Seite in der URL. Zurück stellt alles wieder her</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-eine-eingabe-wechselt-nie-von-selbst-den-ort">Eine Eingabe wechselt nie von selbst den Ort</a></td>
-<td>universal</td>
-<td>Eine Auswahl allein öffnet keine Seite und sendet nichts ab</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-eine-zeitgrenze-warnt-vorher">Eine Zeitgrenze warnt vorher</a></td>
-<td>universal</td>
-<td>Warnung vor Ablauf, Verlängern, Eingaben bleiben</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-was-vorweg-angezeigt-wird-wird-bei-fehler-zurueckgenommen">Was vorweg angezeigt wird, wird bei Fehler zurückgenommen</a></td>
-<td>universal</td>
-<td>Lehnt der Server ab, verschwindet die Änderung sichtbar</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-die-sprache-kommt-aus-der-einstellung-nicht-aus-dem-ort">Die Sprache kommt aus der Einstellung, nicht aus dem Ort</a></td>
-<td>universal</td>
-<td>Aus Browser oder Konto, nie aus IP oder Standort</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-konfiguration-bekommt-eine-seite-ansichts-einstellungen-bleiben">Konfiguration bekommt eine Seite, Ansichts-Einstellungen bleiben</a></td>
-<td>universal</td>
-<td>Filter wirken sofort auf der Seite. Was gespeichert wird, bekommt eine eigene Seite</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-ein-ablauf-mit-schritten-zeigt-wie-weit-man-ist">Ein Ablauf mit Schritten zeigt, wie weit man ist</a></td>
-<td>universal</td>
-<td>Fortschritt sichtbar, ein Balken reicht. Zurück ohne Verlust</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/fluss-ein-fehler-steht-dort-wo-er-entstanden-ist">Ein Fehler steht dort, wo er entstanden ist</a></td>
-<td>universal</td>
-<td>Am Feld, nicht im Pop-up. Sagt was zu tun ist. Eingaben bleiben. Wird angesagt. Ein Hinweis lässt sich schließen</td>
-</tr>
-</tbody></table></div>
-<h2>Form</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/form-konzentrische-radien">Konzentrische Radien</a></td>
-<td>universal</td>
-<td><code>r_innen = r_außen − Abstand</code></td>
-</tr>
-<tr>
-<td><a href="/docs/rules/form-senkrechtes-padding-wird-optisch-ausgeglichen">Senkrechtes Padding wird optisch ausgeglichen</a></td>
-<td>universal</td>
-<td>14 senkrecht gegen 16 waagerecht, damit es gleich aussieht</td>
-</tr>
-</tbody></table></div>
-<h2>Fläche</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/flaeche-die-ebene-folgt-der-rolle-nicht-der-schachtelung">Die Ebene folgt der Rolle, nicht der Schachtelung</a></td>
-<td>universal</td>
-<td>Geschlossene Menge, Ebene folgt der Rolle. Vorgabe drei</td>
-</tr>
-</tbody></table></div>
-<h2>Bedienung</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/bedienung-verhalten-und-aussehen-bleiben-getrennt">Verhalten und Aussehen bleiben getrennt</a></td>
-<td>universal</td>
-<td>Fünf Verhaltensarten, Aussehen austauschbar. Das Wörterbuch sagt, welche Kombination wofür</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-verhalten-und-aussehen-werden-nicht-in-der-ansicht-nachgebaut">Verhalten und Aussehen werden nicht in der Ansicht nachgebaut</a></td>
-<td>universal</td>
-<td>Die Ansicht benutzt vorhandene Elemente. Sie definiert Verhalten und Aussehen nicht neu</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-die-hoehe-gehoert-der-zeile-nicht-dem-element">Die Höhe gehört der Zeile, nicht dem Element</a></td>
-<td>universal</td>
-<td>Alles in einer Zeile gleich hoch. Der Kontext sagt welche Höhe, nicht das Bauteil</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-kurze-zustaende-verschieben-dauerhafte-wechseln-die-palette">Kurze Zustände verschieben, dauerhafte wechseln die Palette</a></td>
-<td>universal</td>
-<td>Hover eine Stufe heller, Gedrückt eine dunkler, in beiden Modi gleich. „An&quot; wechselt die Palette</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-ein-tooltip-ergaenzt-er-traegt-nie-allein">Ein Tooltip ergänzt, er trägt nie allein</a></td>
-<td>universal</td>
-<td>Wichtiges steht sichtbar. Tooltip auch per Fokus, schließt mit Esc</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-eine-handlung-loest-beim-loslassen-aus">Eine Handlung löst beim Loslassen aus</a></td>
-<td>universal</td>
-<td>Beim Loslassen, nicht beim Drücken. Wer abrutscht, bricht ab</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-was-sich-von-selbst-bewegt-laesst-sich-anhalten">Was sich von selbst bewegt, lässt sich anhalten</a></td>
-<td>universal</td>
-<td>Über fünf Sekunden Bewegung: Pause-Knopf. Ton nie von selbst</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-gewicht-ist-ein-budget-ein-primary-pro-ansicht">Gewicht ist ein Budget, ein Primary pro Ansicht</a></td>
-<td>universal</td>
-<td>Höchstens ein Primary pro Ansicht. Beschriftung ist eine Handlung, kein Zustand</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-ein-button-ist-nie-gesperrt">Ein Button ist nie gesperrt</a></td>
-<td>universal</td>
-<td>Aktiv lassen und beim Klick zeigen, was fehlt. Gesperrt nur während der Anfrage</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-eine-lange-auswahl-laesst-sich-durchsuchen">Eine lange Auswahl lässt sich durchsuchen</a></td>
-<td>universal</td>
-<td>Ab einer Schwelle Suche oder Gruppen. Korridor 7-15, Vorgabe 10</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-jede-geste-hat-einen-zweiten-weg-per-klick">Jede Geste hat einen zweiten Weg per Klick</a></td>
-<td>universal</td>
-<td>Ziehen, Wischen, Schütteln: dasselbe Ergebnis auch per Klick und Tastatur</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-bewegung-hat-einen-wert-und-haelt-nichts-auf">Bewegung hat einen Wert und hält nichts auf</a></td>
-<td>universal</td>
-<td>Eine Dauer als Token, nur <code>transform</code> und <code>opacity</code>, Eingabe bricht ab. Reduziert: sofort</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-alles-geht-mit-der-tastatur-in-der-reihenfolge-des-bildes">Alles geht mit der Tastatur, in der Reihenfolge des Bildes</a></td>
-<td>universal</td>
-<td>Alles per Tab, in der Reihenfolge des Bildes. Globale Kürzel mit Strg, Alt oder Cmd</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-der-fokus-ist-sichtbar-und-hat-immer-einen-ort">Der Fokus ist sichtbar und hat immer einen Ort</a></td>
-<td>universal</td>
-<td>Immer sichtbar, gleich gebaut, nie verdeckt. Nach jedem Wechsel ein festes Ziel</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-name-und-zustand-stehen-im-code">Name und Zustand stehen im Code</a></td>
-<td>universal</td>
-<td>Zugänglicher Name mit sichtbarem Text, Zustand als Attribut</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-zerstoerendes-trifft-man-nicht-aus-versehen">Zerstörendes trifft man nicht aus Versehen</a></td>
-<td>universal</td>
-<td>Nie neben dem Häufigen. Im Dialog Fokus auf Abbrechen, Gegenstand genannt</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/bedienung-klickbares-hat-eine-flaeche-und-nur-klickbares-sieht-so-aus">Klickbares hat eine Fläche, und nur Klickbares sieht so aus</a></td>
-<td>universal</td>
-<td>Echte Trefferfläche, nie unter 24 Pixel. Was nichts tut, hebt sich nicht ab und sieht nicht klickbar aus</td>
-</tr>
-</tbody></table></div>
-<h2>Formular</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/formular-was-der-nutzer-tippt-oder-einfuegt-kommt-an">Was der Nutzer tippt oder einfügt, kommt an</a></td>
-<td>universal</td>
-<td>Nie Einfügen sperren, nie still Zeichen schlucken</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/formular-was-ein-feld-beschreibt-steht-im-feld">Was ein Feld beschreibt, steht im Feld</a></td>
-<td>universal</td>
-<td>Lupe, Einheit, Vorzeichen im Rahmen. Handelndes am Ende</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/formular-was-zusammen-gespeichert-wird-steht-in-einem-formular">Was zusammen gespeichert wird, steht in einem Formular</a></td>
-<td>universal</td>
-<td>Ein <code>form</code> um gemeinsam gespeicherte Felder. Enter speichert</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/formular-der-nutzer-tippt-nur-was-das-system-nicht-weiss">Der Nutzer tippt nur, was das System nicht weiß</a></td>
-<td>universal</td>
-<td>Nichts abfragen, was das System weiß. <code>type</code>, <code>inputmode</code>, <code>autocomplete</code></td>
-</tr>
-</tbody></table></div>
-<h2>Inhalt</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/inhalt-lange-zeichenketten-stehen-in-gruppen">Lange Zeichenketten stehen in Gruppen</a></td>
-<td>universal</td>
-<td>IBAN, Telefon, Codes in Gruppen. Kopieren ohne Trennzeichen</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/inhalt-struktur-steckt-im-element">Struktur steckt im Element</a></td>
-<td>universal</td>
-<td><code>table</code>, Liste, Feldgruppe, benannte Seitenbereiche, Sprung zum Inhalt</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/inhalt-text-spricht-die-sprache-des-nutzers">Text spricht die Sprache des Nutzers</a></td>
-<td>universal</td>
-<td>Sagen, was für den Nutzer passiert. Keine Codes, keine internen Namen</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/inhalt-alles-hat-eine-textfassung">Alles hat eine Textfassung</a></td>
-<td>universal</td>
-<td>Alternativtext, Untertitel, Transkript. Text nie als Grafik</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/inhalt-zahlen-daten-und-betraege-folgen-dem-sprachraum">Zahlen, Daten und Beträge folgen dem Sprachraum</a></td>
-<td>universal</td>
-<td>Format aus CLDR für den Sprachraum der Einstellung. Gespeichert wird neutral. Gruppiert ab 5 Stellen</td>
-</tr>
-</tbody></table></div>
-<h2>Zustand</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus">Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus</a></td>
-<td>universal</td>
-<td>Ein Wert kann nicht Text und Fläche zugleich sein. Der Untergrund entscheidet. Ein Hinweis bleibt in einer Familie</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/zustand-eine-bedeutung-ueberall-gleich">Eine Bedeutung, überall gleich</a></td>
-<td>universal</td>
-<td>Eine Handlung, ein Name, ein Icon. Ein Wert, eine Grenze, überall. Eine Sorte Inhalt, eine Form</td>
-</tr>
-</tbody></table></div>
-<h2>Typografie</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/typografie-betone-mit-einem-mittel-nicht-mit-zweien">Betone mit einem Mittel, nicht mit zweien</a></td>
-<td>universal</td>
-<td>Größe oder Gewicht, nie beides. Die große Zahl läuft normal. Titelstufen ausgenommen</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/typografie-zahlenspalten-stehen-rechtsbuendig">Zahlenspalten stehen rechtsbündig</a></td>
-<td>universal</td>
-<td>Größenordnung wird an der Länge lesbar</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/typografie-icons-sind-auf-die-schrift-abgestimmt">Icons sind auf die Schrift abgestimmt</a></td>
-<td>universal</td>
-<td>Wie ein Schriftzeichen behandeln. Abstand optisch je Icon, nicht ein fester gap</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/typografie-fliesstext-hat-eine-hoechstbreite">Fließtext hat eine Höchstbreite</a></td>
-<td>universal</td>
-<td>Höchstbreite in Zeichen als Token. Korridor 45-80, Vorgabe 65</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/typografie-jeder-textstil-hat-eine-rolle">Jeder Textstil hat eine Rolle</a></td>
-<td>universal</td>
-<td>Jeder Stil eine Rolle, nie nach Datentyp, zwei Stufen Abstand, Display-Schrift nur an einer Rolle. Korridor 4-7, Vorgabe 5</td>
-</tr>
-</tbody></table></div>
-<h2>Farbe und Tokens</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/farbe-werte-kommen-aus-tokens-nie-aus-der-hand">Werte kommen aus Tokens, nie aus der Hand</a></td>
-<td>universal</td>
-<td>Kein Hex, keine Pixelzahl in der Ansicht. Dazu: was Material ist</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/farbe-hell-und-dunkel-sind-zwei-entwuerfe-keine-umkehrung">Hell und Dunkel sind zwei Entwürfe, keine Umkehrung</a></td>
-<td>universal</td>
-<td>Beide Erscheinungen einzeln festgelegt und einzeln geprüft. Der Nutzer entscheidet</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/farbe-kontrast-hat-eine-untergrenze">Kontrast hat eine Untergrenze</a></td>
-<td>universal</td>
-<td>Text 4,5:1, Grenzen 3:1, in jedem Zustand. Systemkontrast wird beachtet</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/farbe-farbe-traegt-nie-allein">Farbe trägt nie allein</a></td>
-<td>universal</td>
-<td>Zustände und Datenreihen sind ohne Farbton erkennbar. Ein Merkmal reicht: Fläche, Rand, Strich, Punkt, Fett oder Helligkeit</td>
-</tr>
-</tbody></table></div>
-<h2>Stack</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Regel</th>
-<th>Scope</th>
-<th>Kern</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/docs/rules/stack-utility-klassen-statt-inline-styles">Utility-Klassen statt Inline-Styles</a></td>
-<td>stack</td>
-<td>Inline-Style ist der Ausstieg aus dem System</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/stack-abstand-ueber-gap-nicht-ueber-margins-am-kind">Abstand über gap, nicht über Margins am Kind</a></td>
-<td>stack</td>
-<td>Der Abstand gehört dem Container</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/stack-keine-deckkraft-modifier-auf-semantischen-farben">Keine Deckkraft-Modifier auf semantischen Farben</a></td>
-<td>stack</td>
-<td>Kein <code>bg-primary/10</code>. Benannte Stufen statt Deckkraft</td>
-</tr>
-<tr>
-<td><a href="/docs/rules/stack-was-der-browser-mitbringt-wird-gestaltet-oder-ersetzt">Was der Browser mitbringt, wird gestaltet oder ersetzt</a></td>
-<td>stack</td>
-<td>Nichts im Browser-Aussehen. <code>color-scheme</code>, gestalten oder ersetzen</td>
-</tr>
-</tbody></table></div>
-<hr>
 <h2>Daneben, keine Regel</h2>
 <p><a href="/docs/rules/philosophie-body-role-und-skin">Body, Role und Skin</a> ist die persönliche Haltung: Cellular Design, die Wörter Body, Role und Skin, die Abgrenzung zu Atomic Design. Sie ist keine Regel dieser Sammlung. Die Notizen hier gelten auch ohne sie.</p>
 <h2>Was bewusst NICHT hier steht</h2>

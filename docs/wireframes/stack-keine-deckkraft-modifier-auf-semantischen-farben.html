@@ -1,0 +1,14 @@
+<!-- falsch: Das Etikett ist durchsichtig. Auf jedem Untergrund entsteht eine andere Farbe, und oben ist es kaum zu lesen. -->
+<div class="wf-code">bg-danger<span class="wf-accent">/20</span></div>
+<div class="wf-card">
+  <div class="wf-sec wf-between" style="min-height: 44px; background: oklch(0.5 0.12 25)"><span>Rechnung 1042</span><span class="wf-badge" style="background: oklch(0.74 0.15 25 / 20%); color: var(--wf-bad)">Überfällig</span></div>
+  <div class="wf-sec wf-between" style="min-height: 44px; background: var(--wf-fill)"><span>Rechnung 1043</span><span class="wf-badge" style="background: oklch(0.74 0.15 25 / 20%); color: var(--wf-bad)">Überfällig</span></div>
+  <div class="wf-sec wf-between" style="min-height: 44px"><span>Rechnung 1044</span><span class="wf-badge" style="background: oklch(0.74 0.15 25 / 20%); color: var(--wf-bad)">Überfällig</span></div>
+</div>
+<!-- richtig: Das Etikett hat eine eigene benannte Farbe. Es sieht überall gleich aus. -->
+<div class="wf-code">bg-danger<span class="wf-accent">-soft</span></div>
+<div class="wf-card">
+  <div class="wf-sec wf-between" style="min-height: 44px; background: oklch(0.5 0.12 25)"><span>Rechnung 1042</span><span class="wf-badge wf-note-bad wf-bad">Überfällig</span></div>
+  <div class="wf-sec wf-between" style="min-height: 44px; background: var(--wf-fill)"><span>Rechnung 1043</span><span class="wf-badge wf-note-bad wf-bad">Überfällig</span></div>
+  <div class="wf-sec wf-between" style="min-height: 44px"><span>Rechnung 1044</span><span class="wf-badge wf-note-bad wf-bad">Überfällig</span></div>
+</div>

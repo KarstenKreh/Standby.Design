@@ -28,7 +28,7 @@
       --text-h3: clamp(1.9344rem, 0.2719vw + 1.8707rem, 2.197rem);
       --text-h5: clamp(1.246rem, 0.0559vw + 1.2329rem, 1.3rem);
       --text-body-s: 1rem;
-      --text-caption: 0.7692rem;
+      --text-small: 0.875rem;
       --leading-h3: 1.2;
       --leading-h5: 1.3;
       --leading-body-s: 1.5;
@@ -37,6 +37,7 @@
       --background: oklch(0.145 0 0);
       --foreground: oklch(0.985 0 0);
       --card: oklch(0.205 0 0);
+      --card-hover: oklch(0.26 0 0);
       --muted-foreground: oklch(0.708 0 0);
       --border: oklch(1 0 0 / 10%);
       --emphasis: oklch(0.78 0.1 230);
@@ -62,13 +63,6 @@
       transition: color 0.2s, background 0.2s;
     }
     .back:hover { color: var(--foreground); background: var(--card); }
-    .eyebrow {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.5rem;
-    }
     h1 {
       font-family: var(--font-heading);
       font-size: var(--text-h3);
@@ -95,11 +89,13 @@
     p, li { color: var(--muted-foreground); margin-bottom: 0.75em; }
     strong { color: var(--foreground); font-weight: 500; }
     ul, ol { padding-left: 1.25rem; margin-bottom: 0.75em; }
-    a { color: var(--emphasis); overflow-wrap: anywhere; }
+    a { color: var(--foreground); text-underline-offset: 0.2em; text-decoration-color: var(--muted-foreground); overflow-wrap: anywhere; }
+    a:hover { text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid var(--emphasis); outline-offset: 2px; }
     code { font-family: var(--font-mono); font-size: 0.9em; }
     pre {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: var(--text-small);
       line-height: 1.5;
       background: var(--card);
       border: 1px solid var(--border);
@@ -111,7 +107,6 @@
     }
     pre code { font-size: inherit; color: var(--foreground); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
-    .lead { font-size: 1.125rem; }
     .table-wrap { overflow-x: auto; margin-bottom: 1rem; }
     table { width: 100%; border-collapse: collapse; }
     th, td {
@@ -136,28 +131,31 @@
       margin-bottom: 1.25rem;
     }
     .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
-    .callout-title {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.35rem;
+    .callout-title { color: var(--foreground); font-weight: 500; margin-bottom: 0.25rem; }
+    .callout-tip p, .callout-tip li { color: var(--foreground); }
+    .meta { font-size: var(--text-small); margin-bottom: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+    .action {
+      padding: 0.5rem 0.875rem;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--foreground);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
     }
-    .callout-tip p:not(.callout-title) { color: var(--foreground); font-size: 1.125rem; }
-    .callout-tip .callout-title { color: var(--emphasis); }
-    .rule-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
-    }
-    .rule-meta dt { color: var(--muted-foreground); }
-    .rule-meta dd { color: var(--foreground); }
-    .agent-hint { font-size: 0.875rem; }
+    .action:hover { background: var(--card-hover); }
+    .link-list { list-style: none; padding: 0; margin: 0 0 1rem; background: var(--card); border-radius: 8px; overflow: hidden; }
+    .link-list li { margin: 0; }
+    .link-list li + li { border-top: 1px solid var(--border); }
+    .link-list a { display: block; padding: 0.75rem 1rem; text-decoration: none; transition: background 0.2s; }
+    .link-list a:hover { background: var(--card-hover); }
+    .link-list a:focus-visible { outline-offset: -2px; }
+    .link-title { display: block; color: var(--foreground); font-weight: 500; }
+    .link-text { display: block; color: var(--muted-foreground); }
     .site-footer {
       margin-top: 4rem;
-      font-size: var(--text-caption);
+      font-size: var(--text-small);
       color: var(--muted-foreground);
       display: flex;
       flex-direction: column;
@@ -169,7 +167,6 @@
       align-items: center;
       gap: 0.5rem;
       margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
     }
     .site-footer svg { width: 1.8em; height: 1.8em; }
     .legal-links {
@@ -193,8 +190,8 @@
   <main>
     <a class="back" href="/docs/rules">&larr; Design Rules</a>
 
-    <p class="eyebrow">Philosophie</p>
     <h1>Body, Role und Skin</h1>
+    <p class="meta">Philosophie</p>
 
 <pre><code>        ╔═══════════════════════════════════════╗
         ║ ┌───────────────────────────────────┐ ║

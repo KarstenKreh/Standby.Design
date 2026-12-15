@@ -1,0 +1,10 @@
+<!-- falsch: Der gewählte Filter unterscheidet sich nur durch die Schriftfarbe. Ohne Farbe ist er nicht mehr zu finden. -->
+<div class="wf-card">
+  <div class="wf-sec wf-stack-s wf-line"><span class="wf-muted">Mit Farbe</span><div class="wf-row"><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Alle</span><span class="wf-btn" style="color: oklch(0.86 0.12 60)">Offen</span><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Bezahlt</span></div></div>
+  <div class="wf-sec wf-stack-s"><span class="wf-muted">Ohne Farbe</span><div class="wf-row" style="filter: grayscale(1)"><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Alle</span><span class="wf-btn" style="color: oklch(0.86 0.12 60)">Offen</span><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Bezahlt</span></div></div>
+</div>
+<!-- richtig: Der gewählte Filter hat eine eigene helle Fläche. Du erkennst ihn auch in Graustufen. -->
+<div class="wf-card">
+  <div class="wf-sec wf-stack-s wf-line"><span class="wf-muted">Mit Farbe</span><div class="wf-row"><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Alle</span><span class="wf-btn" style="background: oklch(0.82 0.12 60); color: var(--wf-canvas)">Offen</span><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Bezahlt</span></div></div>
+  <div class="wf-sec wf-stack-s"><span class="wf-muted">Ohne Farbe</span><div class="wf-row" style="filter: grayscale(1)"><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Alle</span><span class="wf-btn" style="background: oklch(0.82 0.12 60); color: var(--wf-canvas)">Offen</span><span class="wf-btn" style="color: oklch(0.86 0.1 160)">Bezahlt</span></div></div>
+</div>

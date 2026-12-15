@@ -14,43 +14,6 @@ tags:
 > [!SUMMARY] Was ist das?
 > Das qualitative Gegenstück zum Token-Generator. Der Generator liefert die messbaren Werte: Farben, Skalen, Radien, Schatten. Diese Sammlung liefert die Regeln, die man nicht exportieren kann: welches Verhalten wofür, wie eine Karte innen aufgebaut ist, wie Elemente gruppiert werden, wann Farbe etwas bedeuten darf. Zielgruppe sind Agenten, die Layouts bauen, und Menschen, die deren Ergebnis prüfen.
 
-Wie die Regeln im Code geprüft werden, steht unter [standby.design/docs/lint](https://standby.design/docs/lint).
-
----
-
-## Wie eine Regel aufgebaut ist
-
-Jede Notiz folgt demselben Schnitt:
-
-- **Regel** — ein Satz, Imperativ, ohne Einschränkung
-- **Warum** — der Grund, aus dem sich die Regel im Zweifel selbst herleiten lässt
-- **Woran Du den Verstoß erkennst** — das Merkmal, nach dem im Code gesucht werden kann
-- **Richtig / falsch** — Wireframe oder Minimalbeispiel
-- **Grenzen** — wann die Regel nicht greift
-
-Das Warum ist kein Beiwerk. Ohne Grund baut ein Agent die Regel weg, sobald sie im konkreten Fall unbequem wird.
-
-## Hart und weich
-
-Manche Regeln enthalten eine Zahl. Die Zahl ist fast nie das Allgemeingültige daran, sie ist eine Frage der Handschrift. Solche Regeln trennen deshalb zwei Dinge:
-
-- **Hart** ist die Invariante: dass es überhaupt genau einen Wert gibt, dass er als Token steht, und in welchem Korridor er liegen darf.
-- **Weich** ist die Zahl im Korridor. Dafür nennt die Regel einen **Vorgabewert**, der gilt, solange das Projekt nichts anderes festlegt.
-
-So bleibt die Sammlung ohne Marken-Richtlinie benutzbar: ein Agent hat immer etwas Konkretes zur Hand, und eine Marke kann es überschreiben, ohne die Regel zu brechen. Im Frontmatter stehen dafür `korridor` und `default`.
-
-## Die drei Geltungsbereiche
-
-| `scope` | Bedeutung |
-|---|---|
-| `universal` | Gilt in jedem Projekt, unabhängig von Marke und Technik |
-| `stack` | Gilt innerhalb einer Technik (Web, React Native), aber projektübergreifend |
-| `project` | Bleibt im Repo. Steht nicht hier |
-
-Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit lässt sich die Sammlung später gefiltert exportieren: ein Agent bekommt genau die Regeln, die zu seinem Projekt passen, statt aller.
-
----
-
 ## Layout
 
 | Regel | Scope | Kern |
@@ -172,7 +135,36 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | [[Stack - Keine Deckkraft-Modifier auf semantischen Farben]] | stack | Kein `bg-primary/10`. Benannte Stufen statt Deckkraft |
 | [[Stack - Was der Browser mitbringt, wird gestaltet oder ersetzt]] | stack | Nichts im Browser-Aussehen. `color-scheme`, gestalten oder ersetzen |
 
----
+## Wie eine Regel aufgebaut ist
+
+Jede Notiz folgt demselben Schnitt:
+
+- **Regel** — ein Satz, Imperativ, ohne Einschränkung
+- **Warum** — der Grund, aus dem sich die Regel im Zweifel selbst herleiten lässt
+- **Woran Du den Verstoß erkennst** — das Merkmal, nach dem im Code gesucht werden kann
+- **Richtig / falsch** — Wireframe als Bild, dazu ein Minimalbeispiel, wo es hilft
+- **Grenzen** — wann die Regel nicht greift
+
+Das Warum ist kein Beiwerk. Ohne Grund baut ein Agent die Regel weg, sobald sie im konkreten Fall unbequem wird.
+
+## Hart und weich
+
+Manche Regeln enthalten eine Zahl. Die Zahl ist fast nie das Allgemeingültige daran, sie ist eine Frage der Handschrift. Solche Regeln trennen deshalb zwei Dinge:
+
+- **Hart** ist die Invariante: dass es überhaupt genau einen Wert gibt, dass er als Token steht, und in welchem Korridor er liegen darf.
+- **Weich** ist die Zahl im Korridor. Dafür nennt die Regel einen **Vorgabewert**, der gilt, solange das Projekt nichts anderes festlegt.
+
+So bleibt die Sammlung ohne Marken-Richtlinie benutzbar: ein Agent hat immer etwas Konkretes zur Hand, und eine Marke kann es überschreiben, ohne die Regel zu brechen. Im Frontmatter stehen dafür `korridor` und `default`.
+
+## Die drei Geltungsbereiche
+
+| `scope` | Bedeutung |
+|---|---|
+| `universal` | Gilt in jedem Projekt, unabhängig von Marke und Technik |
+| `stack` | Gilt innerhalb einer Technik (Web, React Native), aber projektübergreifend |
+| `project` | Bleibt im Repo. Steht nicht hier |
+
+Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit lässt sich die Sammlung später gefiltert exportieren: ein Agent bekommt genau die Regeln, die zu seinem Projekt passen, statt aller.
 
 ## Daneben, keine Regel
 

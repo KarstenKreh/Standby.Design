@@ -1,0 +1,18 @@
+<!-- falsch: Jede Zeile hat eine Linie und denselben Abstand. Wo die zweite Adresse beginnt, musst Du lesen. -->
+<div class="wf-card">
+  <div class="wf-list">
+    <div style="min-height: 34px"><span class="wf-strong">Rechnung an</span></div>
+    <div style="min-height: 34px"><span class="wf-muted">Straße</span><span>Lindenweg 4</span></div>
+    <div style="min-height: 34px"><span class="wf-muted">Ort</span><span>50667 Köln</span></div>
+    <div style="min-height: 34px"><span class="wf-strong">Lieferung an</span></div>
+    <div style="min-height: 34px"><span class="wf-muted">Straße</span><span>Am Hafen 12</span></div>
+    <div style="min-height: 34px"><span class="wf-muted">Ort</span><span>20457 Hamburg</span></div>
+  </div>
+</div>
+<!-- richtig: Enger Abstand hält zusammen, großer Abstand trennt. Du siehst zwei Adressen, ganz ohne Linien. -->
+<div class="wf-card">
+  <div class="wf-sec" style="display: flex; flex-direction: column; gap: 32px; padding-top: 14px; padding-bottom: 14px">
+    <div class="wf-stack-s" style="gap: 6px"><span class="wf-strong">Rechnung an</span><span class="wf-between"><span class="wf-muted">Straße</span><span>Lindenweg 4</span></span><span class="wf-between"><span class="wf-muted">Ort</span><span>50667 Köln</span></span></div>
+    <div class="wf-stack-s" style="gap: 6px"><span class="wf-strong">Lieferung an</span><span class="wf-between"><span class="wf-muted">Straße</span><span>Am Hafen 12</span></span><span class="wf-between"><span class="wf-muted">Ort</span><span>20457 Hamburg</span></span></div>
+  </div>
+</div>

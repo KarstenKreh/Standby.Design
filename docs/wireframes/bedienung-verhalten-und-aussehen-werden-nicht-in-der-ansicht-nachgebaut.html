@@ -1,0 +1,18 @@
+<!-- falsch: Jede Seite baut ihren Knopf selbst. Drei Seiten, drei verschiedene Knöpfe. -->
+<div class="wf-card">
+  <div class="wf-list">
+    <div style="min-height: 48px"><span>Kontakt</span><span class="wf-btn" style="height: 24px; border-radius: 2px; padding: 0 8px">Speichern</span></div>
+    <div style="min-height: 48px"><span>Rechnung</span><span class="wf-btn" style="height: 34px; border-radius: 17px; padding: 0 20px; background: oklch(0.47 0 0)">Speichern</span></div>
+    <div style="min-height: 48px"><span>Termin</span><span class="wf-btn" style="height: 30px; border-radius: 10px; padding: 0 14px; background: oklch(0.32 0 0)">Speichern</span></div>
+  </div>
+</div>
+<div class="wf-code wf-muted">&lt;div class="rounded px-2 …"&gt;</div>
+<!-- richtig: Alle Seiten benutzen denselben fertigen Knopf. Eine Änderung wirkt überall. -->
+<div class="wf-card">
+  <div class="wf-list">
+    <div style="min-height: 48px"><span>Kontakt</span><span class="wf-btn">Speichern</span></div>
+    <div style="min-height: 48px"><span>Rechnung</span><span class="wf-btn">Speichern</span></div>
+    <div style="min-height: 48px"><span>Termin</span><span class="wf-btn">Speichern</span></div>
+  </div>
+</div>
+<div class="wf-code wf-muted">&lt;Button&gt;</div>

@@ -1,0 +1,14 @@
+<!-- falsch: Das Padding liegt auf der Karte. Das Bild kann die Kante nicht erreichen. -->
+<div class="wf-card" style="padding: 14px 16px">
+  <div class="wf-img" style="height: 96px">Bild</div>
+  <div class="wf-title" style="margin-top: 14px">Haus am See</div>
+  <div class="wf-muted">Vier Zimmer, Garten</div>
+</div>
+<!-- richtig: Das Padding liegt im Abschnitt. Das Bild läuft bis an die Kante der Karte. -->
+<div class="wf-card">
+  <div class="wf-img" style="height: 110px">Bild</div>
+  <div style="padding: 14px 16px">
+    <div class="wf-title">Haus am See</div>
+    <div class="wf-muted">Vier Zimmer, Garten</div>
+  </div>
+</div>

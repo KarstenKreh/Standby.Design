@@ -1,0 +1,13 @@
+<!-- falsch: Die Knöpfe laufen aus dem Bild. Du musst die ganze Seite zur Seite schieben. -->
+<div class="wf-phone" style="height: 176px; position: relative">
+  <div class="wf-sec wf-title">Rechnungen</div>
+  <div class="wf-sec wf-row" style="padding-top: 0"><span class="wf-btn">Teilen</span><span class="wf-btn">Filtern</span><span class="wf-btn">Drucken</span></div>
+  <div class="wf-sec wf-between" style="width: 230px; border-top: 1px solid var(--wf-line)"><span>Familie Kraus</span><span class="wf-num">240 €</span></div>
+  <div style="position: absolute; left: 12px; right: 12px; bottom: 8px"><div class="wf-track"><div style="width: 60%; background: var(--wf-muted)"></div></div></div>
+</div>
+<!-- richtig: Die Knöpfe brechen in die nächste Zeile um. Alles ist da, ohne Schieben. -->
+<div class="wf-phone" style="height: 176px">
+  <div class="wf-sec wf-title">Rechnungen</div>
+  <div class="wf-sec wf-row" style="padding-top: 0; flex-wrap: wrap"><span class="wf-btn">Teilen</span><span class="wf-btn">Filtern</span><span class="wf-btn">Drucken</span></div>
+  <div class="wf-sec wf-between" style="border-top: 1px solid var(--wf-line)"><span>Familie Kraus</span><span class="wf-num">240 €</span></div>
+</div>

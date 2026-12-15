@@ -5,21 +5,25 @@ import {
   SITE,
   indexNotes,
   loadNotes,
+  loadWireframes,
   renderHtmlBody,
   renderMarkdownBody,
   renderMetaHtml,
   renderPage,
   updateSitemap,
+  withActions,
 } from './page-kit.mjs';
 
 const DOCS_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_DIR = path.join(DOCS_DIR, 'rules');
+const WIREFRAME_DIR = path.join(DOCS_DIR, 'wireframes');
 const PUBLIC_DOCS_DIR = path.join(DOCS_DIR, '..', 'public', 'docs');
 const OUTPUT_DIR = path.join(PUBLIC_DOCS_DIR, 'rules');
 const INDEX_URL = '/docs/rules';
 const HUB_FILE = '00 Hub - Design Rules.md';
 const DROPPED_HUB_SECTIONS = ['Nächste Schritte'];
 const MCP_DATA_PATH = path.join(DOCS_DIR, '..', 'packages', 'mcp-server', 'src', 'design-rules.json');
+const PLATFORM_NAMES = { web: 'Web', 'react-native': 'React Native' };
 const SECTION = { name: 'Design Rules', url: INDEX_URL, markdownUrl: '/docs/rules.md' };
 
 function extractRuleStatement(note) {
@@ -70,6 +74,20 @@ function metaRows(note) {
   return rows;
 }
 
+function metaLines(note) {
+  const platforms = Array.isArray(note.meta['applies-to']) ? note.meta['applies-to'].map((p) => PLATFORM_NAMES[p] || p).join(', ') : '';
+  const soft = metaRows(note).filter(([label]) => label !== 'Geltung').map(([label, value]) => `${label}: ${value}`);
+  return [[note.category, note.meta.scope, platforms].filter(Boolean).join(' · '), soft.join(' · ')];
+}
+
+function checkWireframes(notes, wireframes) {
+  const slugs = new Set(notes.filter((n) => n.isRule).map((n) => n.slug));
+  const unknown = [...wireframes.bySlug.keys()].filter((slug) => !slugs.has(slug));
+  const missing = [...slugs].filter((slug) => !wireframes.bySlug.has(slug));
+  if (unknown.length > 0) throw new Error(`Wireframes without a rule: ${unknown.join(', ')}`);
+  if (missing.length > 0 && !process.env.ALLOW_MISSING) throw new Error(`Rules without a wireframe in docs/wireframes: ${missing.join(', ')}`);
+}
+
 function renderAgentMarkdown(notes, notesByName) {
   const hub = notes.find((n) => n.isHub);
   const header = [
@@ -95,6 +113,9 @@ function build() {
   );
   const notesByName = indexNotes(notes);
 
+  const wireframes = loadWireframes(WIREFRAME_DIR);
+  checkWireframes(notes, wireframes);
+
   fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
@@ -107,8 +128,7 @@ function build() {
           description,
           url: INDEX_URL,
           back: { href: '/', label: 'standby.design' },
-          lead: description,
-          content: `    <p class="agent-hint">Für Agenten: alle Regeln in einer Datei als <a href="/docs/rules.md">Markdown</a>. Die Begründungen hinter den Werkzeugen stehen unter <a href="/docs/research">Research</a>.</p>\n${renderHtmlBody(note, notesByName)}`,
+          content: withActions(renderHtmlBody(note, notesByName), [['/docs/rules.md', 'Alle Regeln als Markdown'], ['/docs/lint', 'Design Lint'], ['/docs/research', 'Research']]),
         })
       : renderPage({
           section: SECTION,
@@ -116,9 +136,9 @@ function build() {
           description,
           url: note.url,
           back: { href: INDEX_URL, label: 'Design Rules' },
-          eyebrow: note.category,
-          meta: renderMetaHtml(metaRows(note)),
-          content: renderHtmlBody(note, notesByName),
+          meta: renderMetaHtml(metaLines(note)),
+          styles: wireframes.bySlug.has(note.slug) ? wireframes.css : '',
+          content: renderHtmlBody(note, notesByName, { wireframe: wireframes.bySlug.get(note.slug) }),
         });
     const target = note.isHub ? path.join(PUBLIC_DOCS_DIR, 'rules.html') : path.join(OUTPUT_DIR, `${note.slug}.html`);
     fs.writeFileSync(target, html);

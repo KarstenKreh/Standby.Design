@@ -1,0 +1,18 @@
+<!-- falsch: Der Knopf ist grau. Warum es nicht weitergeht, musst Du selbst herausfinden. -->
+<div class="wf-card wf-form">
+  <div class="wf-sec wf-title">Zimmer buchen</div>
+  <div class="wf-sec wf-stack" style="padding-top: 0">
+    <div class="wf-stack-s"><span>Name</span><span class="wf-field">Lea Sommer</span></div>
+    <span class="wf-row"><span class="wf-check"></span> Ich habe die Hausordnung gelesen</span>
+    <div class="wf-end"><span class="wf-btn wf-btn-primary wf-btn-disabled">Buchen</span></div>
+  </div>
+</div>
+<!-- richtig: Der Knopf bleibt aktiv. Nach dem Klick steht am Kästchen, was noch fehlt. -->
+<div class="wf-card wf-form">
+  <div class="wf-sec wf-title">Zimmer buchen</div>
+  <div class="wf-sec wf-stack" style="padding-top: 0">
+    <div class="wf-stack-s"><span>Name</span><span class="wf-field">Lea Sommer</span></div>
+    <div class="wf-stack-s"><span class="wf-row"><span class="wf-check" style="border-color: var(--wf-bad)"></span> Ich habe die Hausordnung gelesen</span><span class="wf-bad" style="padding-left: 24px">Bitte setz hier noch den Haken.</span></div>
+    <div class="wf-end"><span class="wf-btn wf-btn-primary">Buchen</span></div>
+  </div>
+</div>

@@ -1461,7 +1461,7 @@ Fast immer entsteht der Fehler, weil innen und außen derselbe Radius steht. Das
 
 - Innere und äußere Fläche haben denselben Radius-Wert.
 - Der innere Radius ist größer als der äußere.
-- Die Ecke sieht bei genauem Hinsehen enger aus als die Gerade daneben.
+- Der Spalt ist in der Ecke breiter oder schmaler als an der Geraden daneben.
 - Zwei Buttons in einer Zeile haben verschiedene Radien.
 - Eine Ansicht setzt den Radius eines Buttons, Feldes oder einer Auswahl selbst.
 
@@ -1480,7 +1480,7 @@ Fast immer entsteht der Fehler, weil innen und außen derselbe Radius steht. Das
  │  │                   │  │   r_innen = 12  ← falsch
  │  ╰───────────────────╯  │
  ╰─────────────────────────╯
-      Spalt läuft in der Ecke zusammen
+      Spalt wird in der Ecke breiter
 ```
 
 ### Die Menge der Radien ist geschlossen
@@ -2498,7 +2498,7 @@ Hart: die zerstörende Handlung ist nie Standard. Weich: ob der Fokus auf „Abb
 
 ### Grenzen
 
-Der Bestätigungsdialog. Dort steht „Löschen“ bewusst neben „Abbrechen“, und Zerstörendes trifft man nicht aus Versehen regelt den Fokus.
+Der Bestätigungsdialog. Dort steht „Löschen“ bewusst neben „Abbrechen“. Der Fokus liegt auf „Abbrechen“.
 
 Der Nutzer hat die Handlung eben selbst gewählt und sie ist umkehrbar. Dann gilt Rückgängig statt Dialog, siehe die Fehler-Regel.
 

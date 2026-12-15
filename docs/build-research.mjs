@@ -10,6 +10,7 @@ import {
   renderMetaHtml,
   renderPage,
   updateSitemap,
+  withActions,
 } from './page-kit.mjs';
 
 const DOCS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -72,8 +73,7 @@ function build() {
           description,
           url: INDEX_URL,
           back: { href: '/', label: 'standby.design' },
-          lead: description,
-          content: `    <p class="agent-hint">Für Agenten: alle Seiten in einer Datei als <a href="${MARKDOWN_URL}">Markdown</a>. Die Handlungsanweisungen stehen in den <a href="/docs/rules">Design Rules</a>.</p>\n${renderHtmlBody(note, notesByName)}`,
+          content: withActions(renderHtmlBody(note, notesByName), [[MARKDOWN_URL, 'Alles als Markdown'], ['/docs/rules', 'Design Rules']]),
         })
       : renderPage({
           section: SECTION,
@@ -81,8 +81,7 @@ function build() {
           description,
           url: note.url,
           back: { href: INDEX_URL, label: 'Research' },
-          eyebrow: note.category,
-          meta: renderMetaHtml(metaRows(note)),
+          meta: renderMetaHtml([note.category, metaRows(note).map(([label, value]) => `${label}: ${value}`).join(' · ')]),
           content: renderHtmlBody(note, notesByName),
         });
     const target = note.isHub ? path.join(PUBLIC_DOCS_DIR, 'research.html') : path.join(OUTPUT_DIR, `${note.slug}.html`);

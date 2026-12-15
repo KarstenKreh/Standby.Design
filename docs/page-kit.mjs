@@ -158,21 +158,86 @@ export function indexNotes(notes) {
   return notesByName;
 }
 
-export function renderHtmlBody(note, notesByName) {
+const LINK_CELL = /^<a href="([^"]+)">([\s\S]*)<\/a>$/;
+
+function renderLinkList(entries) {
+  const items = entries
+    .map(({ href, title, text }) => `<li><a href="${href}"><span class="link-title">${title}</span>${text ? `<span class="link-text">${text}</span>` : ''}</a></li>`)
+    .join('\n');
+  return `<ul class="link-list">\n${items}\n</ul>`;
+}
+
+function linkTablesToLists(html) {
+  return html.replace(/<table>[\s\S]*?<\/table>/g, (table) => {
+    const rows = [...table.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+      .map(([, row]) => [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, cell]) => cell.trim()))
+      .filter((cells) => cells.length > 0);
+    const links = rows.map((cells) => cells[0].match(LINK_CELL));
+    if (rows.length === 0 || links.some((link) => !link)) return table;
+    return renderLinkList(rows.map((cells, i) => ({ href: links[i][1], title: links[i][2], text: cells.at(-1) })));
+  });
+}
+
+function linkItemsToLists(html) {
+  return html.replace(/<ul>\n((?:<li>(?:(?!<\/li>)[\s\S])*<\/li>\n)+)<\/ul>/g, (list, body) => {
+    const links = [...body.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, item]) => item.trim().match(LINK_CELL));
+    if (links.some((link) => !link || link[2].includes('<a '))) return list;
+    return renderLinkList(links.map((link) => ({ href: link[1], title: link[2] })));
+  });
+}
+
+function wrapTables(html) {
+  return html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
+}
+
+function dropDrawnExamples(body) {
+  return body.replace(/^## Richtig \/ falsch\n([\s\S]*?)(?=^## |(?![\s\S]))/gm, (_, section) => {
+    const rest = section.replace(/^```(?:plaintext)?\n[\s\S]*?^```$/gm, '').trim();
+    return rest ? `## Richtig / falsch\n\n${rest}\n\n` : '';
+  });
+}
+
+const WIREFRAME_ICONS = {
+  bad: '<svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7l10 10M13 7L3 17"/></svg>',
+  good: '<svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4 4 8-9"/></svg>',
+};
+
+export function loadWireframes(dir) {
+  const css = fs.readFileSync(path.join(dir, 'kit.css'), 'utf8').replace(/\r\n/g, '\n');
+  const bySlug = new Map();
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.html'))) {
+    const raw = fs.readFileSync(path.join(dir, file), 'utf8').replace(/\r\n/g, '\n');
+    const match = raw.match(/^(<!-- untereinander -->\n)?<!-- falsch: (.+?) -->\n([\s\S]+?)\n<!-- richtig: (.+?) -->\n([\s\S]+)$/);
+    if (!match) throw new Error(`Wireframe ${file} does not follow the format in docs/README.md`);
+    const side = (kind, label, caption, drawing) =>
+      `<figure class="wf-side wf-side-${kind}"><div class="wf-canvas" aria-hidden="true">\n${drawing.trim()}\n</div><figcaption class="wf-caption">${WIREFRAME_ICONS[kind]}<span><strong>${label}:</strong> ${escapeHtml(caption)}</span></figcaption></figure>`;
+    bySlug.set(
+      file.replace(/\.html$/, ''),
+      `<div class="wf${match[1] ? ' wf-stacked' : ''}">\n${side('bad', 'Falsch', match[2], match[3])}\n${side('good', 'Richtig', match[4], match[5])}\n</div>`,
+    );
+  }
+  return { css, bySlug };
+}
+
+function renderCalloutHtml(note, type, title, inner) {
+  const body = wrapTables(marked.parse(inner));
+  if (note.isHub && type === 'summary') return body;
+  const heading = type === 'tip' ? '' : `<p class="callout-title">${escapeHtml(title)}</p>`;
+  return `<aside class="callout callout-${escapeHtml(type)}">${heading}${body}</aside>`;
+}
+
+export function renderHtmlBody(note, notesByName, { wireframe } = {}) {
   const placeholders = [];
-  const prepared = mapOutsideFences(note.body, (text) => {
+  const prepared = mapOutsideFences(wireframe ? dropDrawnExamples(note.body) : note.body, (text) => {
     const linked = resolveWikilinks(text, notesByName, (label, target) => `[${label}](${target.url})`);
     return extractCallouts(linked, (type, title, inner) => {
-      const html = `<aside class="callout callout-${escapeHtml(type)}"><p class="callout-title">${escapeHtml(title)}</p>${marked.parse(inner)}</aside>`;
-      placeholders.push(html);
+      const drawing = type === 'tip' && wireframe && !placeholders.some((html) => html.includes(wireframe)) ? `\n${wireframe}` : '';
+      placeholders.push(`${renderCalloutHtml(note, type, title, inner)}${drawing}`);
       return `\n\nCALLOUTPLACEHOLDER${placeholders.length - 1}\n\n`;
     });
   });
-  return marked
-    .parse(prepared)
-    .replace(/<p>CALLOUTPLACEHOLDER(\d+)<\/p>/g, (_, index) => placeholders[Number(index)])
-    .replace(/<table>/g, '<div class="table-wrap"><table>')
-    .replace(/<\/table>/g, '</table></div>');
+  return wrapTables(linkItemsToLists(linkTablesToLists(marked.parse(prepared))))
+    .replace(/<p>CALLOUTPLACEHOLDER(\d+)<\/p>/g, (_, index) => placeholders[Number(index)]);
 }
 
 export function renderMarkdownBody(note, notesByName, { demote = true } = {}) {
@@ -185,12 +250,15 @@ export function renderMarkdownBody(note, notesByName, { demote = true } = {}) {
   });
 }
 
-export function renderMetaHtml(rows) {
-  if (rows.length === 0) return '';
-  const items = rows
-    .map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`)
-    .join('');
-  return `<dl class="rule-meta">${items}</dl>`;
+export function renderMetaHtml(lines) {
+  const filled = lines.filter(Boolean);
+  if (filled.length === 0) return '';
+  return `<p class="meta">${filled.map(escapeHtml).join('<br>')}</p>`;
+}
+
+export function withActions(html, links) {
+  const actions = links.map(([href, label]) => `<a class="action" href="${href}">${escapeHtml(label)}</a>`).join('');
+  return html.replace('<h2>', `<nav class="actions">${actions}</nav>\n<h2>`);
 }
 
 const STYLES = `
@@ -202,7 +270,7 @@ const STYLES = `
       --text-h3: clamp(1.9344rem, 0.2719vw + 1.8707rem, 2.197rem);
       --text-h5: clamp(1.246rem, 0.0559vw + 1.2329rem, 1.3rem);
       --text-body-s: 1rem;
-      --text-caption: 0.7692rem;
+      --text-small: 0.875rem;
       --leading-h3: 1.2;
       --leading-h5: 1.3;
       --leading-body-s: 1.5;
@@ -211,6 +279,7 @@ const STYLES = `
       --background: oklch(0.145 0 0);
       --foreground: oklch(0.985 0 0);
       --card: oklch(0.205 0 0);
+      --card-hover: oklch(0.26 0 0);
       --muted-foreground: oklch(0.708 0 0);
       --border: oklch(1 0 0 / 10%);
       --emphasis: oklch(0.78 0.1 230);
@@ -236,13 +305,6 @@ const STYLES = `
       transition: color 0.2s, background 0.2s;
     }
     .back:hover { color: var(--foreground); background: var(--card); }
-    .eyebrow {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.5rem;
-    }
     h1 {
       font-family: var(--font-heading);
       font-size: var(--text-h3);
@@ -269,11 +331,13 @@ const STYLES = `
     p, li { color: var(--muted-foreground); margin-bottom: 0.75em; }
     strong { color: var(--foreground); font-weight: 500; }
     ul, ol { padding-left: 1.25rem; margin-bottom: 0.75em; }
-    a { color: var(--emphasis); overflow-wrap: anywhere; }
+    a { color: var(--foreground); text-underline-offset: 0.2em; text-decoration-color: var(--muted-foreground); overflow-wrap: anywhere; }
+    a:hover { text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid var(--emphasis); outline-offset: 2px; }
     code { font-family: var(--font-mono); font-size: 0.9em; }
     pre {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: var(--text-small);
       line-height: 1.5;
       background: var(--card);
       border: 1px solid var(--border);
@@ -285,7 +349,6 @@ const STYLES = `
     }
     pre code { font-size: inherit; color: var(--foreground); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
-    .lead { font-size: 1.125rem; }
     .table-wrap { overflow-x: auto; margin-bottom: 1rem; }
     table { width: 100%; border-collapse: collapse; }
     th, td {
@@ -310,28 +373,31 @@ const STYLES = `
       margin-bottom: 1.25rem;
     }
     .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
-    .callout-title {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.35rem;
+    .callout-title { color: var(--foreground); font-weight: 500; margin-bottom: 0.25rem; }
+    .callout-tip p, .callout-tip li { color: var(--foreground); }
+    .meta { font-size: var(--text-small); margin-bottom: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+    .action {
+      padding: 0.5rem 0.875rem;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--foreground);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
     }
-    .callout-tip p:not(.callout-title) { color: var(--foreground); font-size: 1.125rem; }
-    .callout-tip .callout-title { color: var(--emphasis); }
-    .rule-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
-    }
-    .rule-meta dt { color: var(--muted-foreground); }
-    .rule-meta dd { color: var(--foreground); }
-    .agent-hint { font-size: 0.875rem; }
+    .action:hover { background: var(--card-hover); }
+    .link-list { list-style: none; padding: 0; margin: 0 0 1rem; background: var(--card); border-radius: 8px; overflow: hidden; }
+    .link-list li { margin: 0; }
+    .link-list li + li { border-top: 1px solid var(--border); }
+    .link-list a { display: block; padding: 0.75rem 1rem; text-decoration: none; transition: background 0.2s; }
+    .link-list a:hover { background: var(--card-hover); }
+    .link-list a:focus-visible { outline-offset: -2px; }
+    .link-title { display: block; color: var(--foreground); font-weight: 500; }
+    .link-text { display: block; color: var(--muted-foreground); }
     .site-footer {
       margin-top: 4rem;
-      font-size: var(--text-caption);
+      font-size: var(--text-small);
       color: var(--muted-foreground);
       display: flex;
       flex-direction: column;
@@ -343,7 +409,6 @@ const STYLES = `
       align-items: center;
       gap: 0.5rem;
       margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
     }
     .site-footer svg { width: 1.8em; height: 1.8em; }
     .legal-links {
@@ -362,7 +427,7 @@ const STYLES = `
     .legal-links a:hover { color: var(--foreground); background: var(--card); }
 `;
 
-export function renderPage({ section, title, description, url, back, eyebrow, lead, meta, content }) {
+export function renderPage({ section, title, description, url, back, meta, styles = '', content }) {
   const pageTitle = url === section.url ? `${section.name} — standby.design` : `${title} — ${section.name} — standby.design`;
   const fullUrl = `${SITE}${url}`;
   const footer = FOOTER_LINKS.map(([href, label]) => `        <a href="${href}">${label}</a>`).join('\n');
@@ -387,15 +452,15 @@ export function renderPage({ section, title, description, url, back, eyebrow, le
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%234a7aaa' stroke-width='2'/%3E%3C/svg%3E">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&f[]=jet-brains-mono@1,2&display=swap" rel="stylesheet">
-  <style>${STYLES}  </style>
+  <style>${STYLES}${styles}  </style>
   <script defer src="https://umami.standby.design/script.js" data-website-id="255e8c46-9a39-4cc8-ba66-5cb4fc53b91e"></script>
 </head>
 <body>
   <main>
     <a class="back" href="${back.href}">&larr; ${escapeHtml(back.label)}</a>
 
-${eyebrow ? `    <p class="eyebrow">${escapeHtml(eyebrow)}</p>\n` : ''}    <h1>${escapeHtml(title)}</h1>
-${lead ? `    <p class="lead">${escapeHtml(lead)}</p>\n` : ''}${meta ? `    ${meta}\n` : ''}
+    <h1>${escapeHtml(title)}</h1>
+${meta ? `    ${meta}\n` : ''}
 ${content}
 
     <footer class="site-footer">
