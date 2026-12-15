@@ -1,0 +1,12 @@
+<!-- falsch: Die Farbe steht fest im Element. Im dunklen Modus bleibt die Karte weiß. -->
+<div class="wf-code">&lt;div <span class="wf-accent">style="background: #fff"</span>&gt;</div>
+<div class="wf-cols">
+  <div class="wf-stack-s"><span class="wf-muted">Hell</span><div style="padding: 14px 12px; border-radius: 8px; background: oklch(0.88 0 0)"><div class="wf-sec" style="border-radius: 6px; background: #fff; color: #111"><div>Zahnarzt</div><div style="color: #555">Mo, 9:30</div></div></div></div>
+  <div class="wf-stack-s"><span class="wf-muted">Dunkel</span><div style="padding: 14px 12px; border-radius: 8px; background: oklch(0.23 0 0)"><div class="wf-sec" style="border-radius: 6px; background: #fff; color: #111"><div>Zahnarzt</div><div style="color: #555">Mo, 9:30</div></div></div></div>
+</div>
+<!-- richtig: Die Klasse kennt beide Modi. Die Karte wechselt mit. -->
+<div class="wf-code">&lt;div <span class="wf-accent">class="bg-card"</span>&gt;</div>
+<div class="wf-cols">
+  <div class="wf-stack-s"><span class="wf-muted">Hell</span><div style="padding: 14px 12px; border-radius: 8px; background: oklch(0.88 0 0)"><div class="wf-sec" style="border-radius: 6px; background: #fff; color: #111"><div>Zahnarzt</div><div style="color: #555">Mo, 9:30</div></div></div></div>
+  <div class="wf-stack-s"><span class="wf-muted">Dunkel</span><div style="padding: 14px 12px; border-radius: 8px; background: oklch(0.23 0 0)"><div class="wf-sec" style="border-radius: 6px; background: var(--wf-raised)"><div>Zahnarzt</div><div class="wf-muted">Mo, 9:30</div></div></div></div>
+</div>

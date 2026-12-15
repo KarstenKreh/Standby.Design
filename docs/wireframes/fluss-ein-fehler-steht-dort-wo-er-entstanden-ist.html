@@ -1,0 +1,17 @@
+<!-- falsch: Die Meldung steht oben, das Feld weiter unten. Du musst die Stelle selbst suchen. -->
+<div class="wf-card wf-form">
+  <div class="wf-sec"><div class="wf-note wf-note-bad" style="justify-content: flex-start"><svg class="wf-icon" viewBox="0 0 24 24" style="margin-top: 1px"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg> Die Postleitzahl braucht fünf Ziffern.</div></div>
+  <div class="wf-sec wf-stack" style="padding-top: 0">
+    <div class="wf-stack-s"><span>Straße</span><span class="wf-field">Lindenweg 4</span></div>
+    <div class="wf-stack-s"><span>Postleitzahl</span><span class="wf-field">5066</span></div>
+    <div class="wf-end"><span class="wf-btn wf-btn-primary">Speichern</span></div>
+  </div>
+</div>
+<!-- richtig: Die Meldung steht direkt unter dem Feld, und das Feld ist markiert. -->
+<div class="wf-card wf-form">
+  <div class="wf-sec wf-stack">
+    <div class="wf-stack-s"><span>Straße</span><span class="wf-field">Lindenweg 4</span></div>
+    <div class="wf-stack-s"><span>Postleitzahl</span><span class="wf-field wf-field-error">5066</span><span class="wf-row wf-bad"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg> Die Postleitzahl braucht fünf Ziffern.</span></div>
+    <div class="wf-end"><span class="wf-btn wf-btn-primary">Speichern</span></div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<!-- falsch: Die Tabelle besteht im Code aus lauter Kästen. Der Screenreader liest lose Wörter vor. -->
+<div class="wf-card">
+  <div class="wf-list">
+    <div class="wf-muted"><span>Posten</span><span class="wf-num">Betrag</span></div>
+    <div><span>Miete</span><span class="wf-num">1.200 €</span></div>
+    <div><span>Strom</span><span class="wf-num">180 €</span></div>
+  </div>
+</div>
+<div class="wf-code">&lt;<span class="wf-accent">div</span> class="grid"&gt;</div>
+<div class="wf-row" style="align-items: flex-start; min-height: 38px"><svg class="wf-icon" viewBox="0 0 24 24" style="margin-top: 1px"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg><span>„Posten. Betrag. Miete. 1.200 Euro. Strom. 180 Euro.“</span></div>
+<!-- richtig: Im Code steht eine Tabelle. Der Screenreader nennt Aufbau, Zeile und Spalte. -->
+<div class="wf-card">
+  <div class="wf-list">
+    <div class="wf-muted"><span>Posten</span><span class="wf-num">Betrag</span></div>
+    <div><span>Miete</span><span class="wf-num">1.200 €</span></div>
+    <div><span>Strom</span><span class="wf-num">180 €</span></div>
+  </div>
+</div>
+<div class="wf-code">&lt;<span class="wf-accent">table</span>&gt;</div>
+<div class="wf-row" style="align-items: flex-start; min-height: 38px"><svg class="wf-icon" viewBox="0 0 24 24" style="margin-top: 1px"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg><span>„Tabelle, 2 Spalten, 3 Zeilen. Miete, Betrag: 1.200 Euro.“</span></div>

@@ -28,7 +28,7 @@ Fast immer entsteht der Fehler, weil innen und außen derselbe Radius steht. Das
 
 - Innere und äußere Fläche haben denselben Radius-Wert.
 - Der innere Radius ist größer als der äußere.
-- Die Ecke sieht bei genauem Hinsehen enger aus als die Gerade daneben.
+- Der Spalt ist in der Ecke breiter oder schmaler als an der Geraden daneben.
 - Zwei Buttons in einer Zeile haben verschiedene Radien.
 - Eine Ansicht setzt den Radius eines Buttons, Feldes oder einer Auswahl selbst.
 
@@ -47,7 +47,7 @@ Fast immer entsteht der Fehler, weil innen und außen derselbe Radius steht. Das
  │  │                   │  │   r_innen = 12  ← falsch
  │  ╰───────────────────╯  │
  ╰─────────────────────────╯
-      Spalt läuft in der Ecke zusammen
+      Spalt wird in der Ecke breiter
 ```
 
 ## Die Menge der Radien ist geschlossen

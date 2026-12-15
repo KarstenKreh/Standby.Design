@@ -28,7 +28,7 @@
       --text-h3: clamp(1.9344rem, 0.2719vw + 1.8707rem, 2.197rem);
       --text-h5: clamp(1.246rem, 0.0559vw + 1.2329rem, 1.3rem);
       --text-body-s: 1rem;
-      --text-caption: 0.7692rem;
+      --text-small: 0.875rem;
       --leading-h3: 1.2;
       --leading-h5: 1.3;
       --leading-body-s: 1.5;
@@ -37,6 +37,7 @@
       --background: oklch(0.145 0 0);
       --foreground: oklch(0.985 0 0);
       --card: oklch(0.205 0 0);
+      --card-hover: oklch(0.26 0 0);
       --muted-foreground: oklch(0.708 0 0);
       --border: oklch(1 0 0 / 10%);
       --emphasis: oklch(0.78 0.1 230);
@@ -62,13 +63,6 @@
       transition: color 0.2s, background 0.2s;
     }
     .back:hover { color: var(--foreground); background: var(--card); }
-    .eyebrow {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.5rem;
-    }
     h1 {
       font-family: var(--font-heading);
       font-size: var(--text-h3);
@@ -95,11 +89,13 @@
     p, li { color: var(--muted-foreground); margin-bottom: 0.75em; }
     strong { color: var(--foreground); font-weight: 500; }
     ul, ol { padding-left: 1.25rem; margin-bottom: 0.75em; }
-    a { color: var(--emphasis); overflow-wrap: anywhere; }
+    a { color: var(--foreground); text-underline-offset: 0.2em; text-decoration-color: var(--muted-foreground); overflow-wrap: anywhere; }
+    a:hover { text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid var(--emphasis); outline-offset: 2px; }
     code { font-family: var(--font-mono); font-size: 0.9em; }
     pre {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: var(--text-small);
       line-height: 1.5;
       background: var(--card);
       border: 1px solid var(--border);
@@ -111,7 +107,6 @@
     }
     pre code { font-size: inherit; color: var(--foreground); }
     hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
-    .lead { font-size: 1.125rem; }
     .table-wrap { overflow-x: auto; margin-bottom: 1rem; }
     table { width: 100%; border-collapse: collapse; }
     th, td {
@@ -136,28 +131,31 @@
       margin-bottom: 1.25rem;
     }
     .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
-    .callout-title {
-      font-size: var(--text-caption);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted-foreground);
-      margin-bottom: 0.35rem;
+    .callout-title { color: var(--foreground); font-weight: 500; margin-bottom: 0.25rem; }
+    .callout-tip p, .callout-tip li { color: var(--foreground); }
+    .meta { font-size: var(--text-small); margin-bottom: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+    .action {
+      padding: 0.5rem 0.875rem;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--foreground);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
     }
-    .callout-tip p:not(.callout-title) { color: var(--foreground); font-size: 1.125rem; }
-    .callout-tip .callout-title { color: var(--emphasis); }
-    .rule-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
-    }
-    .rule-meta dt { color: var(--muted-foreground); }
-    .rule-meta dd { color: var(--foreground); }
-    .agent-hint { font-size: 0.875rem; }
+    .action:hover { background: var(--card-hover); }
+    .link-list { list-style: none; padding: 0; margin: 0 0 1rem; background: var(--card); border-radius: 8px; overflow: hidden; }
+    .link-list li { margin: 0; }
+    .link-list li + li { border-top: 1px solid var(--border); }
+    .link-list a { display: block; padding: 0.75rem 1rem; text-decoration: none; transition: background 0.2s; }
+    .link-list a:hover { background: var(--card-hover); }
+    .link-list a:focus-visible { outline-offset: -2px; }
+    .link-title { display: block; color: var(--foreground); font-weight: 500; }
+    .link-text { display: block; color: var(--muted-foreground); }
     .site-footer {
       margin-top: 4rem;
-      font-size: var(--text-caption);
+      font-size: var(--text-small);
       color: var(--muted-foreground);
       display: flex;
       flex-direction: column;
@@ -169,7 +167,6 @@
       align-items: center;
       gap: 0.5rem;
       margin: 0.25rem 0 1.75rem;
-      font-size: 0.875rem;
     }
     .site-footer svg { width: 1.8em; height: 1.8em; }
     .legal-links {
@@ -186,6 +183,152 @@
       transition: color 0.2s, background 0.2s;
     }
     .legal-links a:hover { color: var(--foreground); background: var(--card); }
+    .wf {
+      --wf-canvas: oklch(0.19 0 0);
+      --wf-surface: oklch(0.27 0 0);
+      --wf-raised: oklch(0.37 0 0);
+      --wf-line: oklch(0.38 0 0);
+      --wf-fill: oklch(0.5 0 0);
+      --wf-text: oklch(0.95 0 0);
+      --wf-muted: oklch(0.74 0 0);
+      --wf-accent: oklch(0.78 0.1 230);
+      --wf-bad: oklch(0.74 0.15 25);
+      --wf-bad-surface: oklch(0.32 0.06 25);
+      --wf-good: oklch(0.78 0.14 150);
+      --wf-good-surface: oklch(0.32 0.05 150);
+      --wf-warn: oklch(0.82 0.12 85);
+      --wf-warn-surface: oklch(0.33 0.05 85);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      gap: 0.5rem 1rem;
+      margin: 1.5rem 0;
+    }
+    .wf-side { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+    .wf-stacked { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .wf-stacked .wf-side + .wf-side { margin-top: 1rem; }
+    .wf-canvas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--wf-canvas);
+      color: var(--wf-text);
+      font-size: 13px;
+      line-height: 1.45;
+      letter-spacing: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+    .wf-caption { display: flex; gap: 0.5rem; font-size: var(--text-small); color: var(--muted-foreground); }
+    .wf-caption strong { display: inline; }
+    .wf-caption svg { flex: none; width: 1em; height: 1.5em; }
+    .wf-side-bad .wf-caption svg { color: var(--wf-bad); }
+    .wf-side-good .wf-caption svg { color: var(--wf-good); }
+    .wf-canvas * { box-sizing: border-box; }
+
+    .wf-card { background: var(--wf-surface); border-radius: 8px; overflow: hidden; }
+    .wf-sec { padding: 10px 12px; }
+    .wf-line { border-bottom: 1px solid var(--wf-line); }
+    .wf-list > * { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 6px 12px; }
+    .wf-list > * + * { border-top: 1px solid var(--wf-line); }
+    .wf-row { display: flex; align-items: center; gap: 8px; }
+    .wf-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wf-end { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .wf-stack { display: flex; flex-direction: column; gap: 12px; }
+    .wf-stack-s { display: flex; flex-direction: column; gap: 4px; }
+    .wf-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .wf-grow { flex: 1; min-width: 0; }
+    .wf-center { text-align: center; justify-content: center; align-items: center; }
+
+    .wf-title { font-size: 15px; font-weight: 700; color: var(--wf-text); }
+    .wf-strong { font-weight: 700; color: var(--wf-text); }
+    .wf-muted { color: var(--wf-muted); }
+    .wf-num { font-variant-numeric: tabular-nums; text-align: right; }
+    .wf-code { font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; }
+
+    .wf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: none;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 6px;
+      background: var(--wf-raised);
+      color: var(--wf-text);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .wf-btn-primary { background: var(--wf-text); color: var(--wf-canvas); }
+    .wf-btn-danger { background: var(--wf-bad); color: var(--wf-canvas); }
+    .wf-btn-disabled { opacity: 0.4; }
+    .wf-btn-icon { width: 28px; padding: 0; }
+    .wf-btn-hover { background: oklch(0.44 0 0); }
+    .wf-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid oklch(0.6 0 0);
+      border-radius: 6px;
+      color: var(--wf-text);
+      white-space: nowrap;
+    }
+    .wf-field-error { border-color: var(--wf-bad); }
+    .wf-focus { outline: 2px solid var(--wf-accent); outline-offset: 2px; }
+    .wf-caret { width: 1px; height: 16px; background: var(--wf-text); }
+    .wf-check { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border: 1px solid var(--wf-fill); border-radius: 4px; font-size: 11px; }
+    .wf-check-on { background: var(--wf-text); border-color: var(--wf-text); color: var(--wf-canvas); }
+    .wf-switch { flex: none; width: 30px; height: 18px; padding: 2px; border-radius: 9px; background: var(--wf-fill); }
+    .wf-switch::before { content: ''; display: block; width: 14px; height: 14px; border-radius: 7px; background: var(--wf-text); }
+    .wf-switch-on { background: var(--wf-accent); }
+    .wf-switch-on::before { margin-left: 12px; }
+
+    .wf-note { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 6px; background: var(--wf-raised); }
+    .wf-note-bad { background: var(--wf-bad-surface); }
+    .wf-note-good { background: var(--wf-good-surface); }
+    .wf-note-warn { background: var(--wf-warn-surface); }
+    .wf-bad { color: var(--wf-bad); }
+    .wf-good { color: var(--wf-good); }
+    .wf-warn { color: var(--wf-warn); }
+    .wf-accent { color: var(--wf-accent); }
+
+    .wf-img { display: grid; place-items: center; min-height: 64px; background: var(--wf-fill); color: var(--wf-text); }
+    .wf-bar { height: 8px; border-radius: 4px; background: var(--wf-fill); }
+    .wf-track { height: 6px; border-radius: 3px; background: var(--wf-raised); overflow: hidden; }
+    .wf-track > * { height: 100%; border-radius: 3px; background: var(--wf-accent); }
+    .wf-dim { opacity: 0.35; }
+    .wf-mark { outline: 1px dashed var(--wf-accent); outline-offset: 3px; }
+    .wf-overlay { position: relative; }
+    .wf-overlay > .wf-pop { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; }
+    .wf-pop > .wf-card { width: 100%; background: var(--wf-raised); box-shadow: 0 8px 24px oklch(0 0 0 / 50%); }
+    .wf-tip { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--wf-text); color: var(--wf-canvas); }
+    .wf-phone { width: 168px; margin: 0 auto; border: 2px solid var(--wf-fill); border-radius: 16px; background: var(--wf-surface); overflow: hidden; }
+    .wf-icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .wf-table { width: 100%; border-collapse: collapse; }
+    .wf-table td, .wf-table th { padding: 6px 12px; border-bottom: 1px solid var(--wf-line); color: inherit; font-weight: 400; }
+    .wf-table th { color: var(--wf-muted); }
+    .wf-table tr:last-child td { border-bottom: 0; }
+    @media (max-width: 640px) {
+      .wf { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+      .wf-side + .wf-side { margin-top: 1rem; }
+    }
+
+    .wf-h1 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+    .wf-form .wf-btn { height: 32px; }
+    .wf-form .wf-btn-icon { width: 32px; }
+    .wf-btn-on { background: var(--wf-fill); }
+    .wf-n { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 9px; background: var(--wf-accent); color: var(--wf-canvas); font-size: 11px; font-weight: 700; line-height: 1; }
+    .wf-btn > .wf-n { position: absolute; top: -9px; right: -7px; }
+    .wf-btn:has(> .wf-n) { position: relative; }
+    .wf-badge { display: inline-block; flex: none; padding: 0 6px; border-radius: 4px; font-size: 12px; line-height: 18px; white-space: nowrap; }
+    .wf-key { display: inline-block; flex: none; padding: 0 5px; border: 1px solid var(--wf-muted); border-bottom-width: 2px; border-radius: 4px; font-size: 11px; line-height: 16px; }
+    .wf-menu { position: absolute; z-index: 1; padding: 4px; border-radius: 8px; background: var(--wf-raised); box-shadow: 0 8px 24px oklch(0 0 0 / 50%); }
+    .wf-menu > * { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border-radius: 4px; white-space: nowrap; }
   </style>
   <script defer src="https://umami.standby.design/script.js" data-website-id="255e8c46-9a39-4cc8-ba66-5cb4fc53b91e"></script>
 </head>
@@ -193,12 +336,31 @@
   <main>
     <a class="back" href="/docs/rules">&larr; Design Rules</a>
 
-    <p class="eyebrow">Typografie</p>
     <h1>Fließtext hat eine Höchstbreite</h1>
-    <dl class="rule-meta"><div><dt>Geltung</dt><dd>universal · web, react-native</dd></div><div><dt>Korridor</dt><dd>45-80 Zeichen</dd></div><div><dt>Vorgabe</dt><dd>65ch</dd></div></dl>
+    <p class="meta">Typografie · universal · Web, React Native<br>Korridor: 45-80 Zeichen · Vorgabe: 65ch</p>
 
-<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Begrenze die Breite von Fließtext mit genau einem Token in Zeichen.</p>
+<aside class="callout callout-tip"><p>Begrenze die Breite von Fließtext mit genau einem Token in Zeichen.</p>
 </aside>
+<div class="wf">
+<figure class="wf-side wf-side-bad"><div class="wf-canvas" aria-hidden="true">
+<div class="wf-card">
+  <div class="wf-sec wf-muted wf-line">Breiter Bildschirm</div>
+  <div style="padding: 14px 12px">
+    <div class="wf-stack-s" style="gap: 8px"><span class="wf-title">Hausordnung</span><span class="wf-bar" style="height: 4px"></span><span class="wf-bar" style="height: 4px"></span><span class="wf-bar" style="height: 4px"></span><span class="wf-bar" style="height: 4px; width: 38%"></span></div>
+    <div class="wf-center wf-accent" style="margin-top: 14px; padding-top: 4px; border-top: 2px solid var(--wf-accent)">190 Zeichen je Zeile</div>
+  </div>
+</div>
+</div><figcaption class="wf-caption"><svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7l10 10M13 7L3 17"/></svg><span><strong>Falsch:</strong> Der Text läuft über den ganzen Bildschirm. Am Ende der Zeile findest Du den Anfang der nächsten kaum wieder.</span></figcaption></figure>
+<figure class="wf-side wf-side-good"><div class="wf-canvas" aria-hidden="true">
+<div class="wf-card">
+  <div class="wf-sec wf-muted wf-line">Breiter Bildschirm</div>
+  <div style="padding: 14px 12px">
+    <div class="wf-stack-s" style="gap: 8px; width: 45%; margin: 0 auto"><span class="wf-title">Hausordnung</span><span class="wf-bar" style="height: 4px"></span><span class="wf-bar" style="height: 4px; width: 94%"></span><span class="wf-bar" style="height: 4px; width: 98%"></span><span class="wf-bar" style="height: 4px; width: 60%"></span></div>
+    <div class="wf-center wf-accent" style="width: 45%; margin: 14px auto 0; padding-top: 4px; border-top: 2px solid var(--wf-accent)">65 Zeichen</div>
+  </div>
+</div>
+</div><figcaption class="wf-caption"><svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5l4 4 8-9"/></svg><span><strong>Richtig:</strong> Eine Zeile endet nach etwa 65 Zeichen. Der Rest des Bildschirms bleibt frei.</span></figcaption></figure>
+</div>
 <h2>Warum</h2>
 <p>Bei sehr langen Zeilen findet das Auge den Anfang der nächsten Zeile nicht. Auf breiten Bildschirmen läuft Text sonst über 200 Zeichen.</p>
 <h2>Woran Du den Verstoß erkennst</h2>
@@ -214,9 +376,9 @@
 <h2>Quelle</h2>
 <p>WCAG 1.4.8 Visual Presentation (AAA, „width is no more than 80 characters&quot;). Vercel › Layout („Responsive coverage … ultra-wide&quot;).</p>
 <h2>Verwandt</h2>
-<ul>
-<li><a href="/docs/rules/layout-jeder-textbehaelter-haelt-jede-textmenge-aus">Jeder Textbehälter hält jede Textmenge aus</a></li>
-<li><a href="/docs/rules/layout-weniger-kanten-ruhigere-ansicht">Weniger Kanten, ruhigere Ansicht</a></li>
+<ul class="link-list">
+<li><a href="/docs/rules/layout-jeder-textbehaelter-haelt-jede-textmenge-aus"><span class="link-title">Jeder Textbehälter hält jede Textmenge aus</span></a></li>
+<li><a href="/docs/rules/layout-weniger-kanten-ruhigere-ansicht"><span class="link-title">Weniger Kanten, ruhigere Ansicht</span></a></li>
 </ul>
 
 

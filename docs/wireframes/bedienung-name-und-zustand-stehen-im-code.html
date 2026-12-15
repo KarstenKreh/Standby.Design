@@ -1,0 +1,22 @@
+<!-- falsch: Im Code fehlen Name und Zustand. Der Screenreader sagt dreimal dasselbe. -->
+<div class="wf-card">
+  <div class="wf-list">
+    <div><span class="wf-btn wf-btn-icon"><svg class="wf-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4l2.5 5.2 5.5.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.5-.8z"/></svg></span><span class="wf-row wf-muted"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg> „Button“</span></div>
+    <div><span class="wf-btn wf-btn-icon"><svg class="wf-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg></span><span class="wf-row wf-muted"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg> „Button“</span></div>
+    <div><span class="wf-btn wf-btn-icon"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="wf-row wf-muted"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg> „Button“</span></div>
+  </div>
+</div>
+<div class="wf-code">&lt;button&gt;
+  &lt;Stern /&gt;
+&lt;/button&gt;</div>
+<!-- richtig: Jeder Knopf hat einen Namen, und der Stern meldet, dass er an ist. -->
+<div class="wf-card">
+  <div class="wf-list">
+    <div><span class="wf-btn wf-btn-icon"><svg class="wf-icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4l2.5 5.2 5.5.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.5-.8z"/></svg></span><span class="wf-row wf-muted"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg> „Favorit, gedrückt“</span></div>
+    <div><span class="wf-btn wf-btn-icon"><svg class="wf-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg></span><span class="wf-row wf-muted"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg> „Kopieren“</span></div>
+    <div><span class="wf-btn wf-btn-icon"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="wf-row wf-muted"><svg class="wf-icon" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a4 4 0 0 1 0 6"/></svg> „Löschen“</span></div>
+  </div>
+</div>
+<div class="wf-code">&lt;button aria-label="Favorit"
+  aria-pressed="true"&gt;
+  &lt;Stern /&gt;&lt;/button&gt;</div>

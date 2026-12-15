@@ -45,7 +45,7 @@ Hart: die zerstörende Handlung ist nie Standard. Weich: ob der Fokus auf „Abb
 
 ## Grenzen
 
-Der Bestätigungsdialog. Dort steht „Löschen“ bewusst neben „Abbrechen“, und [[Bedienung - Zerstörendes trifft man nicht aus Versehen]] regelt den Fokus.
+Der Bestätigungsdialog. Dort steht „Löschen“ bewusst neben „Abbrechen“. Der Fokus liegt auf „Abbrechen“.
 
 Der Nutzer hat die Handlung eben selbst gewählt und sie ist umkehrbar. Dann gilt Rückgängig statt Dialog, siehe die Fehler-Regel.
 

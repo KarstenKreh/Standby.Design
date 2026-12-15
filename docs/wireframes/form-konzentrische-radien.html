@@ -1,0 +1,8 @@
+<!-- falsch: Innen und außen steht derselbe Radius. In der Ecke wird der Spalt breiter als an der Kante. -->
+<div style="padding: 12px; border-radius: 32px; background: var(--wf-raised)">
+  <div class="wf-stack-s wf-center" style="height: 120px; border-radius: 32px; background: var(--wf-text); color: var(--wf-canvas); gap: 0"><span>Außen 32</span><span>Abstand 12</span><span>Innen 32</span></div>
+</div>
+<!-- richtig: Innen gilt außen minus Abstand. Der Spalt ist rundherum gleich breit. -->
+<div style="padding: 12px; border-radius: 32px; background: var(--wf-raised)">
+  <div class="wf-stack-s wf-center" style="height: 120px; border-radius: 20px; background: var(--wf-text); color: var(--wf-canvas); gap: 0"><span>Außen 32</span><span>Abstand 12</span><span>Innen 20</span></div>
+</div>

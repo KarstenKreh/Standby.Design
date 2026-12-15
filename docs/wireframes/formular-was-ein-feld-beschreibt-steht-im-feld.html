@@ -1,0 +1,16 @@
+<!-- falsch: Lupe, Euro und Kalender stehen neben dem Rahmen. Sie wirken wie eigene Teile. -->
+<div class="wf-card">
+  <div class="wf-sec wf-stack">
+    <div class="wf-stack-s"><span>Kunde</span><div class="wf-row"><svg class="wf-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="wf-field wf-grow">Familie Kraus</span></div></div>
+    <div class="wf-stack-s"><span>Betrag</span><div class="wf-row"><span class="wf-field wf-grow">1.200</span><span>€</span></div></div>
+    <div class="wf-stack-s"><span>Fällig am</span><div class="wf-row"><span class="wf-field wf-grow">04.08.2026</span><svg class="wf-icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div></div>
+  </div>
+</div>
+<!-- richtig: Alles, was zum Feld gehört, steht in seinem Rahmen und an einer festen Kante. -->
+<div class="wf-card">
+  <div class="wf-sec wf-stack">
+    <div class="wf-stack-s"><span>Kunde</span><span class="wf-field"><svg class="wf-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg> Familie Kraus</span></div>
+    <div class="wf-stack-s"><span>Betrag</span><span class="wf-field">1.200 <span class="wf-grow"></span>€</span></div>
+    <div class="wf-stack-s"><span>Fällig am</span><span class="wf-field" style="padding-right: 3px">04.08.2026 <span class="wf-grow"></span><span class="wf-btn wf-btn-icon" style="width: 24px; height: 24px; border-radius: 3px"><svg class="wf-icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span></span></div>
+  </div>
+</div>

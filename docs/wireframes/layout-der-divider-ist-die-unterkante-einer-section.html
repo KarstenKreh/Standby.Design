@@ -1,0 +1,14 @@
+<!-- falsch: Die Linien sind eigene Teile. Sie enden vor der Kante, und unter der letzten Zeile hängt eine zu viel. -->
+<div class="wf-card">
+  <div style="padding: 0 12px 6px">
+    <div class="wf-between" style="height: 40px"><span>Einnahmen</span><span class="wf-num">2.400 €</span></div><div style="height: 1px; background: var(--wf-fill)"></div>
+    <div class="wf-between" style="height: 40px"><span>Ausgaben</span><span class="wf-num">1.425 €</span></div><div style="height: 1px; background: var(--wf-fill)"></div>
+    <div class="wf-between" style="height: 40px"><span>Übrig</span><span class="wf-num">975 €</span></div><div style="height: 1px; background: var(--wf-fill)"></div>
+  </div>
+</div>
+<!-- richtig: Jede Linie ist die Unterkante ihres Abschnitts und läuft von Rand zu Rand. Der letzte Abschnitt hat keine. -->
+<div class="wf-card">
+  <div class="wf-between" style="height: 42px; padding: 0 12px; border-bottom: 1px solid var(--wf-fill)"><span>Einnahmen</span><span class="wf-num">2.400 €</span></div>
+  <div class="wf-between" style="height: 42px; padding: 0 12px; border-bottom: 1px solid var(--wf-fill)"><span>Ausgaben</span><span class="wf-num">1.425 €</span></div>
+  <div class="wf-between" style="height: 42px; padding: 0 12px"><span>Übrig</span><span class="wf-num">975 €</span></div>
+</div>

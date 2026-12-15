@@ -1,0 +1,18 @@
+<!-- falsch: Jedes Teil hat seine eigene Dauer. Ein Klick kommt in drei Etappen an, und Du wartest auf die letzte. -->
+<div class="wf-card">
+  <div class="wf-sec wf-title">Nach dem Klick</div>
+  <div class="wf-sec wf-stack" style="padding-top: 0">
+    <div class="wf-stack-s"><span class="wf-between"><span>Schalter</span><span class="wf-muted wf-num">100 ms</span></span><div class="wf-track"><div style="width: 17%"></div></div></div>
+    <div class="wf-stack-s"><span class="wf-between"><span>Kachel</span><span class="wf-muted wf-num">300 ms</span></span><div class="wf-track"><div style="width: 50%"></div></div></div>
+    <div class="wf-stack-s"><span class="wf-between"><span>Rahmen</span><span class="wf-muted wf-num">600 ms</span></span><div class="wf-track"><div style="width: 100%"></div></div></div>
+  </div>
+</div>
+<!-- richtig: Alle Teile nutzen dieselbe kurze Dauer und kommen gemeinsam an. -->
+<div class="wf-card">
+  <div class="wf-sec wf-title">Nach dem Klick</div>
+  <div class="wf-sec wf-stack" style="padding-top: 0">
+    <div class="wf-stack-s"><span class="wf-between"><span>Schalter</span><span class="wf-muted wf-num">150 ms</span></span><div class="wf-track"><div style="width: 25%"></div></div></div>
+    <div class="wf-stack-s"><span class="wf-between"><span>Kachel</span><span class="wf-muted wf-num">150 ms</span></span><div class="wf-track"><div style="width: 25%"></div></div></div>
+    <div class="wf-stack-s"><span class="wf-between"><span>Rahmen</span><span class="wf-muted wf-num">150 ms</span></span><div class="wf-track"><div style="width: 25%"></div></div></div>
+  </div>
+</div>
