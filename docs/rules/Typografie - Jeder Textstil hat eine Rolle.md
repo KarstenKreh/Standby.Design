@@ -18,7 +18,7 @@ tags:
 # Jeder Textstil hat eine Rolle
 
 > [!TIP] Regel
-> Gib jedem Textstil einer Ansicht eine Rolle, etwa Titelstufe 1, Fließtext, Beschriftung, Kennzahl oder Meta. Zwei Stile ohne verschiedene Rolle sind einer zu viel. Zwei Stile unterscheiden sich deutlich: mindestens zwei Stufen der Skala auseinander oder durch ein anderes Mittel. Eine Familie neben der Textschrift trägt genau eine Rolle.
+> Gib jedem Textstil einer Ansicht eine Rolle, etwa Titelstufe 1, Fließtext, Beschriftung, Kennzahl oder Meta. Zwei Stile ohne verschiedene Rolle sind einer zu viel. Die Rolle bestimmt den Stil, nie der Datentyp. Zwei Stile unterscheiden sich deutlich: mindestens zwei Stufen der Skala auseinander oder durch ein anderes Mittel. Eine Familie neben der Textschrift trägt genau eine Rolle.
 
 ## Begriffe
 
@@ -55,6 +55,7 @@ Eine Display- oder Zierschrift hat einen eigenen Charakter. Steht sie an mehrere
 - Im gerenderten Screen gibt es mehr verschiedene Kombinationen aus Größe, Schnitt, Farbe und Schreibweise als benannte Rollen.
 - Zwei Texte unterscheiden sich nur um eine Stufe der Skala und sonst in nichts.
 - Eine Display-Schrift erscheint an mehr als einer Rolle, etwa am Seitentitel und an Beschriftungen.
+- Eine Nummer oder ein Datum hat einen eigenen Stil, obwohl daneben andere Werte derselben Rolle stehen.
 - Ein Textstil kommt nur an einer einzigen Stelle vor.
 - Eine Ansicht setzt Größe, Gewicht und Farbe einzeln, statt eine Rolle zu nehmen.
 
@@ -87,6 +88,7 @@ Die Farbe eines Zustands, etwa Rot für einen Fehler, ist kein eigener Textstil.
 
 ## Verwandt
 
+- [[Zustand - Eine Bedeutung, überall gleich]]
 - [[Layout - Die Titel bilden eine Gliederung]]
 - [[Typografie - Betone mit einem Mittel, nicht mit zweien]]
 - [[Farbe - Werte kommen aus Tokens, nie aus der Hand]]

@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ein Bedienelement steht bei dem, was es verändert — Design Rules — standby.design</title>
-  <meta name="description" content="Ein Knopf, Filter oder Schalter steht in derselben Fläche wie das, was er verändert." />
+  <meta name="description" content="Ein Knopf, Filter oder Schalter steht in derselben Fläche wie das, was er verändert. Was eine ganze Liste betrifft, steht über ihr." />
   <link rel="canonical" href="https://standby.design/docs/rules/layout-ein-bedienelement-steht-bei-dem-was-es-veraendert" />
   <link rel="alternate" type="text/markdown" href="https://standby.design/docs/rules.md" title="Design Rules (Markdown)" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Ein Bedienelement steht bei dem, was es verändert — Design Rules — standby.design" />
-  <meta property="og:description" content="Ein Knopf, Filter oder Schalter steht in derselben Fläche wie das, was er verändert." />
+  <meta property="og:description" content="Ein Knopf, Filter oder Schalter steht in derselben Fläche wie das, was er verändert. Was eine ganze Liste betrifft, steht über ihr." />
   <meta property="og:url" content="https://standby.design/docs/rules/layout-ein-bedienelement-steht-bei-dem-was-es-veraendert" />
   <meta property="og:site_name" content="standby.design" />
   <meta property="og:image" content="https://standby.design/og-image?tool=github" />
@@ -197,21 +197,25 @@
     <h1>Ein Bedienelement steht bei dem, was es verändert</h1>
     <dl class="rule-meta"><div><dt>Geltung</dt><dd>universal · web, react-native</dd></div></dl>
 
-<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Setz jedes Bedienelement in dieselbe Fläche wie das, was es verändert.</p>
+<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Setz jedes Bedienelement in dieselbe Fläche wie das, was es verändert. Was eine ganze Liste betrifft, steht über ihr, nie unter der letzten Zeile.</p>
 </aside>
 <h2>Warum</h2>
 <p>Der Nutzer ordnet einen Knopf der Fläche zu, in der er steht. Steht „Speichern“ oben im Seitenkopf, fragt sich der Nutzer, ob es die Karte unten speichert oder die ganze Seite.</p>
+<p>Eine Liste wächst. Was unter ihr steht, rutscht mit jeder Zeile weiter nach unten, und der Nutzer muss erst ans Ende scrollen, um etwas anzulegen.</p>
 <h2>Woran Du den Verstoß erkennst</h2>
 <ul>
 <li>Der Speichern-Knopf einer Karte steht im Seitenkopf.</li>
 <li>Ein Filter steht über einer anderen Liste als der, die er filtert.</li>
 <li>Die Sammelaktionen einer Tabelle stehen weit weg von ihr.</li>
 <li>Der Löschen-Knopf einer Zeile steht außerhalb der Zeile.</li>
+<li>„Hinzufügen“ ist die letzte Zeile einer Tabelle, die wachsen kann.</li>
+<li>Die Sammelaktionen einer langen Tabelle stehen an ihrem Fuß.</li>
 </ul>
 <h2>Hart und weich</h2>
 <p>Hart.</p>
 <h2>Grenzen</h2>
 <p>Handlungen, die die ganze Ansicht betreffen. Die stehen im Kopf der Ansicht.</p>
+<p>„Mehr laden“ und Blättern stehen am Ende der Liste. In einer kurzen Liste mit fester Länge, etwa drei Antwortoptionen, darf „Hinzufügen“ unten stehen. Eine fixierte Leiste am unteren Rand wandert nicht mit und ist erlaubt.</p>
 <h2>Quelle</h2>
 <p>Laws of UX › Law of Common Region und Law of Proximity, <a href="https://lawsofux.com/">https://lawsofux.com/</a>. Don Norman, The Design of Everyday Things › Mapping.</p>
 <h2>Verwandt</h2>

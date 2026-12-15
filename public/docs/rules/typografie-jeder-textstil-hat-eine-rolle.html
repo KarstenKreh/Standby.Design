@@ -197,7 +197,7 @@
     <h1>Jeder Textstil hat eine Rolle</h1>
     <dl class="rule-meta"><div><dt>Geltung</dt><dd>universal · web, react-native</dd></div><div><dt>Korridor</dt><dd>4-7 Textstile pro Ansicht</dd></div><div><dt>Vorgabe</dt><dd>5</dd></div></dl>
 
-<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Gib jedem Textstil einer Ansicht eine Rolle, etwa Titelstufe 1, Fließtext, Beschriftung, Kennzahl oder Meta. Zwei Stile ohne verschiedene Rolle sind einer zu viel. Zwei Stile unterscheiden sich deutlich: mindestens zwei Stufen der Skala auseinander oder durch ein anderes Mittel. Eine Familie neben der Textschrift trägt genau eine Rolle.</p>
+<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Gib jedem Textstil einer Ansicht eine Rolle, etwa Titelstufe 1, Fließtext, Beschriftung, Kennzahl oder Meta. Zwei Stile ohne verschiedene Rolle sind einer zu viel. Die Rolle bestimmt den Stil, nie der Datentyp. Zwei Stile unterscheiden sich deutlich: mindestens zwei Stufen der Skala auseinander oder durch ein anderes Mittel. Eine Familie neben der Textschrift trägt genau eine Rolle.</p>
 </aside>
 <h2>Begriffe</h2>
 <ul>
@@ -250,6 +250,7 @@
 <li>Im gerenderten Screen gibt es mehr verschiedene Kombinationen aus Größe, Schnitt, Farbe und Schreibweise als benannte Rollen.</li>
 <li>Zwei Texte unterscheiden sich nur um eine Stufe der Skala und sonst in nichts.</li>
 <li>Eine Display-Schrift erscheint an mehr als einer Rolle, etwa am Seitentitel und an Beschriftungen.</li>
+<li>Eine Nummer oder ein Datum hat einen eigenen Stil, obwohl daneben andere Werte derselben Rolle stehen.</li>
 <li>Ein Textstil kommt nur an einer einzigen Stelle vor.</li>
 <li>Eine Ansicht setzt Größe, Gewicht und Farbe einzeln, statt eine Rolle zu nehmen.</li>
 </ul>
@@ -274,6 +275,7 @@
 <p>Die Farbe eines Zustands, etwa Rot für einen Fehler, ist kein eigener Textstil. Sie gehört zur Rolle des Textes, der den Zustand trägt. Dasselbe gilt für einen Link im Fließtext. Er gehört zur Rolle seines Absatzes.</p>
 <h2>Verwandt</h2>
 <ul>
+<li><a href="/docs/rules/zustand-eine-bedeutung-ueberall-gleich">Eine Bedeutung, überall gleich</a></li>
 <li><a href="/docs/rules/layout-die-titel-bilden-eine-gliederung">Die Titel bilden eine Gliederung</a></li>
 <li><a href="/docs/rules/typografie-betone-mit-einem-mittel-nicht-mit-zweien">Betone mit einem Mittel, nicht mit zweien</a></li>
 <li><a href="/docs/rules/farbe-werte-kommen-aus-tokens-nie-aus-der-hand">Werte kommen aus Tokens, nie aus der Hand</a></li>

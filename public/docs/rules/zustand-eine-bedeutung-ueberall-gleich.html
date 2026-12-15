@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eine Bedeutung, überall gleich — Design Rules — standby.design</title>
-  <meta name="description" content="Eine Handlung hat einen Namen und ein Icon, ein Wert eine Grenze für gut, mittel und schlecht, überall im Produkt." />
+  <meta name="description" content="Eine Handlung hat einen Namen und ein Icon, ein Wert eine Grenze für gut, mittel und schlecht, dieselbe Sorte Inhalt eine Form, überall im Produkt." />
   <link rel="canonical" href="https://standby.design/docs/rules/zustand-eine-bedeutung-ueberall-gleich" />
   <link rel="alternate" type="text/markdown" href="https://standby.design/docs/rules.md" title="Design Rules (Markdown)" />
 
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Eine Bedeutung, überall gleich — Design Rules — standby.design" />
-  <meta property="og:description" content="Eine Handlung hat einen Namen und ein Icon, ein Wert eine Grenze für gut, mittel und schlecht, überall im Produkt." />
+  <meta property="og:description" content="Eine Handlung hat einen Namen und ein Icon, ein Wert eine Grenze für gut, mittel und schlecht, dieselbe Sorte Inhalt eine Form, überall im Produkt." />
   <meta property="og:url" content="https://standby.design/docs/rules/zustand-eine-bedeutung-ueberall-gleich" />
   <meta property="og:site_name" content="standby.design" />
   <meta property="og:image" content="https://standby.design/og-image?tool=github" />
@@ -197,7 +197,7 @@
     <h1>Eine Bedeutung, überall gleich</h1>
     <dl class="rule-meta"><div><dt>Geltung</dt><dd>universal · web, react-native</dd></div></dl>
 
-<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Leg jede Bedeutung einmal fest und halte sie im ganzen Produkt gleich. Eine Handlung hat überall denselben Namen und dasselbe Icon, und ein Icon steht nie für zwei Handlungen. Ein Wert hat überall dieselbe Grenze für gut, mittel und schlecht, und fehlt er, ist der Zustand neutral.</p>
+<aside class="callout callout-tip"><p class="callout-title">Regel</p><p>Leg jede Bedeutung einmal fest und halte sie im ganzen Produkt gleich. Eine Handlung hat überall denselben Namen und dasselbe Icon, und ein Icon steht nie für zwei Handlungen. Ein Wert hat überall dieselbe Grenze für gut, mittel und schlecht, und fehlt er, ist der Zustand neutral. Dieselbe Sorte Inhalt hat überall dieselbe Form. Das Produkt legt seine Formen fest und benennt sie, etwa Angaben, Liste und Formular.</p>
 </aside>
 <h2>Warum</h2>
 <p>Liest der Nutzer hier „Entfernen&quot; und dort „Löschen&quot;, fragt er sich, ob es dasselbe ist.</p>
@@ -206,6 +206,9 @@
 <p>Farbe ist eine Aussage über Daten. Steht derselbe Wert auf einer Seite in Gelb und auf der anderen in Grün, widerspricht sich die Oberfläche selbst. Der Nutzer merkt das, auch wenn er es nicht benennen kann. Er lernt daraus, der Farbe nicht zu trauen. Danach hilft sie ihm nirgends mehr, auch dort nicht, wo sie stimmt.</p>
 <p>Das passiert auch bei sorgfältiger Arbeit, weil jede Stelle ihre Grenze einzeln setzt. Jede Grenze ist für sich plausibel gewählt. Zusammen ergeben sie vier verschiedene Skalen im selben Produkt.</p>
 <p>Die Regel greift überall, wo eine Zahl in einen Zustand übersetzt wird: Speicherplatz, der knapp wird. Passwortstärke. Akkustand. Lagerbestand. Temperatur, Luftqualität, Lieferzeit. Ein Fortschritt, der „hinter Plan&quot; heißt. Sobald es eine Grenze gibt, ab der etwas anders aussieht, gilt sie.</p>
+<h2>Eine Sorte Inhalt, eine Form</h2>
+<p>Eine eigene Form sagt: Das hier ist etwas anderes. Stehen drei gleichartige Dinge in drei Formen, sucht der Nutzer einen Unterschied, den es nicht gibt. Sehen Angaben auf jeder Seite anders aus, lernt er jede Seite neu.</p>
+<p>Mit festen Formen wählt auch, wer baut, eine Form, statt eine zu erfinden. Maßgeblich ist, was für den Nutzer dasselbe ist, nicht wie die Daten gespeichert sind.</p>
 <h2>Ohne Daten kein Zustand</h2>
 <p>Fehlt der Wert, ist der Zustand neutral und die Anzeige bleibt grau. Es wird nichts angenommen.</p>
 <p>Wer bei fehlendem Wert Grün zeigt, sagt dem Nutzer „alles in Ordnung&quot;, obwohl niemand nachgesehen hat. Diese falsche Aussage ist die gefährlichste, weil sie den Nutzer beruhigt. Wer Rot zeigt, löst einen Alarm ohne Anlass aus, und nach dem dritten Mal glaubt niemand mehr an die roten Felder. Grau sagt, was stimmt: Es liegt nichts vor.</p>
@@ -215,7 +218,7 @@
 <p>Die Zahlen selbst sind eine fachliche Festlegung, keine Gestaltungsfrage. Wo die Grenze zwischen mittel und schlecht liegt, entscheidet, wer für die Zahl fachlich einsteht. Der Designer entscheidet das nicht.</p>
 <p>Davon getrennt ist festgelegt, wie ein Zustand aussieht. Wer die Grenzen ändert, ändert sie an einer Stelle, ohne dass sich das Aussehen bewegt. Wer das Aussehen ändert, fasst die Grenzen nicht an.</p>
 <h2>Hart und weich</h2>
-<p>Hart: eins zu eins. Weich: welche Wörter und Icons. Das legt das Projekt fest.</p>
+<p>Hart: eins zu eins, und dass es eine benannte Menge an Formen gibt. Weich: welche Wörter, Icons und Formen. Das legt das Projekt fest.</p>
 <h2>Woran Du den Verstoß erkennst</h2>
 <ul>
 <li>„Speichern&quot;, „Sichern&quot; und „Übernehmen&quot; für dieselbe Handlung.</li>
@@ -229,15 +232,21 @@
 <li>Ein fehlender Wert wird zu null gemacht und dann eingefärbt.</li>
 <li>Ein Feld ohne Daten ist grün, weil „kein Problem gemeldet&quot; als gut gewertet wird.</li>
 <li>Eine Kennzahl zeigt einen Strich und trotzdem einen farbigen Rand oder ein farbiges Badge.</li>
+<li>Angaben stehen auf einer Seite als Paare aus Bezeichnung und Wert, auf der nächsten als lose Reihe.</li>
+<li>Gleichrangige Einträge sind einmal Zeilen und einmal einzelne Karten.</li>
+<li>Ein Abschnitt passt zu keiner benannten Form.</li>
 </ul>
 <h2>Grenzen</h2>
 <p>Handlungen, die wirklich verschieden sind, etwa aus einer Liste entfernen und endgültig löschen. Die heißen bewusst verschieden.</p>
 <p>Eine Kennzahl mit fachlich eigenen Grenzen (eine gesetzliche Quote, ein vertraglicher Schwellwert) bekommt ihre Werte von dort. Sie geht trotzdem durch dieselbe Übersetzung, damit der Weg von der Zahl zur Farbe an einer Stelle bleibt.</p>
 <p>Ein leerer Zustand darf erklären, warum nichts da ist, und einen Weg anbieten („Noch keine Buchungen — Import starten&quot;). Neutral bezieht sich nur auf die Farbe. Ein erklärender Text gehört trotzdem dazu.</p>
+<p>Passt ein Inhalt in keine Form, darf eine neue entstehen. Sie bekommt einen Namen und gilt dann überall. Auf schmalen Bildschirmen darf dieselbe Form anders angeordnet sein.</p>
 <h2>Quelle</h2>
 <p>Laws of UX › Jakob’s Law, <a href="https://lawsofux.com/jakobs-law/">https://lawsofux.com/jakobs-law/</a>. WCAG 3.2.4 Consistent Identification, 3.2.3 Consistent Navigation.</p>
 <h2>Verwandt</h2>
 <ul>
+<li><a href="/docs/rules/typografie-jeder-textstil-hat-eine-rolle">Jeder Textstil hat eine Rolle</a></li>
+<li><a href="/docs/rules/layout-die-titel-bilden-eine-gliederung">Die Titel bilden eine Gliederung</a></li>
 <li><a href="/docs/rules/bedienung-verhalten-und-aussehen-bleiben-getrennt">Verhalten und Aussehen bleiben getrennt</a></li>
 <li><a href="/docs/rules/zustand-jeder-zustand-hat-eine-farbfamilie-der-untergrund-waehlt-daraus">Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus</a></li>
 <li><a href="/docs/rules/farbe-farbe-traegt-nie-allein">Farbe trägt nie allein</a></li>

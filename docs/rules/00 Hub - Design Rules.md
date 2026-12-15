@@ -58,9 +58,9 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | [[Layout - Die Karte hat kein Padding]] | universal | Padding im Abschnitt, nicht in der Karte. Nur so darf ein Bild randlos laufen |
 | [[Layout - Der Divider ist die Unterkante einer Section]] | universal | Die Linie ist keine Komponente, sondern eine Kante. Der letzte Abschnitt hat keine |
 | [[Layout - Weniger Kanten, ruhigere Ansicht]] | universal | Ausrichtungskanten zählen und zusammenlegen. Nicht linksbündig mit zentriert mischen |
-| [[Layout - Die Titel bilden eine Gliederung]] | universal | Titel als Inhaltsverzeichnis. Titelstufe 1 einmal, nichts doppelt, jede Titelstufe sichtbar |
+| [[Layout - Die Titel bilden eine Gliederung]] | universal | Titel als Inhaltsverzeichnis. Titelstufe 1 einmal, nichts doppelt, jede Titelstufe sichtbar. Ein Titel benennt eine Sammlung, nie einen Zustand |
 | [[Layout - Eine schmale Spalte steht in der Mitte]] | universal | Schmale Spalte mittig, Zurück und Titel an ihrer Kante. Vorgabe 48rem für Formulare |
-| [[Layout - Ein Bedienelement steht bei dem, was es verändert]] | universal | Steuerung steht in der Fläche dessen, was sie verändert |
+| [[Layout - Ein Bedienelement steht bei dem, was es verändert]] | universal | Steuerung steht in der Fläche dessen, was sie verändert. Aktionen einer Liste stehen über ihr |
 | [[Layout - Jeder Textbehälter hält jede Textmenge aus]] | universal | Keine feste Höhe, Schrift relativ, Überlänge bricht um oder wird gekürzt. Nichts endet an einer Kante |
 | [[Layout - Erst Abstand, dann Fläche oder Linie]] | universal | Abstand gruppiert, Gleichrangiges gleich weit. Danach feine Linie für Einträge, Fläche für große Bereiche. Kräftige Linie nur zur Hervorhebung |
 | [[Layout - Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um]] | universal | Layout nach Platz, nicht Gerät. Umbruch bei 320 ohne waagerechtes Scrollen. Abstand zu System- und fixierten Leisten |
@@ -81,7 +81,7 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | [[Fluss - Die Sprache kommt aus der Einstellung, nicht aus dem Ort]] | universal | Aus Browser oder Konto, nie aus IP oder Standort |
 | [[Fluss - Konfiguration bekommt eine Seite, Ansichts-Einstellungen bleiben]] | universal | Filter wirken sofort auf der Seite. Was gespeichert wird, bekommt eine eigene Seite |
 | [[Fluss - Ein Ablauf mit Schritten zeigt, wie weit man ist]] | universal | Fortschritt sichtbar, ein Balken reicht. Zurück ohne Verlust |
-| [[Fluss - Ein Fehler steht dort, wo er entstanden ist]] | universal | Am Feld, nicht im Pop-up. Sagt was zu tun ist. Eingaben bleiben. Wird angesagt |
+| [[Fluss - Ein Fehler steht dort, wo er entstanden ist]] | universal | Am Feld, nicht im Pop-up. Sagt was zu tun ist. Eingaben bleiben. Wird angesagt. Ein Hinweis lässt sich schließen |
 
 ## Form
 
@@ -133,6 +133,7 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 |---|---|---|
 | [[Inhalt - Lange Zeichenketten stehen in Gruppen]] | universal | IBAN, Telefon, Codes in Gruppen. Kopieren ohne Trennzeichen |
 | [[Inhalt - Struktur steckt im Element]] | universal | `table`, Liste, Feldgruppe, benannte Seitenbereiche, Sprung zum Inhalt |
+| [[Inhalt - Text spricht die Sprache des Nutzers]] | universal | Sagen, was für den Nutzer passiert. Keine Codes, keine internen Namen |
 | [[Inhalt - Alles hat eine Textfassung]] | universal | Alternativtext, Untertitel, Transkript. Text nie als Grafik |
 | [[Inhalt - Zahlen, Daten und Beträge folgen dem Sprachraum]] | universal | Format aus CLDR für den Sprachraum der Einstellung. Gespeichert wird neutral. Gruppiert ab 5 Stellen |
 
@@ -141,7 +142,7 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | Regel | Scope | Kern |
 |---|---|---|
 | [[Zustand - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus]] | universal | Ein Wert kann nicht Text und Fläche zugleich sein. Der Untergrund entscheidet. Ein Hinweis bleibt in einer Familie |
-| [[Zustand - Eine Bedeutung, überall gleich]] | universal | Eine Handlung, ein Name, ein Icon. Ein Wert, eine Grenze, überall |
+| [[Zustand - Eine Bedeutung, überall gleich]] | universal | Eine Handlung, ein Name, ein Icon. Ein Wert, eine Grenze, überall. Eine Sorte Inhalt, eine Form |
 
 ## Typografie
 
@@ -151,7 +152,7 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | [[Typografie - Zahlenspalten stehen rechtsbündig]] | universal | Größenordnung wird an der Länge lesbar |
 | [[Typografie - Icons sind auf die Schrift abgestimmt]] | universal | Wie ein Schriftzeichen behandeln. Abstand optisch je Icon, nicht ein fester gap |
 | [[Typografie - Fließtext hat eine Höchstbreite]] | universal | Höchstbreite in Zeichen als Token. Korridor 45-80, Vorgabe 65 |
-| [[Typografie - Jeder Textstil hat eine Rolle]] | universal | Jeder Stil eine Rolle, zwei Stufen Abstand, Display-Schrift nur an einer Rolle. Korridor 4-7, Vorgabe 5 |
+| [[Typografie - Jeder Textstil hat eine Rolle]] | universal | Jeder Stil eine Rolle, nie nach Datentyp, zwei Stufen Abstand, Display-Schrift nur an einer Rolle. Korridor 4-7, Vorgabe 5 |
 
 ## Farbe und Tokens
 

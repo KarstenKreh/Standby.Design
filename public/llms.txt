@@ -53,9 +53,9 @@ If a user asks you to build a design system with standby.design:
 
 - Overview: https://standby.design/docs/rules
 - All rules in one Markdown file: https://standby.design/docs/rules.md
-- What: 63 rules for building UI with the tokens: layout, flow (empty,
+- What: 66 rules for building UI with the tokens: layout, flow (empty,
   loading, error), shape, surfaces, interaction states, typography and color.
-  59 are universal, 4 are stack rules for Tailwind and React Native. The
+  62 are universal, 4 are stack rules for Tailwind and React Native. The
   generators deliver the values; the rules say how to use them.
 - Each rule states the rule, why it holds, how to detect a violation in code,
   a right/wrong example, and its limits. Rules with a number separate the hard
