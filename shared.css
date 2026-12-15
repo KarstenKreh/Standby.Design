@@ -82,6 +82,8 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-tool-surface: var(--tool-surface);
+  --color-tool-figure: var(--tool-figure);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -595,3 +597,16 @@
   filter: brightness(0.95);
   box-shadow: none !important;
 }
+
+[data-tool] {
+  --tool-surface: oklch(0.26 var(--tool-chroma, 0.045) var(--tool-hue));
+  --tool-figure: oklch(0.75 0.14 var(--tool-hue));
+}
+[data-tool='color'] { --tool-hue: 235; }
+[data-tool='motion'] { --tool-hue: 262; }
+[data-tool='role'] { --tool-hue: 20; }
+[data-tool='shape'] { --tool-hue: 50; }
+[data-tool='space'] { --tool-hue: 125; }
+[data-tool='symbol'] { --tool-hue: 330; }
+[data-tool='type'] { --tool-hue: 290; }
+[data-tool='system'] { --tool-hue: 165; --tool-chroma: 0; }

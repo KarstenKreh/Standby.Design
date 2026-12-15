@@ -15,6 +15,7 @@ import { hashSync, sharedShape, sharedShapeTokens } from '@/lib/hash-sync';
 import { useCurrentHash } from '@core/use-hash';
 import { pageShareUrl } from '@core/share-link';
 import { AppShell } from '@core/app-shell';
+import { ToolHeader, ToolTitle } from '@core/tool-header';
 
 function App() {
   const palette = usePalette();
@@ -37,18 +38,16 @@ function App() {
   return (
     <TooltipProvider>
       <AppShell activeTool="color" hash={hash}>
-        {/* Header */}
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="font-semibold" style={{ fontSize: 'var(--text-h4)', lineHeight: 'var(--leading-h4)' }}>
-            Color
-          </h1>
-          <Button variant="default" onClick={handleShare}>
-            Share Theme
-          </Button>
-        </div>
-        <p className="text-muted-foreground mb-6" style={{ fontSize: 'var(--text-body-s)' }}>
-          Define <strong>Brand</strong>, <strong>Surface</strong> and <strong>Error</strong> seed colors &rarr; generates perceptually uniform <strong>Primitive Token</strong> scales in the OKLCH color space, maps them to ready-to-use <strong>Semantic Tokens</strong> (shadcn/ui compatible), and previews your theme across Light, Dark and High Contrast modes.
-        </p>
+        <ToolHeader
+          tool="color"
+          title={<ToolTitle>Color</ToolTitle>}
+          description="Pick a brand color and get even, accessible palettes for light, dark and high contrast."
+          action={(
+            <Button variant="default" onClick={handleShare}>
+              Share Theme
+            </Button>
+          )}
+        />
 
         {/* Main layout: controls + preview */}
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)] gap-6 mb-8">

@@ -12,6 +12,7 @@ import { hashSync } from '@/lib/hash-sync';
 import { useCurrentHash } from '@core/use-hash';
 import { pageShareUrl } from '@core/share-link';
 import { AppShell } from '@core/app-shell';
+import { ToolHeader, ToolTitle } from '@core/tool-header';
 
 function App() {
   useFontLoader();
@@ -25,22 +26,16 @@ function App() {
   return (
     <>
       <AppShell activeTool="type" hash={hash} overflowXHidden>
-        {/* Header */}
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="font-semibold" style={{ fontSize: 'var(--text-h4)', lineHeight: 'var(--leading-h4)' }}>
-            Type
-          </h1>
-          <Button variant="default" onClick={handleShare}>
-            Share Scale
-          </Button>
-        </div>
-        <p className="text-muted-foreground mb-6" style={{ fontSize: 'var(--text-body-s)' }}>
-          Choose a <strong>Scale Mode</strong> (Golden Ratio, Traditional, or
-          Custom) and <strong>Fontshare Fonts</strong> &rarr; generates fluid{' '}
-          <code className="text-caption">clamp()</code> values, previews your
-          typographic hierarchy, and exports production-ready CSS or Tailwind
-          tokens.
-        </p>
+        <ToolHeader
+          tool="type"
+          title={<ToolTitle>Type</ToolTitle>}
+          description="Choose a ratio and your fonts, and get text sizes that grow with the screen."
+          action={(
+            <Button variant="default" onClick={handleShare}>
+              Share Scale
+            </Button>
+          )}
+        />
 
         {/* Main layout: controls + preview */}
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,520px)_minmax(0,1fr)] gap-6 mb-8">
