@@ -1,9 +1,9 @@
 /**
  * Lightweight OG-tag injection server.
  * - /{tool}/?t=Name&c=HEX → injects theme name + dynamic OG image URL
- * - /{tool}/og-image?c=HEX → 1200x630 PNG: tool icon + wordmark, tinted in
- *   the brand color (falls back to the tool's hub accent without ?c)
- * - /og-image?tool=github → 1280x640 repo social-preview banner
+ * - /{tool}/og-image?c=HEX → 1200x630 PNG: tool figure on the
+ *   brand color (falls back to the tool's own color without ?c)
+ * - /og-image?tool=github → 1280x640 banner for hub, docs and repo
  * Text rendering requires the Satoshi fonts baked into the image
  * (og-assets/fonts → /usr/share/fonts, see Dockerfile).
  */
@@ -111,89 +111,129 @@ try {
 const HEX_RE = /^[0-9a-fA-F]{6}$/;
 
 // ---- OG image generation ------------------------------------------------
-// Icons are the hub tool-card icons (index.html); accents are the hub
-// --card-accent values converted from OKLCH to hex.
+// Figures, names and descriptions come from the tiles in the hub (index.html).
+// Colors are hex because librsvg has to render them.
 const OG_BG = '#0a0a0a';
 const OG_FG = '#fafafa';
-const OG_MUTED = '#a1a1a1';
+const OG_MUTED = '#ababab';
+const OG_PANEL = '#1b1b1b';
 
-const OG_TOOLS = {
-  color: {
-    label: 'COLOR', accent: '#4989a7', title: ['Color Palette', 'Generator'],
-    icon: '<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="ACCENT"/><circle cx="17.5" cy="10.5" r=".5" fill="ACCENT"/><circle cx="8.5" cy="7.5" r=".5" fill="ACCENT"/><circle cx="6.5" cy="12.5" r=".5" fill="ACCENT"/>',
-  },
-  type: {
-    label: 'TYPE', accent: '#725ec2', title: ['Type Scale', 'Generator'],
-    icon: '<path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/>',
-  },
-  shape: {
-    label: 'SHAPE', accent: '#b86838', title: ['Shape Token', 'Generator'],
-    icon: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
-  },
-  symbol: {
-    label: 'SYMBOL', accent: '#a067ac', title: ['Icon Set', 'Generator'],
-    icon: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
-  },
-  space: {
-    label: 'SPACE', accent: '#848538', title: ['Spacing &amp; Layout', 'Generator'],
-    icon: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
-  },
-  role: {
-    label: 'ROLE', accent: '#b0605c', title: ['Interaction', 'Roles'],
-    icon: '<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>',
-  },
-  motion: {
-    label: 'MOTION', accent: '#4284c5', title: ['Motion Token', 'Generator'],
-    icon: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.5.5 0 0 1-.96 0L9.24 3.18a.5.5 0 0 0-.96 0l-2.35 8.36A2 2 0 0 1 4 13H2"/>',
-  },
-  system: {
-    label: 'SYSTEM', accent: '#42926b', title: ['Design System'],
-    icon: '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
-  },
+const OG_COLORS = {
+  color: { bright: '#4ebdf7', ink: '#001929', deep: '#00324c', figure: '#3cbbf9' },
+  type: { bright: '#b0a2fe', ink: '#16112b', deep: '#2e274e', figure: '#ad9dff' },
+  shape: { bright: '#f39762', ink: '#270e01', deep: '#492107', figure: '#f49157' },
+  symbol: { bright: '#df92d8', ink: '#220c21', deep: '#411f3e', figure: '#df8cd8' },
+  space: { bright: '#9ebf5f', ink: '#111a00', deep: '#263305', figure: '#9abd53' },
+  role: { bright: '#f98e8f', ink: '#290b0c', deep: '#4b1d1f', figure: '#fa8789' },
+  motion: { bright: '#83b0ff', ink: '#09152c', deep: '#1a2d51', figure: '#7cadff' },
 };
+const OG_PARTS = Object.keys(OG_COLORS);
 
-function ogIconGroup(tool, accent, x, y, size) {
-  const scale = size / 24;
-  const icon = OG_TOOLS[tool].icon.replace(/ACCENT/g, accent);
-  return `<g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke="${accent}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`;
+const hubHtml = fs.readFileSync(ROOT_INDEX, 'utf-8').replace(/\r\n/g, '\n');
+
+function hubMatch(pattern, what) {
+  const match = hubHtml.match(pattern);
+  if (!match) throw new Error(`index.html: ${what} not found`);
+  return match.slice(1).map(part => part.trim());
 }
 
-function generateOgSvg(tool, accent) {
-  const t = OG_TOOLS[tool];
-  const titleLines = t.title.map((line, i) =>
-    `<text x="80" y="${368 + i * 82}" font-family="Satoshi" font-weight="700" font-size="68" fill="${OG_FG}">${line}</text>`
+const OG_FIGURES = Object.fromEntries(OG_PARTS.map(part =>
+  [part, hubMatch(new RegExp(`<symbol id="figure-${part}"[^>]*>(.*?)</symbol>`, 's'), `figure ${part}`)[0]]
+));
+const OG_TILES = Object.fromEntries([...OG_PARTS, 'system'].map(tool =>
+  [tool, hubMatch(new RegExp(`<a class="tile [^"]*" href="/${tool}">.*?<h2>(.*?)</h2>\\s*<p>(.*?)</p>`, 's'), `tile ${tool}`)]
+));
+const OG_HEADLINE = hubMatch(/<h1>(.*?)<\/h1>/s, 'headline')[0].split(/(?<=\.) /);
+
+function ogFigure(part, x, y, size, fill, surface) {
+  const figure = OG_FIGURES[part].replace('class="knob"', `fill="${surface}"`);
+  return `<g transform="translate(${x} ${y}) scale(${size / 160})" fill="${fill}">${figure}</g>`;
+}
+
+function ogText(x, y, size, weight, fill, text) {
+  const tracking = size > 60 ? -size * 0.03 : 0;
+  return `<text x="${x}" y="${y}" font-family="Satoshi" font-weight="${weight}" font-size="${size}" letter-spacing="${tracking}" fill="${fill}">${text}</text>`;
+}
+
+function ogWordmark(x, y) {
+  return `<rect x="${x}" y="${y}" width="48" height="48" rx="12" fill="#262626"/>
+  <circle cx="${x + 24}" cy="${y + 24}" r="9" fill="none" stroke="${OG_FG}" stroke-width="3"/>
+  ${ogText(x + 66, y + 35, 32, 700, OG_FG, 'standby.design')}`;
+}
+
+function wrapWords(text, limit) {
+  return text.split(' ').reduce((lines, word) => {
+    const last = lines[lines.length - 1];
+    if (last && `${last} ${word}`.length <= limit) lines[lines.length - 1] = `${last} ${word}`;
+    else lines.push(word);
+    return lines;
+  }, []);
+}
+
+function balanceWords(text, limit) {
+  const { length } = wrapWords(text, limit);
+  let width = limit;
+  while (wrapWords(text, width - 1).length === length) width -= 1;
+  return wrapWords(text, width);
+}
+
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const value = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function readableInk(hex) {
+  return luminance(hex) > 0.179 ? OG_BG : OG_FG;
+}
+
+function ogPanel(tool, brand) {
+  const left = 570, size = 630;
+  if (tool !== 'system') {
+    const surface = brand || OG_COLORS[tool].bright;
+    const ink = brand ? readableInk(brand) : OG_COLORS[tool].ink;
+    return `<rect x="${left}" width="${size}" height="${size}" fill="${surface}"/>
+  ${ogFigure(tool, left, 0, size, ink, surface)}`;
+  }
+  const surface = brand || OG_PANEL;
+  const cell = 144;
+  const figures = OG_PARTS.map((part, i) =>
+    ogFigure(part, left + 27 + (i % 4) * cell, size / 2 - cell + Math.floor(i / 4) * cell, cell, brand ? readableInk(brand) : OG_COLORS[part].figure, surface)
   ).join('\n  ');
+  return `<rect x="${left}" width="${size}" height="${size}" fill="${surface}"/>
+  ${figures}`;
+}
+
+function generateOgSvg(tool, brand) {
+  const [name, description] = OG_TILES[tool];
+  const lines = balanceWords(description, 29);
+  const top = 566 - (lines.length - 1) * 44;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${OG_BG}"/>
-  <defs>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="${accent}" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <circle cx="930" cy="315" r="330" fill="url(#glow)"/>
-  ${ogIconGroup(tool, accent, 810, 195, 240)}
-  <text x="80" y="100" font-family="Satoshi" font-weight="700" font-size="36" fill="${OG_FG}">standby<tspan fill="${accent}">.design</tspan></text>
-  <text x="80" y="278" font-family="Satoshi" font-weight="700" font-size="26" letter-spacing="7" fill="${accent}">${t.label}</text>
-  ${titleLines}
-  <text x="80" y="562" font-family="Satoshi" font-weight="500" font-size="26" fill="${OG_MUTED}">Where human perception meets mathematical rigor.</text>
+  ${ogPanel(tool, brand)}
+  ${ogWordmark(64, 64)}
+  ${ogText(60, top - 64, 120, 700, OG_FG, name)}
+  ${lines.map((line, i) => ogText(64, top + i * 44, 34, 500, OG_MUTED, line)).join('\n  ')}
 </svg>`;
 }
 
-// GitHub repo social preview: wordmark + tagline + all tool icons (1280x640)
-function generateGithubOgSvg() {
-  const tools = Object.keys(OG_TOOLS);
-  const size = 88, gap = 48;
-  const total = tools.length * size + (tools.length - 1) * gap;
-  const startX = (1280 - total) / 2;
-  const icons = tools.map((tool, i) =>
-    ogIconGroup(tool, OG_TOOLS[tool].accent, startX + i * (size + gap), 420, size)
-  ).join('\n  ');
+// Hub, docs and GitHub social preview: headline above the band of all parts (1280x640)
+function generateHubOgSvg() {
+  const cell = 1280 / OG_PARTS.length;
+  const top = 640 - cell;
+  const band = OG_PARTS.map((part, i) => {
+    const { bright, ink, deep, figure } = OG_COLORS[part];
+    const surface = i % 2 ? deep : bright;
+    return `<rect x="${i * cell}" y="${top}" width="${cell + 1}" height="${cell}" fill="${surface}"/>
+  ${ogFigure(part, i * cell, top, cell, i % 2 ? figure : ink, surface)}`;
+  }).join('\n  ');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
   <rect width="1280" height="640" fill="${OG_BG}"/>
-  <text x="640" y="255" text-anchor="middle" font-family="Satoshi" font-weight="700" font-size="84" fill="${OG_FG}">standby<tspan fill="#4989a7">.design</tspan></text>
-  <text x="640" y="330" text-anchor="middle" font-family="Satoshi" font-weight="500" font-size="32" fill="${OG_MUTED}">Design system generators — web tools + MCP server</text>
-  ${icons}
+  ${ogWordmark(64, 64)}
+  ${OG_HEADLINE.map((line, i) => ogText(59, 270 + i * 116, 112, 700, OG_FG, line)).join('\n  ')}
+  ${band}
 </svg>`;
 }
 
@@ -205,8 +245,8 @@ function injectOgTags(html, themeName, brandHex, tool = 'color', label = 'Color 
   const title = `${safeName} — ${label}`;
   const description = `${safeName} — a ${desc} created on standby.design. Production-ready tokens as CSS, Tailwind v4, or W3C design tokens.`;
 
-  // Dynamic OG image URL: tool icon tinted in the brand color
-  const ogTool = OG_TOOLS[tool] ? tool : 'color';
+  // Dynamic OG image URL: tool figure on the brand color
+  const ogTool = OG_TILES[tool] ? tool : 'color';
   const imageUrl = brandHex
     ? `https://standby.design/${ogTool}/og-image?c=${brandHex}`
     : `https://standby.design/${ogTool}/og-image`;
@@ -286,8 +326,8 @@ const server = http.createServer((req, res) => {
   }
 
   // Dynamic OG image endpoints:
-  //   /{tool}/og-image?c=HEX → 1200x630 PNG (tool icon, brand or default accent)
-  //   /og-image?tool=github  → 1280x640 repo social-preview banner
+  //   /{tool}/og-image?c=HEX → 1200x630 PNG (tool figure, brand or default color)
+  //   /og-image?tool=github  → 1280x640 banner for hub, docs and repo
   const ogMatch = pathname.match(/^\/(color|type|shape|symbol|space|role|motion|system)\/og-image$/);
   if (ogMatch || pathname === '/og-image') {
     let svgString = null;
@@ -295,17 +335,17 @@ const server = http.createServer((req, res) => {
     if (ogMatch) {
       const tool = ogMatch[1];
       const hex = url.searchParams.get('c') || '';
-      const accent = HEX_RE.test(hex) ? `#${hex}` : OG_TOOLS[tool].accent;
-      svgString = generateOgSvg(tool, accent);
+      const brand = HEX_RE.test(hex) ? `#${hex}` : null;
+      svgString = generateOgSvg(tool, brand);
     } else {
       const tool = url.searchParams.get('tool') || '';
       if (tool === 'github') {
-        svgString = generateGithubOgSvg();
+        svgString = generateHubOgSvg();
         width = 1280; height = 640;
-      } else if (OG_TOOLS[tool]) {
+      } else if (OG_TILES[tool]) {
         const hex = url.searchParams.get('c') || '';
-        const accent = HEX_RE.test(hex) ? `#${hex}` : OG_TOOLS[tool].accent;
-        svgString = generateOgSvg(tool, accent);
+        const brand = HEX_RE.test(hex) ? `#${hex}` : null;
+        svgString = generateOgSvg(tool, brand);
       }
     }
     if (!svgString) {
