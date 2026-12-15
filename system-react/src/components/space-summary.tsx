@@ -1,6 +1,7 @@
 import type { SpacingToken } from '@core/spacing';
 import type { SpaceUrlState } from '@core/url-state/space';
 import { formatAspect, expandAndSortAspects, aspectValue } from '@core/aspect';
+import { spaceRelations } from '@core/space-code-export';
 import { sortBreakpoints, sortContainers } from '@core/layout';
 
 function scaleLabel(s: SpaceUrlState): string {
@@ -19,6 +20,8 @@ export function SpaceSummary({
   const bps = sortBreakpoints(spaceState.breakpoints);
   const cts = sortContainers(spaceState.containers);
   const ratios = expandAndSortAspects(spaceState.aspectRatios, spaceState.aspectIncludeReciprocals);
+
+  const relations = spaceRelations(spacing);
 
   const maxSpace = Math.max(...spacing.map((t) => t.rem), 1);
   const maxBp = Math.max(...bps.map((b) => b.minPx), 1920);
@@ -47,6 +50,22 @@ export function SpaceSummary({
           ))}
         </div>
       </div>
+
+      {/* Spacing by relation */}
+      {relations.length > 0 && (
+        <div>
+          <h3 className="text-caption font-semibold uppercase tracking-wider text-muted-foreground mb-2">Spacing by relation</h3>
+          <div className="grid grid-cols-[auto_auto_1fr] gap-x-3 gap-y-1 items-baseline">
+            {relations.map((r) => (
+              <div key={r.name} className="contents">
+                <span className="text-caption font-mono">--space-{r.name}</span>
+                <span className="text-caption font-mono text-muted-foreground">{spacing.find((t) => t.name === r.step)?.px}px</span>
+                <span className="text-caption text-muted-foreground">{r.usage}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Breakpoints */}
       <div>

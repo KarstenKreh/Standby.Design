@@ -520,6 +520,17 @@ export function SurfacePanel({
             <div className="h-px flex-1" style={{ backgroundColor: borderMutedHex }} />
           </div>
 
+          <div className="flex items-center gap-2">
+            <span className="font-semibold shrink-0" style={{ ...microText, color: mutedFgHex }}>Selection</span>
+            <span className="text-caption flex-1" style={{ color: textHex }}>
+              Copy <span style={{ backgroundColor: primaryBg, color: primaryFg }}>this link</span>
+            </span>
+            <span className="font-semibold shrink-0 ml-2" style={{ ...microText, color: mutedFgHex }}>Grip</span>
+            <div className="flex-1">
+              <div className="h-1 w-9 rounded-full" style={{ backgroundColor: getHex(palette, 400) }} />
+            </div>
+          </div>
+
           <div className="flex gap-2">
             {([
               { label: 'Delete', bg: destructiveBg, fg: destructiveFg },

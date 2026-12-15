@@ -33,3 +33,20 @@ describe('symbol exports', () => {
     expect(alternatives).not.toContain(`**${resolveIconSet(state).set.name}**`);
   });
 });
+
+describe('icon stroke', () => {
+  const css = (selectedSet: string) => generateSymbolCss({ ...DEFAULT_SYMBOL_STATE, selectedSet });
+
+  it('exports the stroke the preview draws', () => {
+    expect(css('lucide')).toContain('--icon-stroke: 2px;');
+    expect(css('phosphor-regular')).toContain('--icon-stroke: 1.5px;');
+    expect(css('radix')).toContain('--icon-stroke: 1.6px;');
+  });
+
+  it('leaves the stroke out for sets drawn as filled shapes', () => {
+    for (const id of ['material-outlined', 'material-filled', 'phosphor-fill', 'tabler-filled']) {
+      expect(css(id)).not.toContain('--icon-stroke');
+      expect(generateSymbolLlmBriefing({ ...DEFAULT_SYMBOL_STATE, selectedSet: id })).not.toMatch(/stroke width/i);
+    }
+  });
+});

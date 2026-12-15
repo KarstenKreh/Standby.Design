@@ -1,6 +1,7 @@
 import { existsSync, lstatSync, mkdirSync, readFileSync, readlinkSync, statSync, writeFileSync, chmodSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { setupError } from './errors.js';
 import { checkReleaseAge, compareVersions, releaseAgeGate, releaseTimes } from './release-age.js';
@@ -34,7 +35,7 @@ export function agentBlock({ route = 'eslint', rulesFile, astro = false } = {}) 
   return `${BLOCK_START}
 ## Design-Regeln (standby.design)
 
-- Farben, Abstände, Radien und Schriftgrößen kommen nur aus den Design-Tokens des Projekts. Text bekommt eine Rolle (\`text-role-*\`), keine einzelne Größe.
+- Farben, Abstände, Radien und Schriftgrößen kommen nur aus den Design-Tokens des Projekts.${rulesFile ? '' : ' Text bekommt eine Rolle (\`text-role-*\`), keine einzelne Größe.'}
 - ${rulesSource(rulesFile)} Meldungen von \`${PACKAGE}\` sofort beheben. Ist ein Treffer gewollt, ${EXCEPTIONS[route]}${astro ? ASTRO_EXCEPTIONS[route] : ''}
 - Bevor ein Screen als fertig gilt, den Skill \`design-review\` ausführen.
 ${BLOCK_END}`;
@@ -138,7 +139,7 @@ function installPackage(root, { route, version = ownVersion() }, run) {
   try {
     run(command, args, root);
   } catch {
-    const gate = releaseAgeGate(root, command);
+    const gate = releaseAgeGate(root, command, version);
     const hint = gate ? ` Das Projekt erlaubt nur Pakete ab einem Mindestalter (${gate.source}). Ist die Version zu jung, später noch einmal ausführen. Die Sperre nicht umgehen.` : '';
     throw setupError(`„${command} ${args.join(' ')}“ ist fehlgeschlagen, die Meldung steht darüber. init hat nichts eingerichtet.${hint}`);
   }
@@ -150,7 +151,7 @@ function formatDate(date) {
 }
 
 function tooYoung(root, { times, now }) {
-  const gate = releaseAgeGate(root, packageManager(root));
+  const gate = releaseAgeGate(root, packageManager(root), ownVersion());
   if (!gate) return null;
   const verdict = checkReleaseAge({ version: ownVersion(), gate, times: times(root), now });
   return verdict.allowed ? null : { ...verdict, gate };
@@ -319,9 +320,28 @@ ${setup}      - uses: actions/setup-node@v4
 `;
 }
 
+function checksum(body) {
+  return createHash('sha256').update(body.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
+}
+
+function stamped(body) {
+  return `# Erzeugt von ${PACKAGE} init, Prüfsumme ${checksum(body)}. Nach einer Änderung lässt init die Datei stehen.\n${body}`;
+}
+
+function writtenByInit(content, body) {
+  const header = /^# Erzeugt von standby-design-lint init, Prüfsumme ([0-9a-f]{12})\.[^\n]*\r?\n/.exec(content);
+  if (header) return header[1] === checksum(content.slice(header[0].length));
+  return content.replace(/\r\n/g, '\n') === body;
+}
+
 function ensureWorkflow(root) {
   if (!existsSync(path.join(root, '.github'))) return 'übersprungen, kein Ordner .github';
-  return writeIfChanged(path.join(root, '.github', 'workflows', 'design-lint.yml'), workflow(root));
+  const file = path.join(root, '.github', 'workflows', 'design-lint.yml');
+  const body = workflow(root);
+  if (existsSync(file) && !writtenByInit(readFileSync(file, 'utf8'), body)) {
+    return 'von Hand angepasst, bleibt stehen. Für die Vorlage von init die Datei löschen und init noch einmal ausführen';
+  }
+  return writeIfChanged(file, stamped(body));
 }
 
 function withBlock(content, block) {
@@ -375,10 +395,13 @@ export function initProject(root, { install = true, route: forced, times = relea
   const preCommit = installHooks(root);
   steps.push([`Pre-Commit${preCommit.file ? ` (${preCommit.file})` : ''}, warnt nur`, preCommit.status]);
   steps.push(['prepare-Skript in package.json, richtet den Pre-Commit bei jedem npm install ein', ensurePrepareScript(root)]);
-  steps.push(['CI .github/workflows/design-lint.yml, blockiert neue Verstöße im PR', ensureWorkflow(root)]);
+  const ci = ensureWorkflow(root);
+  steps.push(['CI .github/workflows/design-lint.yml, blockiert neue Verstöße im PR', ci]);
   for (const [name, status] of ensureAgentInstructions(root, route)) steps.push([`Agenten-Anweisung ${name}`, status]);
   steps.push(['.gitignore (.design-review/)', ensureGitignore(root)]);
-  return { steps, way: `${ROUTES[route]} (${reason})`, notes: routeNotes(root, route) };
+  const notes = routeNotes(root, route);
+  if (ci === 'angelegt' || ci === 'aktualisiert') notes.push('Den Push von .github/workflows/design-lint.yml nimmt GitHub nur mit dem Recht `workflow` an, bei einem Token also mit diesem Scope.');
+  return { steps, way: `${ROUTES[route]} (${reason})`, notes };
 }
 
 export function formatInitReport({ steps, way, notes = [], delegated }) {

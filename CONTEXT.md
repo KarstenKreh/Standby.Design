@@ -440,7 +440,7 @@ Recommends curated icon sets based on visual personality. Five families (Materia
 
 ### Sample Icons (`packages/core/src/sample-icons.ts`)
 
-12 bundled SVG icon paths per variant (home, search, settings, user, heart, arrow-right, mail, star, bookmark, bell, chat, eye). Material uses `viewBox="0 -960 960 960"`, Radix uses `viewBox="0 0 15 15"`, all others use `viewBox="0 0 24 24"`. Solar variants share base paths; Broken uses `strokeDasharray` for the characteristic gapped stroke.
+27 bundled SVG icon paths per variant. The first 12 (`SAMPLE_ICON_NAMES`) fill the Symbol preview grid, the rest are used by the System app preview. `sample-icon.tsx` renders them for all apps, `sampleStroke()` derives `--icon-stroke` from them. Material uses `viewBox="0 -960 960 960"`, Radix uses `viewBox="0 0 15 15"`, all others use `viewBox="0 0 24 24"`. Solar variants share base paths; Broken uses `strokeDasharray` for the characteristic gapped stroke.
 
 ### State (`store/symbol-store.ts`)
 

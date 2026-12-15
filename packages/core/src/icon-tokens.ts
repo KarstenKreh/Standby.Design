@@ -19,7 +19,7 @@ export interface IconTokens {
  * Generate icon sizing tokens.
  * @param baseSize - The md (default) icon size in rem
  * @param scale - Multiplier between adjacent steps
- * @param strokePx - Stroke width in px (derived from selected set's weight)
+ * @param strokePx - Stroke width in px of the set, 0 for sets drawn as filled shapes
  */
 /**
  * @param snapTo4px - If true, round each size to the nearest 4px grid
@@ -51,11 +51,3 @@ export function computeIconTokens(baseSize: number, scale: number, strokePx: num
   };
 }
 
-/** Map icon set weight to stroke width in px. */
-export function weightToStroke(weight: 'thin' | 'regular' | 'bold'): number {
-  switch (weight) {
-    case 'thin': return 1;
-    case 'regular': return 1.5;
-    case 'bold': return 2;
-  }
-}

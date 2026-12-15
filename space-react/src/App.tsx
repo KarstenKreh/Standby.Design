@@ -10,7 +10,7 @@ import { useSpaceStore } from '@/store/space-store';
 import { hashSync } from '@/lib/hash-sync';
 import { SectionNav } from '@/components/section-nav';
 import { SpacingControls } from '@/components/spacing-controls';
-import { SpacingTable } from '@/components/spacing-table';
+import { SpacingTable, SpacingRelationsTable } from '@/components/spacing-table';
 import { BreakpointControls } from '@/components/breakpoint-controls';
 import { BreakpointTable } from '@/components/breakpoint-table';
 import { ContainerControls } from '@/components/container-controls';
@@ -54,6 +54,8 @@ function App() {
             <div className="bg-card border border-border rounded-lg p-4">
               <h2 className="text-body-s font-semibold mb-3">Spacing scale</h2>
               <SpacingTable />
+              <h2 className="text-body-s font-semibold mt-6 mb-3">Spacing by relation</h2>
+              <SpacingRelationsTable />
             </div>
           </div>
         )}

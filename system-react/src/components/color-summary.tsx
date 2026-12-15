@@ -34,7 +34,7 @@ function buildRoles(palette: PaletteResult): ColorRole[] {
   const brandHex = palette.brandSwatchOverride?.hex || p(palette.brand, 500);
   roles.push({
     label: 'Brand',
-    description: 'Your primary color — buttons, links, and accents.',
+    description: 'Your primary color — buttons, links, accents, and selected text.',
     hex: brandHex,
     fg: fgFor(brandHex),
   });
@@ -55,6 +55,14 @@ function buildRoles(palette: PaletteResult): ColorRole[] {
     description: 'Page and card backgrounds in dark mode.',
     hex: surfaceDarkHex,
     fg: fgFor(surfaceDarkHex),
+  });
+
+  const gripHex = p(palette.surface, 400);
+  roles.push({
+    label: 'Grip',
+    description: 'Scrollbars, drawer handles, and resize handles.',
+    hex: gripHex,
+    fg: fgFor(gripHex),
   });
 
   // Error (use pinned hex when available)
