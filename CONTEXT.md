@@ -176,7 +176,6 @@ User controls → Zustand store → usePalette() memoized computation
   → PrimitiveTabs (palette tables)
   → CodeExport (on-demand generation)
   → useUrlState() (hash sync)
-  → useFavicon() (dynamic favicon)
   → useThemeCss() (app chrome variables)
 ```
 
