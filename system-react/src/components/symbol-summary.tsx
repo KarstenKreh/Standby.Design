@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { UrlState as SymbolState } from '@core/url-state/symbol';
-import { SAMPLE_ICONS, type SampleIconName, type IconDef } from '@core/sample-icons';
-import { computeIconTokens, weightToStroke } from '@core/icon-tokens';
+import { SAMPLE_ICONS, sampleStroke, type SampleIconName, type IconDef } from '@core/sample-icons';
+import { computeIconTokens } from '@core/icon-tokens';
 import { resolveIconSet } from '@core/symbol-code-export';
 
 /** Subset of icons to show in the compact preview */
@@ -31,7 +31,7 @@ export function SymbolSummary({ symbolState }: { symbolState: SymbolState }) {
   const set = useMemo(() => resolveIconSet(symbolState).set, [symbolState]);
 
   const tokens = useMemo(
-    () => computeIconTokens(symbolState.iconBaseSize, symbolState.iconScale, weightToStroke(set.strokeWeight), symbolState.snapTo4px),
+    () => computeIconTokens(symbolState.iconBaseSize, symbolState.iconScale, sampleStroke(set.id) ?? 0, symbolState.snapTo4px),
     [symbolState.iconBaseSize, symbolState.iconScale, set.strokeWeight, symbolState.snapTo4px],
   );
 
@@ -85,9 +85,11 @@ export function SymbolSummary({ symbolState }: { symbolState: SymbolState }) {
             <span className="text-foreground">{s.name}</span> {s.px}px
           </span>
         ))}
-        <span className="font-mono">
-          <span className="text-foreground">stroke</span> {tokens.strokeWidth}px
-        </span>
+        {sampleStroke(set.id) !== null && (
+          <span className="font-mono">
+            <span className="text-foreground">stroke</span> {tokens.strokeWidth}px
+          </span>
+        )}
       </div>
     </div>
   );

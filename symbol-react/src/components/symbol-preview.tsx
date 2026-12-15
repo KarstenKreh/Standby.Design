@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { useSymbolStore } from '@/store/symbol-store';
 import { useActiveIconSet } from '@/hooks/use-active-icon-set';
-import { SAMPLE_ICONS, SAMPLE_ICON_NAMES, type SampleIconName, type IconDef } from '@core/sample-icons';
-import { computeIconTokens, weightToStroke } from '@core/icon-tokens';
+import { SAMPLE_ICONS, SAMPLE_ICON_NAMES, sampleStroke, type SampleIconName, type IconDef } from '@core/sample-icons';
+import { computeIconTokens } from '@core/icon-tokens';
 
 function SampleIcon({ def, size, viewBox }: { def: IconDef; size: number; viewBox: string }) {
   const paths = Array.isArray(def.d) ? def.d : [def.d];
@@ -35,7 +35,7 @@ export function SymbolPreview() {
   const activeId = set.id;
   const iconData = SAMPLE_ICONS[activeId];
   const tokens = useMemo(
-    () => computeIconTokens(iconBaseSize, iconScale, weightToStroke(set.strokeWeight), snapTo4px),
+    () => computeIconTokens(iconBaseSize, iconScale, sampleStroke(set.id) ?? 0, snapTo4px),
     [iconBaseSize, iconScale, set.strokeWeight, snapTo4px],
   );
 

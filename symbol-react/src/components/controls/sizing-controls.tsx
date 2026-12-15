@@ -9,7 +9,8 @@ import {
   SelectTrigger,
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-import { computeIconTokens, weightToStroke } from '@core/icon-tokens';
+import { computeIconTokens } from '@core/icon-tokens';
+import { sampleStroke } from '@core/sample-icons';
 import { ICON_FAMILIES, getSetById } from '@core/icon-sets';
 import { RATIO_PRESETS } from '@core/scale';
 
@@ -200,7 +201,7 @@ export function SizingControls() {
   }, [selectedSet]);
 
   const tokens = useMemo(
-    () => computeIconTokens(iconBaseSize, iconScale, weightToStroke(set.strokeWeight), snapTo4px),
+    () => computeIconTokens(iconBaseSize, iconScale, sampleStroke(set.id) ?? 0, snapTo4px),
     [iconBaseSize, iconScale, set.strokeWeight, snapTo4px],
   );
 

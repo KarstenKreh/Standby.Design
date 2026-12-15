@@ -118,14 +118,14 @@ const PHOSPHOR_REGULAR: IconSetIcons = {
 const PHOSPHOR_BOLD: IconSetIcons = {
   viewBox: '0 0 24 24',
   icons: Object.fromEntries(
-    Object.entries(PHOSPHOR_REGULAR.icons).map(([k, v]) => [k, { ...v, strokeWidth: 2.5 }])
+    Object.entries(PHOSPHOR_REGULAR.icons).map(([k, v]) => [k, { ...v, strokeWidth: 2.25 }])
   ) as Record<SampleIconName, IconDef>,
 };
 
 const PHOSPHOR_THIN: IconSetIcons = {
   viewBox: '0 0 24 24',
   icons: Object.fromEntries(
-    Object.entries(PHOSPHOR_REGULAR.icons).map(([k, v]) => [k, { ...v, strokeWidth: 1 }])
+    Object.entries(PHOSPHOR_REGULAR.icons).map(([k, v]) => [k, { ...v, strokeWidth: 0.75 }])
   ) as Record<SampleIconName, IconDef>,
 };
 
@@ -258,7 +258,12 @@ export const SAMPLE_ICONS: Record<string, IconSetIcons> = {
   'material-outlined': MATERIAL_OUTLINED,
   'material-filled': MATERIAL_FILLED,
   'lucide': LUCIDE,
-  'phosphor-regular': PHOSPHOR_REGULAR,
+  'phosphor-regular': {
+    viewBox: PHOSPHOR_REGULAR.viewBox,
+    icons: Object.fromEntries(
+      Object.entries(PHOSPHOR_REGULAR.icons).map(([k, v]) => [k, { ...v, strokeWidth: 1.5 }])
+    ) as Record<SampleIconName, IconDef>,
+  },
   'phosphor-bold': PHOSPHOR_BOLD,
   'phosphor-thin': PHOSPHOR_THIN,
   'phosphor-fill': PHOSPHOR_FILL,
@@ -269,3 +274,11 @@ export const SAMPLE_ICONS: Record<string, IconSetIcons> = {
   'tabler-filled': TABLER_FILLED,
   'radix': RADIX,
 };
+
+export function sampleStroke(setId: string): number | null {
+  const sample = SAMPLE_ICONS[setId];
+  const stroked = sample ? Object.values(sample.icons).find((icon) => icon.type === 'stroke') : undefined;
+  if (!sample || !stroked) return null;
+  const grid = Number(sample.viewBox.split(/\s+/)[2]) || 24;
+  return Math.round(((stroked.strokeWidth ?? 2) * 24) / grid * 100) / 100;
+}

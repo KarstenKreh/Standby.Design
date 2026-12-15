@@ -12,7 +12,8 @@ import { resolveMobileRatio, type ComputedLevel } from '@core/scale';
 import type { SpacingToken } from '@core/spacing';
 import { SEMANTIC_MOTION, semanticRefs, type MotionCharacter, type MotionPrimitive } from '@core/motion';
 import { motionLabel } from '@core/motion-code-export';
-import { computeIconTokens, weightToStroke } from '@core/icon-tokens';
+import { computeIconTokens } from '@core/icon-tokens';
+import { sampleStroke } from '@core/sample-icons';
 import { fontFamily } from '@core/fontshare';
 import { invertHex } from '@core/color-math';
 import { stepHex } from './lib.js';
@@ -102,12 +103,13 @@ export function shapeSummary(state: ShapeState): string {
 
 export function symbolSummary(state: SymbolState): string {
   const { set, selected } = resolveIconSet(state);
-  const tokens = computeIconTokens(state.iconBaseSize, state.iconScale, weightToStroke(set.strokeWeight), state.snapTo4px);
+  const stroke = sampleStroke(set.id);
+  const tokens = computeIconTokens(state.iconBaseSize, state.iconScale, stroke ?? 0, state.snapTo4px);
   const lines: string[] = [];
   lines.push(`## Icons — ${selected ? 'selected' : 'recommended'}: ${set.name} (${set.id})`);
   lines.push(`${set.description} · install: npm install ${set.npmPackage}`);
   lines.push(`Style ${set.style} · weight ${set.strokeWeight} · corners ${set.cornerStyle}`);
-  lines.push(`Sizes (base ${state.iconBaseSize}rem, scale ×${state.iconScale}${state.snapTo4px ? ', 4px snap' : ''}): ${tokens.sizes.map(s => `${s.name}:${s.px}px`).join(' ')} · stroke ${tokens.strokeWidth}px`);
+  lines.push(`Sizes (base ${state.iconBaseSize}rem, scale ×${state.iconScale}${state.snapTo4px ? ', 4px snap' : ''}): ${tokens.sizes.map(s => `${s.name}:${s.px}px`).join(' ')}${stroke === null ? ' · filled shapes, no stroke' : ` · stroke ${stroke}px`}`);
   return lines.join('\n');
 }
 
