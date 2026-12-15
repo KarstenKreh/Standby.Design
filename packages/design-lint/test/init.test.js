@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ESLINT_PACKAGES, installCommand, usesVue } from '../src/init.js';
@@ -219,6 +220,49 @@ describe('init', () => {
     const result = runInit(project);
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Kein package\.json/);
+  });
+});
+
+describe('init and an adjusted workflow', () => {
+  let project;
+  const file = () => path.join(project, '.github/workflows/design-lint.yml');
+
+  beforeEach(() => {
+    project = mkdtempSync(path.join(tmpdir(), 'standby-workflow-'));
+    execFileSync('git', ['init', '-q'], { cwd: project });
+    writeFileSync(path.join(project, 'package.json'), JSON.stringify({ name: 'app' }, null, 2));
+    mkdirSync(path.join(project, '.github'));
+  });
+
+  afterEach(() => rmSync(project, { recursive: true, force: true }));
+
+  it('keeps a workflow the project has changed and says so', () => {
+    runInit(project);
+    const adjusted = read(project, '.github/workflows/design-lint.yml').replace('actions/checkout@v4', 'actions/checkout@0123456789abcdef0123456789abcdef01234567');
+    writeFileSync(file(), adjusted);
+    const result = runInit(project);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(read(project, '.github/workflows/design-lint.yml'), adjusted);
+    assert.match(result.stdout, /design-lint\.yml.*: von Hand angepasst, bleibt stehen/);
+  });
+
+  it('updates a workflow it wrote itself, also one from before the checksum', () => {
+    runInit(project);
+    const generated = read(project, '.github/workflows/design-lint.yml');
+    const body = generated.slice(generated.indexOf('\n') + 1);
+    const older = body.replace('node-version: 22', 'node-version: 20');
+    const sum = createHash('sha256').update(older).digest('hex').slice(0, 12);
+    writeFileSync(file(), `# Erzeugt von standby-design-lint init, Prüfsumme ${sum}. Nach einer Änderung lässt init die Datei stehen.\n${older}`);
+    assert.match(runInit(project).stdout, /design-lint\.yml.*: aktualisiert/);
+    assert.equal(read(project, '.github/workflows/design-lint.yml'), generated);
+    writeFileSync(file(), body);
+    assert.match(runInit(project).stdout, /design-lint\.yml.*: aktualisiert/);
+    assert.equal(read(project, '.github/workflows/design-lint.yml'), generated);
+  });
+
+  it('names the workflow permission when it writes the file', () => {
+    assert.match(runInit(project).stdout, /Recht `workflow`/);
+    assert.doesNotMatch(runInit(project).stdout, /Recht `workflow`/);
   });
 });
 

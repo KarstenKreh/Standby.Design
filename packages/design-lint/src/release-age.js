@@ -19,15 +19,20 @@ function yamlList(yaml, key) {
   return [...block[1].matchAll(/^[ \t]+-[ \t]*['"]?([^'"#\r\n]+?)['"]?[ \t]*(?:#.*)?$/gm)].map((match) => match[1]);
 }
 
-function excludes(patterns) {
-  return patterns.some((pattern) => new RegExp(`^${pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}(?:@.*)?$`).test(PACKAGE));
+function excludes(patterns, version) {
+  return patterns.some((pattern) => {
+    const at = pattern.indexOf('@', 1);
+    const name = at === -1 ? pattern : pattern.slice(0, at);
+    if (!new RegExp(`^${name.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`).test(PACKAGE)) return false;
+    return at === -1 || pattern.slice(at + 1).split('||').map((entry) => entry.trim()).includes(version);
+  });
 }
 
-function pnpmGate(root) {
+function pnpmGate(root, version) {
   const workspace = read(root, 'pnpm-workspace.yaml');
   const fromWorkspace = /^minimumReleaseAge:[ \t]*(\d+)/m.exec(workspace);
   if (fromWorkspace) {
-    if (excludes(yamlList(workspace, 'minimumReleaseAgeExclude'))) return null;
+    if (excludes(yamlList(workspace, 'minimumReleaseAgeExclude'), version)) return null;
     return { minutes: Number(fromWorkspace[1]), source: `minimumReleaseAge ${fromWorkspace[1]} in pnpm-workspace.yaml` };
   }
   const fromNpmrc = /^minimum-release-age[ \t]*=[ \t]*(\d+)/m.exec(read(root, '.npmrc'));
@@ -39,8 +44,8 @@ function npmGate(root) {
   return days ? { minutes: Number(days[1]) * MINUTES_PER_DAY, source: `min-release-age ${days[1]} in .npmrc` } : null;
 }
 
-export function releaseAgeGate(root, manager) {
-  const gate = manager === 'pnpm' ? pnpmGate(root) : manager === 'npm' ? npmGate(root) : null;
+export function releaseAgeGate(root, manager, version) {
+  const gate = manager === 'pnpm' ? pnpmGate(root, version) : manager === 'npm' ? npmGate(root) : null;
   return gate?.minutes > 0 ? gate : null;
 }
 
