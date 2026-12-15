@@ -75,7 +75,7 @@ export const SPACE_RELATIONS: { name: string; step: string; usage: string }[] = 
   { name: 'section', step: '2xl', usage: 'Between sections of a page' },
 ];
 
-function spaceRelations(spacingTokens: SpacingToken[]) {
+export function spaceRelations(spacingTokens: SpacingToken[]) {
   const names = new Set(spacingTokens.map((t) => t.name));
   return SPACE_RELATIONS.filter((r) => names.has(r.step));
 }

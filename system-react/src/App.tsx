@@ -6,6 +6,7 @@ import { buildUnifiedHash, readSegments } from '@core/unified-hash';
 import { AppShell } from '@core/app-shell';
 import { toolUrl } from '@core/tool-nav';
 import { encodeState as encodeColorState, DEFAULT_THEME_NAME } from '@core/url-state/color';
+import { DEFAULT_SYMBOL_STATE } from '@core/url-state/symbol';
 import { resolveDesignSystem } from '@core/design-system';
 import { SHARE_BASE_URL, pageShareUrl } from '@core/share-link';
 import { ColorSummary } from '@/components/color-summary';
@@ -101,7 +102,7 @@ function App() {
             scale={scale}
             spacing={spacing}
             shape={shapeState}
-            themeName={themeName}
+            symbol={symbolState ?? DEFAULT_SYMBOL_STATE}
             headingFont={typeState.headingFont}
             bodyFont={typeState.bodyFont}
             headingWeight={typeState.headingWeight}

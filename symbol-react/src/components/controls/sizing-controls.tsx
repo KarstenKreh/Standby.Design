@@ -11,7 +11,7 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { computeIconTokens } from '@core/icon-tokens';
 import { sampleStroke } from '@core/sample-icons';
-import { ICON_FAMILIES, getSetById } from '@core/icon-sets';
+import { useActiveIconSet } from '@/hooks/use-active-icon-set';
 import { RATIO_PRESETS } from '@core/scale';
 
 function sliderVal(v: number | readonly number[]): number {
@@ -192,17 +192,13 @@ export function SizingControls() {
     iconBaseSize, setIconBaseSize,
     iconScale, setIconScale,
     snapTo4px, setSnapTo4px,
-    selectedSet,
   } = useSymbolStore();
 
-  const set = useMemo(() => {
-    const activeId = selectedSet || ICON_FAMILIES[0].defaultVariant;
-    return getSetById(activeId) || { strokeWeight: 'regular' as const };
-  }, [selectedSet]);
+  const { set } = useActiveIconSet();
 
   const tokens = useMemo(
     () => computeIconTokens(iconBaseSize, iconScale, sampleStroke(set.id) ?? 0, snapTo4px),
-    [iconBaseSize, iconScale, set.strokeWeight, snapTo4px],
+    [iconBaseSize, iconScale, set.id, snapTo4px],
   );
 
   return (

@@ -1,3 +1,4 @@
+import { spaceRelations } from '@core/space-code-export';
 import { useComputedSpacing } from '@/hooks/use-computed-spacing';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
@@ -29,6 +30,33 @@ export function SpacingTable() {
                 style={{ width: `${(t.rem / maxRem) * 100}%` }}
               />
             </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+export function SpacingRelationsTable() {
+  const tokens = useComputedSpacing();
+
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Token</TableHead>
+          <TableHead>Step</TableHead>
+          <TableHead>px</TableHead>
+          <TableHead className="w-full">Separates</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {spaceRelations(tokens).map((r) => (
+          <TableRow key={r.name}>
+            <TableCell className="font-mono text-caption">--space-{r.name}</TableCell>
+            <TableCell className="font-mono text-caption text-muted-foreground">{r.step}</TableCell>
+            <TableCell className="font-mono text-caption">{tokens.find((t) => t.name === r.step)?.px}</TableCell>
+            <TableCell className="text-caption text-muted-foreground whitespace-normal">{r.usage}</TableCell>
           </TableRow>
         ))}
       </TableBody>
