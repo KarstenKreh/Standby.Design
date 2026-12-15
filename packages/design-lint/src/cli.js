@@ -1,7 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { addedLines } from './git-diff.js';
+import { addedLines, stagedReader } from './git-diff.js';
 import { reviewScreen } from './review.js';
 import { SETUP_ERROR, setupError } from './errors.js';
 import { DEFAULT_IGNORES, ignoreMatcher } from './ignores.js';
@@ -230,10 +229,6 @@ function report(results, emptyText, { warn = false } = {}) {
   return warn ? 0 : 1;
 }
 
-function stagedContent(filePath) {
-  return execFileSync('git', ['show', `:./${path.basename(filePath)}`], { cwd: path.dirname(filePath), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-}
-
 function pathKey(filePath) {
   const resolved = path.resolve(filePath);
   return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
@@ -247,6 +242,7 @@ async function runChanged({ staged, base, warn }) {
     if (LINTABLE.test(filePath) && !(await linter.isIgnored(filePath))) changed.set(filePath, ranges);
   }
   const files = [...changed.keys()];
+  const stagedContent = staged && stagedReader(process.cwd());
   const linted = !files.length ? { results: [] }
     : staged ? await linter.lintTexts(files.map((filePath) => ({ filePath, text: stagedContent(filePath) })))
       : await linter.lintFiles(files);

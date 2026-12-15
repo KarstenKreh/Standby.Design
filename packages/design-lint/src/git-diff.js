@@ -35,3 +35,8 @@ export function addedLines(cwd, { staged, base }) {
   }
   return result;
 }
+
+export function stagedReader(cwd) {
+  const top = git(cwd, ['rev-parse', '--show-toplevel']).trim();
+  return (filePath) => git(top, ['show', `:${path.relative(top, filePath).replace(/\\/g, '/')}`]);
+}
