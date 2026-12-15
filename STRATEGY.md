@@ -20,6 +20,8 @@ Standby Design löst genau dieses Problem — nicht als UI für Menschen, sonder
 
 **Das Ziel: Standby wird der Design-Compiler, der aus Intent (Marke, Tonalität, Dichte) mathematisch korrekte, production-ready Tokens erzeugt.**
 
+**Standby bleibt kostenlos.** Es gibt kein Bezahlmodell.
+
 ---
 
 ## 2. Ausgangslage
@@ -185,38 +187,7 @@ Direkte Integration in AI-Plattformen:
 
 ---
 
-## 5. Monetarisierung
-
-### Grundsatz
-
-Die Web-UI bleibt frei. Die Berechnung bleibt frei. Geld verdient wird an **Volumen, Convenience und Garantien**.
-
-### Tiers
-
-| Tier | Preis | Enthält |
-|------|-------|---------|
-| **Open** | Kostenlos | MCP Server lokal, npm Package, Web UI, alle Berechnungen |
-| **Pro** | ~$19/mo | Hosted API (kein lokaler Server nötig), höhere Rate Limits, Priority Support |
-| **Team** | ~$49/mo | Shared Design Systems (Team-weite Tokens), API Keys, Usage Dashboard |
-| **Platform** | Custom | White-Label API, SLA, Custom Intent Mappings, dedizierte Instanz |
-
-### Warum "Open Core" und nicht reines SaaS
-
-- **Lokale Ausführung = Zero Latency.** Ein MCP Server, der lokal läuft, antwortet in Millisekunden. Das ist für AI-Coding-Workflows entscheidend — jede Tool-Antwort ist ein Roundtrip im Agenten-Loop.
-- **Vertrauen.** Entwickler (und ihre Models) werden eher ein Tool adoptieren, das sie inspizieren und lokal laufen können.
-- **Lock-In vermeiden.** Die Berechnung ist Open Source. Was bezahlt wird: Hosting, Teamfeatures, Garantien. Das ist ehrlich und nachhaltig.
-
-### Zusätzliche Revenue-Kanäle
-
-| Kanal | Beschreibung |
-|-------|-------------|
-| **Template Marketplace** | Kuratierte Standby-Konfigurationen: "SaaS Dashboard", "E-Commerce", "Documentation Site" — als Config-Presets, nicht als Code |
-| **Intent Model Training** | Wenn genug Nutzungsdaten: Fine-tuned Model für Intent→Config, lizenziert an Plattformen |
-| **Consulting** | "Wir bauen euer Design System als Standby-Config" für Enterprises |
-
----
-
-## 6. Wettbewerbsposition
+## 5. Wettbewerbsposition
 
 ### Warum nicht einfach jemand anderes?
 
@@ -239,7 +210,7 @@ Die Web-UI bleibt frei. Die Berechnung bleibt frei. Geld verdient wird an **Volu
 
 ---
 
-## 7. Phasenplan
+## 6. Phasenplan
 
 ### Phase 0 — Foundation (4–6 Wochen)
 
@@ -269,11 +240,10 @@ Die Web-UI bleibt frei. Die Berechnung bleibt frei. Geld verdient wird an **Volu
 
 ### Phase 2 — Distribution (2–3 Monate)
 
-**Ziel: Template-Embedding, Community-Wachstum, Pro Tier.**
+**Ziel: Template-Embedding, Community-Wachstum.**
 
 - [ ] PRs an populäre Starter-Templates
 - [ ] shadcn/ui Integration: "Generate your theme with Standby" Workflow
-- [ ] Hosted API für Pro Tier (Cloudflare Workers oder ähnlich)
 - [ ] Intent Mapping v2: mehr Branchen, Tonalitäten, empirische Defaults
 - [ ] Figma-Plugin: Standby-Tokens → Figma Variables
 - [ ] Partnergespräche: v0.dev, Bolt, Lovable
@@ -282,7 +252,6 @@ Die Web-UI bleibt frei. Die Berechnung bleibt frei. Geld verdient wird an **Volu
 
 **Ziel: Standby als Default Design Infrastructure.**
 
-- [ ] Platform Tier mit White-Label API
 - [ ] Intent Model (fine-tuned auf Nutzungsdaten, falls genug vorhanden)
 - [ ] Direkte Integration in AI-Plattformen
 - [ ] Team-Features: Shared Configs, Brand Guidelines als Standby-Config
@@ -290,13 +259,13 @@ Die Web-UI bleibt frei. Die Berechnung bleibt frei. Geld verdient wird an **Volu
 
 ---
 
-## 8. Erster konkreter Schritt
+## 7. Erster konkreter Schritt
 
 Die gesamte Strategie steht und fällt mit Phase 0. Und Phase 0 hat genau eine kritische Abhängigkeit:
 
 **Die Extrahierung von `@standby/core`.**
 
-Alles andere — MCP Server, API, Templates, Monetarisierung — baut darauf auf. Die gute Nachricht: Die Funktionen sind bereits pure, getestet, und haben klare Interfaces. Es ist ein Refactoring, kein Rewrite.
+Alles andere — MCP Server, API, Templates — baut darauf auf. Die gute Nachricht: Die Funktionen sind bereits pure, getestet, und haben klare Interfaces. Es ist ein Refactoring, kein Rewrite.
 
 Vorschlag für den allerersten Move:
 1. Monorepo aufsetzen
