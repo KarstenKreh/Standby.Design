@@ -193,6 +193,10 @@ exports[`generateSemantic > snapshot stability 1`] = `
   --input: var(--color-surface-300);
   --input-hover: var(--color-surface-400);
   --ring: var(--color-brand-600);
+  /* Selection / Grip */
+  --selection: var(--primary);
+  --selection-foreground: var(--primary-foreground);
+  --grip: var(--color-surface-400);
   /* Sidebar */
   --sidebar: var(--color-surface-25);
   --sidebar-foreground: var(--color-surface-975);
@@ -249,6 +253,10 @@ exports[`generateSemantic > snapshot stability 1`] = `
   --input: var(--color-surface-600);
   --input-hover: var(--color-surface-500);
   --ring: var(--color-brand-400);
+  /* Selection / Grip */
+  --selection: var(--primary);
+  --selection-foreground: var(--primary-foreground);
+  --grip: var(--color-surface-400);
   /* Sidebar */
   --sidebar: var(--color-surface-825);
   --sidebar-foreground: var(--color-surface-25);
