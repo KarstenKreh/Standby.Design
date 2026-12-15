@@ -1,30 +1,9 @@
 import { useMemo } from 'react';
 import { useSymbolStore } from '@/store/symbol-store';
 import { useActiveIconSet } from '@/hooks/use-active-icon-set';
-import { SAMPLE_ICONS, SAMPLE_ICON_NAMES, type SampleIconName, type IconDef } from '@core/sample-icons';
-import { computeIconTokens, weightToStroke } from '@core/icon-tokens';
-
-function SampleIcon({ def, size, viewBox }: { def: IconDef; size: number; viewBox: string }) {
-  const paths = Array.isArray(def.d) ? def.d : [def.d];
-  return (
-    <svg
-      viewBox={viewBox}
-      width={size}
-      height={size}
-      fill={def.type === 'fill' ? 'currentColor' : 'none'}
-      stroke={def.type === 'stroke' ? 'currentColor' : 'none'}
-      strokeWidth={def.type === 'stroke' ? (def.strokeWidth ?? 2) : 0}
-      strokeDasharray={def.strokeDasharray}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="shrink-0"
-    >
-      {paths.map((d, i) => (
-        <path key={i} d={d} />
-      ))}
-    </svg>
-  );
-}
+import { SAMPLE_ICONS, SAMPLE_ICON_NAMES, sampleStroke, type SampleIconName } from '@core/sample-icons';
+import { SampleIcon } from '@core/sample-icon';
+import { computeIconTokens } from '@core/icon-tokens';
 
 export function SymbolPreview() {
   const iconBaseSize = useSymbolStore((s) => s.iconBaseSize);
@@ -35,8 +14,8 @@ export function SymbolPreview() {
   const activeId = set.id;
   const iconData = SAMPLE_ICONS[activeId];
   const tokens = useMemo(
-    () => computeIconTokens(iconBaseSize, iconScale, weightToStroke(set.strokeWeight), snapTo4px),
-    [iconBaseSize, iconScale, set.strokeWeight, snapTo4px],
+    () => computeIconTokens(iconBaseSize, iconScale, sampleStroke(set.id) ?? 0, snapTo4px),
+    [iconBaseSize, iconScale, set.id, snapTo4px],
   );
 
   if (!iconData) return <p className="text-muted-foreground text-caption">No icons for variant "{activeId}"</p>;
@@ -80,7 +59,7 @@ export function SymbolPreview() {
               key={`${size.name}-${name}`}
               className="border-r border-b border-border/50 flex items-center justify-center py-2 px-1 text-foreground"
             >
-              <SampleIcon def={iconData.icons[name]} size={size.px} viewBox={iconData.viewBox} />
+              <SampleIcon setId={set.id} name={name} size={size.px} />
             </div>
           ))}
         </>

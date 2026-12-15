@@ -1,38 +1,19 @@
 import { useMemo } from 'react';
 import type { UrlState as SymbolState } from '@core/url-state/symbol';
-import { SAMPLE_ICONS, type SampleIconName, type IconDef } from '@core/sample-icons';
-import { computeIconTokens, weightToStroke } from '@core/icon-tokens';
+import { SAMPLE_ICONS, sampleStroke, type SampleIconName } from '@core/sample-icons';
+import { SampleIcon } from '@core/sample-icon';
+import { computeIconTokens } from '@core/icon-tokens';
 import { resolveIconSet } from '@core/symbol-code-export';
 
 /** Subset of icons to show in the compact preview */
 const PREVIEW_ICONS: SampleIconName[] = ['home', 'search', 'settings', 'heart', 'mail', 'star'];
 
-function SampleIcon({ def, size, viewBox }: { def: IconDef; size: number; viewBox: string }) {
-  const paths = Array.isArray(def.d) ? def.d : [def.d];
-  return (
-    <svg
-      viewBox={viewBox}
-      width={size}
-      height={size}
-      fill={def.type === 'fill' ? 'currentColor' : 'none'}
-      stroke={def.type === 'stroke' ? 'currentColor' : 'none'}
-      strokeWidth={def.type === 'stroke' ? (def.strokeWidth ?? 2) : 0}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {paths.map((d, i) => (
-        <path key={i} d={d} />
-      ))}
-    </svg>
-  );
-}
-
 export function SymbolSummary({ symbolState }: { symbolState: SymbolState }) {
   const set = useMemo(() => resolveIconSet(symbolState).set, [symbolState]);
 
   const tokens = useMemo(
-    () => computeIconTokens(symbolState.iconBaseSize, symbolState.iconScale, weightToStroke(set.strokeWeight), symbolState.snapTo4px),
-    [symbolState.iconBaseSize, symbolState.iconScale, set.strokeWeight, symbolState.snapTo4px],
+    () => computeIconTokens(symbolState.iconBaseSize, symbolState.iconScale, sampleStroke(set.id) ?? 0, symbolState.snapTo4px),
+    [symbolState.iconBaseSize, symbolState.iconScale, set.id, symbolState.snapTo4px],
   );
 
   const iconData = SAMPLE_ICONS[set.id];
@@ -70,7 +51,7 @@ export function SymbolSummary({ symbolState }: { symbolState: SymbolState }) {
               </div>
               {PREVIEW_ICONS.map((name) => (
                 <div key={`${size.name}-${name}`} className="border-r border-b border-border/50 flex items-center justify-center py-1.5 text-foreground">
-                  <SampleIcon def={iconData.icons[name]} size={size.px} viewBox={iconData.viewBox} />
+                  <SampleIcon setId={set.id} name={name} size={size.px} />
                 </div>
               ))}
             </div>
@@ -85,9 +66,11 @@ export function SymbolSummary({ symbolState }: { symbolState: SymbolState }) {
             <span className="text-foreground">{s.name}</span> {s.px}px
           </span>
         ))}
-        <span className="font-mono">
-          <span className="text-foreground">stroke</span> {tokens.strokeWidth}px
-        </span>
+        {sampleStroke(set.id) !== null && (
+          <span className="font-mono">
+            <span className="text-foreground">stroke</span> {tokens.strokeWidth}px
+          </span>
+        )}
       </div>
     </div>
   );

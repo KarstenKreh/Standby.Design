@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeIconTokens, weightToStroke } from './icon-tokens';
+import { computeIconTokens } from './icon-tokens';
 
 describe('computeIconTokens', () => {
   it('generates 6 size levels', () => {
@@ -40,19 +40,5 @@ describe('computeIconTokens', () => {
   it('includes stroke width', () => {
     const tokens = computeIconTokens(1.25, 1.25, 2, false);
     expect(tokens.strokeWidth).toBe(2);
-  });
-});
-
-describe('weightToStroke', () => {
-  it('maps thin to 1px', () => {
-    expect(weightToStroke('thin')).toBe(1);
-  });
-
-  it('maps regular to 1.5px', () => {
-    expect(weightToStroke('regular')).toBe(1.5);
-  });
-
-  it('maps bold to 2px', () => {
-    expect(weightToStroke('bold')).toBe(2);
   });
 });

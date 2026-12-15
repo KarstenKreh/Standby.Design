@@ -1,11 +1,16 @@
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Phone, MoreHorizontal, Plus, ArrowUp, Search, SquarePen, MessageCircle, Users, Settings, CheckCheck, Bell, Moon, Shield, HelpCircle, LogOut, Camera, Trash2, ListFilter } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { PaletteEntry } from '@core/palette';
 import type { ThemePalettes, AccentPalette } from '@core/theme-palettes';
 import type { ComputedLevel } from '@core/scale';
 import type { SpacingToken } from '@core/spacing';
 import type { ShapeUrlState as ShapeState } from '@core/url-state/shape';
-import { PhoneMockup } from '@/components/phone-mockup';
+import type { UrlState as SymbolState } from '@core/url-state/symbol';
+import type { SampleIconName } from '@core/sample-icons';
+import { SampleIcon } from '@core/sample-icon';
+import { computeIconTokens } from '@core/icon-tokens';
+import { resolveIconSet } from '@core/symbol-code-export';
+import { spaceRelations } from '@core/space-code-export';
+import { PhoneMockup, phoneScale } from '@/components/phone-mockup';
 import { contrastRatio, invertHex } from '@core/color-math';
 import { fontFamily } from '@core/fontshare';
 import { generateShadows, generateNeumorphicInset, type ShadowConfig, type ShadowType } from '@core/shadows';
@@ -22,7 +27,7 @@ interface AppPreviewProps {
   scale: ComputedLevel[] | null;
   spacing: SpacingToken[] | null;
   shape: Partial<ShapeState> | null;
-  themeName: string;
+  symbol: SymbolState;
   headingFont?: string;
   bodyFont?: string;
   headingWeight?: number;
@@ -37,6 +42,13 @@ function p(pal: PaletteEntry[], step: number): string {
 function lvl(scale: ComputedLevel[], name: string) {
   return scale.find(l => l.level === name);
 }
+
+const PHONE_WIDTH = 300;
+const PHONE_SCALE = phoneScale(PHONE_WIDTH);
+
+type IconSize = 'xs' | 'sm' | 'md';
+type Relation = 'within' | 'inline' | 'sibling' | 'group' | 'section';
+const RELATION_FALLBACK: Record<Relation, number> = { within: 4, inline: 8, sibling: 16, group: 32, section: 64 };
 
 interface Tokens {
   bg: string; bgCard: string; bgElevated: string;
@@ -73,7 +85,10 @@ interface Tokens {
   fs: (name: string) => string | undefined;
   lh: (name: string) => number | undefined;
   ls: (name: string) => string | undefined;
-  sp: (name: string) => string;
+  grip: string;
+  iconSet: string;
+  icon: (size: IconSize) => number;
+  gap: (relation: Relation) => number;
   headingFf?: string; bodyFf?: string;
   headingFw: number;
 }
@@ -96,13 +111,12 @@ function pickFg(bgHex: string, lightHex: string, darkHex: string, fgMode: FgCont
 
 function buildTokens(
   palette: PaletteResult | null, scale: ComputedLevel[] | null,
-  spacing: SpacingToken[] | null, shape: Partial<ShapeState> | null,
+  spacing: SpacingToken[] | null, shape: Partial<ShapeState> | null, symbol: SymbolState,
   dark: boolean, headingFont?: string, bodyFont?: string, headingWeight?: number,
   fgContrastMode: FgContrastMode = 'best',
 ): Tokens {
   const brand = palette?.brand || [];
   const surface = palette?.surface || [];
-  const neutral = palette?.neutral || [];
   const error = palette?.error || [];
   const errorSurface = palette?.errorSurface || [];
 
@@ -155,6 +169,9 @@ function buildTokens(
   const firstAccent = palette?.accentPalettes?.[0];
   const successPal = findAccent('success');
   const warningPal = findAccent('warning');
+
+  const iconTokens = computeIconTokens(symbol.iconBaseSize, symbol.iconScale, 0, symbol.snapTo4px);
+  const relations = spaceRelations(spacing ?? []);
 
   const l = (name: string) => scale ? lvl(scale, name) : undefined;
 
@@ -223,9 +240,12 @@ function buildTokens(
     fs: (name: string) => { const v = l(name); return v ? `${v.maxRem}rem` : undefined; },
     lh: (name: string) => l(name)?.lineHeight,
     ls: (name: string) => { const v = l(name); return v?.letterSpacing ? `${v.letterSpacing}em` : undefined; },
-    sp: (name: string) => {
-      const tok = spacing?.find(s => s.name === name);
-      return tok ? `${tok.rem}rem` : ({ '3xs': '0.25rem', '2xs': '0.375rem', xs: '0.5rem', sm: '0.75rem', md: '1rem', lg: '1.5rem' }[name] || '0.5rem');
+    grip: p(surface, 400),
+    iconSet: resolveIconSet(symbol).set.id,
+    icon: (size) => (iconTokens.sizes.find(s => s.name === size)?.px ?? 16) * PHONE_SCALE,
+    gap: (relation) => {
+      const step = relations.find(r => r.name === relation)?.step;
+      return (spacing?.find(s => s.name === step)?.px ?? RELATION_FALLBACK[relation]) * PHONE_SCALE;
     },
     headingFf: headingFont ? fontFamily(headingFont) : undefined,
     bodyFf: bodyFont ? fontFamily(bodyFont) : undefined,
@@ -280,6 +300,37 @@ function BrutalistWrap({
         opacity={t.brutalistStrength}
       />
       {children}
+    </div>
+  );
+}
+
+function Icon({ t, name, size, color, onClick }: { t: Tokens; name: SampleIconName; size: IconSize; color?: string; onClick?: () => void }) {
+  return <SampleIcon setId={t.iconSet} name={name} size={t.icon(size)} color={color} onClick={onClick} style={onClick && { cursor: 'pointer' }} />;
+}
+
+function ScrollArea({ t, children }: { t: Tokens; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [thumb, setThumb] = useState({ top: 0, height: 100 });
+  const measure = () => {
+    const el = ref.current;
+    if (el) setThumb({ top: (el.scrollTop / el.scrollHeight) * 100, height: (el.clientHeight / el.scrollHeight) * 100 });
+  };
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+      <div ref={ref} onScroll={measure} style={{ height: '100%', overflow: 'auto', scrollbarWidth: 'none' }}>{children}</div>
+      {thumb.height < 100 && (
+        <div style={{ position: 'absolute', inset: '2px 2px 2px auto', width: '3px', pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', top: `${thumb.top}%`, height: `${thumb.height}%`, width: '100%', borderRadius: '2px', backgroundColor: t.grip }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -362,10 +413,10 @@ function DashboardScreen({ t }: { t: Tokens }) {
   };
 
   return (
-    <div style={{ padding: '10px', display: 'flex', flexDirection: 'column', gap: '10px', fontFamily: bFf }}>
+    <div style={{ padding: '10px', display: 'flex', flexDirection: 'column', gap: t.gap('sibling'), fontFamily: bFf }}>
 
       {/* Widget 1: Greeting */}
-      <div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: t.gap('within') }}>
         <div style={{ fontSize: t.fs('body-s') || '0.8rem', lineHeight: t.lh('body-s') || 1.4, color: t.muted }}>
           Good morning
         </div>
@@ -375,7 +426,7 @@ function DashboardScreen({ t }: { t: Tokens }) {
       </div>
 
       {/* Widget 2: Stat Cards */}
-      <div style={{ display: 'flex', gap: '10px' }}>
+      <div style={{ display: 'flex', gap: t.gap('inline') }}>
         {([
           { label: 'Revenue', value: '$12.4k', change: '+12%', color: t.success, secondaryBg: t.successSecondary },
           { label: 'Users', value: '3,842', change: '+8%', color: t.accent, secondaryBg: t.accentSecondary },
@@ -501,7 +552,7 @@ function DashboardScreen({ t }: { t: Tokens }) {
       </Card>
 
       {/* Widget 5: Quick Actions */}
-      <div style={{ display: 'flex', gap: '6px' }}>
+      <div style={{ display: 'flex', gap: t.gap('inline') }}>
         {([
           { label: 'Create', bg: t.primary, fg: t.primaryFg, transparent: false },
           { label: 'Export', bg: t.bg, fg: t.fg, transparent: true },
@@ -552,6 +603,10 @@ const chatContacts = [
   { name: 'Bot Updates', msg: 'Deploy v2.4.1 successful', time: 'Mon', unread: 0, online: false, initials: 'BU' },
   { name: 'Lisa Wang', msg: 'See you at the standup', time: 'Sun', unread: 0, online: false, initials: 'LW' },
   { name: 'David Kim', msg: 'Thanks for the feedback!', time: 'Sat', unread: 0, online: false, initials: 'DK' },
+  { name: 'Nora Berg', msg: 'Invoice is on its way', time: 'Fri', unread: 0, online: false, initials: 'NB' },
+  { name: 'Omar Haddad', msg: 'Let me check the numbers', time: 'Fri', unread: 0, online: false, initials: 'OH' },
+  { name: 'Priya Shah', msg: 'Draft is ready', time: 'Thu', unread: 0, online: false, initials: 'PS' },
+  { name: 'Tom Becker', msg: 'Back on Monday', time: 'Wed', unread: 0, online: false, initials: 'TB' },
 ];
 
 const chatMessages = [
@@ -573,22 +628,21 @@ function MessengerScreen({ t }: { t: Tokens }) {
   const avatarFgs = [t.primary, t.accent, t.success, t.destructive, t.primary, t.accent, t.success, t.destructive];
   const fsCaption = t.fs('caption') || '0.65rem';
   const fsBody = t.fs('body-s') || '0.75rem';
-  const iconSize = 12;
 
   if (view === 'chat') {
     return (
       <div style={{ backgroundColor: t.bg, color: t.fg, fontFamily: bFf, overflow: 'hidden', height: '100%', display: 'flex', flexDirection: 'column' }}>
         {/* Chat header */}
         <div style={{ backgroundColor: t.bgCard, borderBottom: t.borderW ? `${t.borderW}px solid ${t.borderMuted}` : 'none', padding: '5px 10px', display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-          <ChevronLeft size={14} color={t.primary} style={{ cursor: 'pointer', flexShrink: 0 }} onClick={() => setView('list')} />
+          <Icon t={t} name="chevron-left" size="md" color={t.primary} onClick={() => setView('list')} />
           <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: t.primary, display: 'flex', alignItems: 'center', justifyContent: 'center', color: t.primaryFg, fontSize: '0.5rem', fontWeight: 600, flexShrink: 0 }}>SC</div>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: fsCaption, fontWeight: 600, lineHeight: 1.2 }}>Sarah Chen</div>
             <div style={{ fontSize: '0.5rem', color: t.success }}>online</div>
           </div>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <Phone size={iconSize} color={t.muted} />
-            <MoreHorizontal size={iconSize} color={t.muted} />
+          <div style={{ display: 'flex', gap: t.gap('inline'), alignItems: 'center' }}>
+            <Icon t={t} name="phone" size="sm" color={t.muted} />
+            <Icon t={t} name="more-horizontal" size="sm" color={t.muted} />
           </div>
         </div>
 
@@ -618,7 +672,7 @@ function MessengerScreen({ t }: { t: Tokens }) {
                 <div style={{ fontSize: fsCaption, lineHeight: 1.4 }}>{m.text}</div>
                 <div style={{ fontSize: '0.5rem', color: t.muted, textAlign: 'right', marginTop: '1px', display: 'flex', justifyContent: 'flex-end', gap: '2px', alignItems: 'center' }}>
                   {m.time}
-                  {m.sent && <CheckCheck size={8} color={m.read ? t.primary : t.muted} />}
+                  {m.sent && <Icon t={t} name="check-double" size="xs" color={m.read ? t.primary : t.muted} />}
                 </div>
               </>
             );
@@ -638,7 +692,7 @@ function MessengerScreen({ t }: { t: Tokens }) {
 
         {/* Input bar */}
         <div style={{ backgroundColor: t.bgCard, borderTop: t.borderW ? `${t.borderW}px solid ${t.borderMuted}` : 'none', padding: '4px 10px', display: 'flex', gap: '6px', alignItems: 'center', flexShrink: 0 }}>
-          <Plus size={14} color={t.muted} style={{ cursor: 'pointer', flexShrink: 0 }} />
+          <Icon t={t} name="plus" size="md" color={t.muted} />
           {t.isGlass ? (
             <div style={{ flex: 1, position: 'relative', backgroundColor: t.bg, borderRadius: `${btnR}px`, overflow: 'hidden' }}>
               <LiquidGlass depth={t.glassDepth * 0.3} blur={t.glassBlur} dispersion={t.glassDispersion * 0.3} cornerRadius={btnR} onDark={t.isDark}>
@@ -650,8 +704,8 @@ function MessengerScreen({ t }: { t: Tokens }) {
               Message...
             </div>
           )}
-          <div style={{ width: '22px', height: '22px', borderRadius: '50%', backgroundColor: t.primary, color: t.primaryFg, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
-            <ArrowUp size={12} />
+          <div style={{ width: Math.max(22, t.icon('sm') + 8), height: Math.max(22, t.icon('sm') + 8), borderRadius: '50%', backgroundColor: t.primary, color: t.primaryFg, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
+            <Icon t={t} name="arrow-up" size="sm" />
           </div>
         </div>
       </div>
@@ -664,16 +718,16 @@ function MessengerScreen({ t }: { t: Tokens }) {
       {/* Header */}
       <div style={{ padding: '6px 10px 4px', flexShrink: 0 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-          <ListFilter size={14} color={t.primary} style={{ cursor: 'pointer' }} />
+          <Icon t={t} name="list-filter" size="md" color={t.primary} />
           <span style={{ fontSize: fsBody, fontWeight: t.headingFw, fontFamily: hFf }}>Messages</span>
-          <SquarePen size={14} color={t.primary} style={{ cursor: 'pointer' }} />
+          <Icon t={t} name="edit" size="md" color={t.primary} />
         </div>
         {/* Search bar */}
         {t.isGlass ? (
           <div style={{ position: 'relative', backgroundColor: t.bgCard, borderRadius: `${btnR}px`, overflow: 'hidden' }}>
             <LiquidGlass depth={t.glassDepth * 0.3} blur={t.glassBlur} dispersion={t.glassDispersion * 0.3} cornerRadius={btnR} onDark={t.isDark}>
               <div style={{ padding: '4px 8px', fontSize: fsCaption, color: t.muted, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <Search size={10} /> Search
+                <Icon t={t} name="search" size="sm" /> Search
               </div>
             </LiquidGlass>
           </div>
@@ -685,13 +739,13 @@ function MessengerScreen({ t }: { t: Tokens }) {
             display: 'flex', alignItems: 'center', gap: '4px',
             boxShadow: t.isNeomorph ? t.shadowInset : undefined,
           }}>
-            <Search size={10} /> Search
+            <Icon t={t} name="search" size="sm" /> Search
           </div>
         )}
       </div>
 
       {/* Contact list */}
-      <div style={{ flex: 1, overflow: 'auto', scrollbarWidth: 'none' as const }}>
+      <ScrollArea t={t}>
         {chatContacts.map((c, i) => (
           <div
             key={c.name}
@@ -743,7 +797,7 @@ function MessengerScreen({ t }: { t: Tokens }) {
             </div>
           </div>
         ))}
-      </div>
+      </ScrollArea>
 
       {/* Bottom tab bar */}
       <div style={{
@@ -753,17 +807,16 @@ function MessengerScreen({ t }: { t: Tokens }) {
         padding: '4px 0 2px', flexShrink: 0,
       }}>
         {([
-          { icon: MessageCircle, label: 'Chats', active: true, badge: 7 },
-          { icon: Phone, label: 'Calls', active: false },
-          { icon: Users, label: 'Contacts', active: false },
-          { icon: Settings, label: 'Settings', active: false },
+          { icon: 'chat', label: 'Chats', active: true, badge: 7 },
+          { icon: 'phone', label: 'Calls', active: false, badge: 0 },
+          { icon: 'user', label: 'Contacts', active: false, badge: 0 },
+          { icon: 'settings', label: 'Settings', active: false, badge: 0 },
         ] as const).map((tab) => {
-          const Icon = tab.icon;
           return (
             <div key={tab.label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1px', position: 'relative' }}>
               <div style={{ position: 'relative' }}>
-                <Icon size={14} color={tab.active ? t.primary : t.muted} />
-                {tab.badge && (
+                <Icon t={t} name={tab.icon} size="md" color={tab.active ? t.primary : t.muted} />
+                {tab.badge > 0 && (
                   <span style={{
                     position: 'absolute', top: '-3px', right: '-6px',
                     minWidth: '10px', height: '10px', borderRadius: '5px',
@@ -789,21 +842,20 @@ function ProfileScreen({ t }: { t: Tokens }) {
   const bFf = t.bodyFf || 'sans-serif';
   const fsCaption = t.fs('caption') || '0.65rem';
   const fsBody = t.fs('body-s') || '0.75rem';
-  const iconSize = 12;
   const btnR = Math.max(3, t.radius - 2);
 
-  const settingsGroups = [
+  const settingsGroups: { items: { icon: SampleIconName; label: string; value: string; color: string; bg: string }[] }[] = [
     {
       items: [
-        { icon: Bell, label: 'Notifications', value: 'On', color: t.primary, bg: t.primarySecondary },
-        { icon: Moon, label: 'Appearance', value: 'System', color: t.accent, bg: t.accentSecondary },
-        { icon: Shield, label: 'Privacy', value: '', color: t.success, bg: t.successSecondary },
+        { icon: 'bell', label: 'Notifications', value: 'On', color: t.primarySecondaryFg, bg: t.primarySecondary },
+        { icon: 'moon', label: 'Appearance', value: 'System', color: t.accentSecondaryFg, bg: t.accentSecondary },
+        { icon: 'shield', label: 'Privacy', value: '', color: t.successSecondaryFg, bg: t.successSecondary },
       ],
     },
     {
       items: [
-        { icon: HelpCircle, label: 'Help & Support', value: '', color: t.muted, bg: t.borderMuted },
-        { icon: LogOut, label: 'Log Out', value: '', color: t.warning, bg: t.destructiveSecondary },
+        { icon: 'help-circle', label: 'Help & Support', value: '', color: t.muted, bg: t.borderMuted },
+        { icon: 'log-out', label: 'Log Out', value: '', color: t.destructiveSecondaryFg, bg: t.destructiveSecondary },
       ],
     },
   ];
@@ -826,12 +878,12 @@ function ProfileScreen({ t }: { t: Tokens }) {
           }}>JD</div>
           <div style={{
             position: 'absolute', bottom: -1, right: -1,
-            width: '16px', height: '16px', borderRadius: '50%',
+            width: Math.max(16, t.icon('xs') + 6), height: Math.max(16, t.icon('xs') + 6), borderRadius: '50%',
             backgroundColor: t.primary, color: t.primaryFg,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             border: `1.5px solid ${t.bgCard}`,
           }}>
-            <Camera size={8} />
+            <Icon t={t} name="camera" size="xs" />
           </div>
         </div>
         <div style={{ textAlign: 'center' }}>
@@ -852,7 +904,7 @@ function ProfileScreen({ t }: { t: Tokens }) {
           ))}
         </div>
         {/* Action buttons */}
-        <div style={{ display: 'flex', gap: '6px', width: '100%', marginTop: '6px' }}>
+        <div style={{ display: 'flex', gap: t.gap('inline'), width: '100%', marginTop: '6px' }}>
           {([
             { label: 'Edit Profile', bg: t.primary, fg: t.primaryFg, transparent: false },
             { label: 'Share', bg: t.bgCard, fg: t.fg, transparent: true },
@@ -885,11 +937,11 @@ function ProfileScreen({ t }: { t: Tokens }) {
       </div>
 
       {/* Settings groups */}
-      <div style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <div style={{ padding: `${t.gap('sibling')}px 10px`, display: 'flex', flexDirection: 'column', gap: t.gap('sibling') }}>
         {settingsGroups.map((group, gi) => (
           <Card t={t} key={gi} pad="0 10px">
             {group.items.map((item, i) => {
-              const Icon = item.icon;
+              const tile = Math.max(20, t.icon('sm') + 8);
               return (
                 <div key={item.label} style={{
                   display: 'flex', alignItems: 'center', gap: '8px',
@@ -897,15 +949,15 @@ function ProfileScreen({ t }: { t: Tokens }) {
                   borderBottom: i < group.items.length - 1 ? `${t.borderW || 1}px solid ${t.borderMuted}` : 'none',
                 }}>
                   <div style={{
-                    width: '20px', height: '20px', borderRadius: Math.max(3, t.radius - 4),
+                    width: tile, height: tile, borderRadius: Math.max(3, t.radius - 4),
                     backgroundColor: item.bg,
                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                   }}>
-                    <Icon size={10} color={item.color} />
+                    <Icon t={t} name={item.icon} size="sm" color={item.color} />
                   </div>
                   <span style={{ flex: 1, fontSize: fsCaption, color: t.fg }}>{item.label}</span>
                   <span style={{ fontSize: '0.5rem', color: t.muted }}>{item.value}</span>
-                  <ChevronRight size={10} color={t.muted} />
+                  <Icon t={t} name="chevron-right" size="sm" color={t.muted} />
                 </div>
               );
             })}
@@ -929,7 +981,7 @@ function ProfileScreen({ t }: { t: Tokens }) {
           };
           const btn = (
             <button className={pressClass(t)} style={dangerStyle}>
-              <Trash2 size={10} /> Delete Account
+              <Icon t={t} name="trash" size="sm" /> Delete Account
             </button>
           );
           if (t.isNeobrutalism) {
@@ -949,7 +1001,7 @@ function ProfileScreen({ t }: { t: Tokens }) {
 /* ─── Phone Content Wrapper ─── */
 function PhoneContent({ t, screenIdx }: { t: Tokens; screenIdx: number }) {
   return (
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: t.bg, color: t.fg }}>
+    <div className="phone-content" style={{ height: '100%', display: 'flex', flexDirection: 'column', backgroundColor: t.bg, color: t.fg, ['--phone-selection' as string]: t.primary, ['--phone-selection-fg' as string]: t.primaryFg }}>
       <div style={{ flex: 1, overflow: 'auto', scrollbarWidth: 'none' as const }}>
         {screenIdx === 0 && <DashboardScreen t={t} />}
         {screenIdx === 1 && <MessengerScreen t={t} />}
@@ -960,13 +1012,14 @@ function PhoneContent({ t, screenIdx }: { t: Tokens; screenIdx: number }) {
 }
 
 /* ─── Main Export ─── */
-export function AppPreview({ palette, scale, spacing, shape, themeName, headingFont, bodyFont, headingWeight, screenIdx = 0, fgContrastMode = 'best' }: AppPreviewProps) {
-  const light = buildTokens(palette, scale, spacing, shape, false, headingFont, bodyFont, headingWeight, fgContrastMode);
-  const dark = buildTokens(palette, scale, spacing, shape, true, headingFont, bodyFont, headingWeight, fgContrastMode);
+export function AppPreview({ palette, scale, spacing, shape, symbol, headingFont, bodyFont, headingWeight, screenIdx = 0, fgContrastMode = 'best' }: AppPreviewProps) {
+  const light = buildTokens(palette, scale, spacing, shape, symbol, false, headingFont, bodyFont, headingWeight, fgContrastMode);
+  const dark = buildTokens(palette, scale, spacing, shape, symbol, true, headingFont, bodyFont, headingWeight, fgContrastMode);
 
   return (
     <>
       <style>{`
+        .phone-content ::selection { background-color: var(--phone-selection); color: var(--phone-selection-fg); }
         .phone-pair { transform-origin: bottom center; }
         @media (max-width: 700px) { .phone-pair { transform: scale(0.7); margin-top: -170px; } }
         @media (min-width: 701px) and (max-width: 900px) { .phone-pair { transform: scale(0.8); margin-top: -110px; } }
@@ -975,12 +1028,12 @@ export function AppPreview({ palette, scale, spacing, shape, themeName, headingF
       <div className="flex justify-center items-end py-6 overflow-hidden">
         <div className="phone-pair flex items-end">
           <div className="relative z-10 -mr-10">
-            <PhoneMockup width={300} screenBg={light.bg} statusBarColor={light.fg}>
+            <PhoneMockup width={PHONE_WIDTH} screenBg={light.bg} statusBarColor={light.fg}>
               <PhoneContent t={light} screenIdx={screenIdx} />
             </PhoneMockup>
           </div>
           <div className="relative z-0" style={{ transform: 'scale(0.92)' }}>
-            <PhoneMockup width={300} screenBg={dark.bg} statusBarColor={dark.fg}>
+            <PhoneMockup width={PHONE_WIDTH} screenBg={dark.bg} statusBarColor={dark.fg}>
               <PhoneContent t={dark} screenIdx={screenIdx} />
             </PhoneMockup>
           </div>

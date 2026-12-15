@@ -6,6 +6,12 @@ interface PhoneMockupProps {
   children: React.ReactNode;
 }
 
+const DEVICE_WIDTH = 402;
+
+export function phoneScale(width: number): number {
+  return (width - 2 * Math.round((8 * width) / 280)) / DEVICE_WIDTH;
+}
+
 export function PhoneMockup({
   width = 300,
   screenBg = '#000',
@@ -36,8 +42,7 @@ export function PhoneMockup({
   const islandRadius = s(12);
   const islandTop = s(7);
 
-  const screenInnerWidth = width - 2 * frameWidth;
-  const ptScale = screenInnerWidth / 402;
+  const ptScale = phoneScale(width);
   const pt = (v: number) => Math.round(v * ptScale);
   const islandCenterY = islandTop + islandHeight / 2;
   const statusBarFontSize = Math.max(pt(17), 8);

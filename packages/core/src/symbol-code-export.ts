@@ -1,4 +1,5 @@
-import { computeIconTokens, weightToStroke, type IconTokens } from './icon-tokens';
+import { computeIconTokens, type IconTokens } from './icon-tokens';
+import { sampleStroke } from './sample-icons';
 import { ICON_SETS, getSetById, type IconSetDefinition } from './icon-sets';
 import { recommendSets, type RecommendedSet, type SymbolPreferences } from './recommend';
 import type { UrlState as SymbolState } from './url-state/symbol';
@@ -23,10 +24,11 @@ export function alternativeIconSets(state: SymbolState): RecommendedSet[] {
   return recommendSets(symbolPreferences(state)).filter(r => r.set.id !== set.id);
 }
 
-function symbolTokens(state: SymbolState): { resolved: ResolvedIconSet; tokens: IconTokens } {
+function symbolTokens(state: SymbolState): { resolved: ResolvedIconSet; tokens: IconTokens; stroke: number | null } {
   const resolved = resolveIconSet(state);
-  const tokens = computeIconTokens(state.iconBaseSize, state.iconScale, weightToStroke(resolved.set.strokeWeight), state.snapTo4px);
-  return { resolved, tokens };
+  const stroke = sampleStroke(resolved.set.id);
+  const tokens = computeIconTokens(state.iconBaseSize, state.iconScale, stroke ?? 0, state.snapTo4px);
+  return { resolved, tokens, stroke };
 }
 
 function setLabel({ set, selected }: ResolvedIconSet): string {
@@ -34,13 +36,13 @@ function setLabel({ set, selected }: ResolvedIconSet): string {
 }
 
 function tokenBlock(state: SymbolState, selector: string): string {
-  const { resolved, tokens } = symbolTokens(state);
+  const { resolved, tokens, stroke } = symbolTokens(state);
   return [
     `/* Icon Tokens — standby.design/symbol */`,
     `/* ${setLabel(resolved)} */`,
     `${selector} {`,
     ...tokens.sizes.map((s) => `  --icon-${s.name}: ${s.rem}rem;`),
-    `  --icon-stroke: ${tokens.strokeWidth}px;`,
+    ...(stroke === null ? [] : [`  --icon-stroke: ${stroke}px;`]),
     `}`,
   ].join('\n');
 }
@@ -54,12 +56,12 @@ export function generateSymbolTailwind(state: SymbolState): string {
 }
 
 export function symbolDesignTokens(state: SymbolState): Record<string, unknown> {
-  const { resolved, tokens } = symbolTokens(state);
+  const { resolved, tokens, stroke } = symbolTokens(state);
   return {
     icon: {
       $description: `Icon tokens — ${setLabel(resolved).toLowerCase()}`,
       size: Object.fromEntries(tokens.sizes.map((s) => [s.name, { $type: 'dimension', $value: `${s.rem}rem` }])),
-      stroke: { $type: 'dimension', $value: `${tokens.strokeWidth}px` },
+      ...(stroke === null ? {} : { stroke: { $type: 'dimension', $value: `${stroke}px` } }),
     },
   };
 }
@@ -69,7 +71,7 @@ export function generateSymbolDesignTokens(state: SymbolState): string {
 }
 
 export function generateSymbolLlmBriefing(state: SymbolState): string {
-  const { resolved, tokens } = symbolTokens(state);
+  const { resolved, tokens, stroke } = symbolTokens(state);
   const { set } = resolved;
   return [
     `# Icon System — standby.design/symbol`,
@@ -91,7 +93,7 @@ export function generateSymbolLlmBriefing(state: SymbolState): string {
     `| Token | Value | Use Case |`,
     `|-------|-------|----------|`,
     ...tokens.sizes.map((s) => `| --icon-${s.name} | ${s.rem}rem (${s.px}px) | ${s.useCase} |`),
-    `| --icon-stroke | ${tokens.strokeWidth}px | Stroke width |`,
+    ...(stroke === null ? [] : [`| --icon-stroke | ${stroke}px | Stroke width of the set |`]),
     ``,
     `## Alternatives`,
     ``,
@@ -102,7 +104,7 @@ export function generateSymbolLlmBriefing(state: SymbolState): string {
     `- Use \`--icon-md\` (${tokens.sizes[2].px}px) as the default size for UI icons`,
     `- Use \`--icon-sm\` for inline icons next to body text`,
     `- Use \`--icon-lg\` for primary navigation and action buttons`,
-    `- Maintain consistent stroke width of ${tokens.strokeWidth}px across all icons`,
+    stroke === null ? `- The set draws filled shapes: custom icons use filled shapes too, no outlines` : `- Custom icons use the stroke width of the set, ${stroke}px at 24px`,
     `- Stick to a single icon set for visual consistency`,
   ].join('\n');
 }
