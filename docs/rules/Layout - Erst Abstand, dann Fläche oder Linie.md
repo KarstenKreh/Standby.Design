@@ -60,6 +60,7 @@ Messbar wird das über den Durchschuss, also Zeilenhöhe minus Schriftgröße. B
 | Abstand zwischen Einträgen größer als der Durchschuss innerhalb | hart |
 | Mindestens das Doppelte des Durchschusses | hart |
 | Gleichrangige Elemente haben gleiche Abstände | hart |
+| Abstände stehen als benannte Stufen nach Beziehung: untereinander zusammengehörig, nebeneinander in einer Reihe, zwischen Gleichrangigem, zwischen Gruppen, zwischen Abschnitten | weich, Vorgabe 4, 8, 16, 32 und 64 Pixel |
 | Die Stufe aus der Skala | weich, Vorgabe die erste Stufe über dem Doppelten |
 | Eine Linie ist ein Mittel unter mehreren, nicht die Voreinstellung | hart |
 | Gibt es mehrere Stärken, ist die feine der Alltag | hart |
