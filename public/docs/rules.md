@@ -231,7 +231,7 @@ Layout · https://standby.design/docs/rules/layout-die-titel-bilden-eine-glieder
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Behandle die Titel einer Ansicht wie ein Inhaltsverzeichnis. Titelstufe 1 ist der Seitentitel und steht genau einmal da. Jede weitere Titelstufe liegt in einem Abschnitt der Titelstufe darüber, und von oben nach unten gelesen geben die Titel den Ablauf der Seite wieder. Kein Titel kommt zweimal vor, auch nicht in einer anderen Größe. Jede Titelstufe hebt sich sichtbar von der darunter ab, und ein Titel hebt sich genauso von seinen Einträgen ab. Der Titel im Browser-Tab nennt die aktuelle Ansicht.
+> Behandle die Titel einer Ansicht wie ein Inhaltsverzeichnis. Titelstufe 1 ist der Seitentitel und steht genau einmal da. Jede weitere Titelstufe liegt in einem Abschnitt der Titelstufe darüber, und von oben nach unten gelesen geben die Titel den Ablauf der Seite wieder. Kein Titel kommt zweimal vor, auch nicht in einer anderen Größe. Ein Titel benennt eine Sammlung. Ein Zustand wie „Fällig“ ist kein Titel, er steht am Eintrag. Jede Titelstufe hebt sich sichtbar von der darunter ab, und ein Titel hebt sich genauso von seinen Einträgen ab. Der Titel im Browser-Tab nennt die aktuelle Ansicht.
 
 ### Warum
 
@@ -240,6 +240,8 @@ Die Größe eines Titels sagt, wie viel er umfasst. Der Seitentitel umfasst alle
 Steht derselbe Titel zweimal da, einmal groß im Kopf und einmal kleiner über dem Formular, zeigt die Seite zwei Titelstufen für eine Sache. Der Nutzer liest dasselbe zweimal und fragt sich, ob es zwei Dinge sind. Ändert später jemand nur einen der beiden, weiß niemand mehr, wie die Seite heißt.
 
 Screenreader lesen dieselbe Gliederung vor. Wer von Überschrift zu Überschrift springt, hört nur die Struktur. Ein doppelter Titel oder eine übersprungene Titelstufe ist dort ein Fehler in der Navigation.
+
+Ein Titel kündigt eine Gruppe an. Steht darunter nur ein Eintrag, kommt eine Ebene dazu, die nichts gliedert. Stehen gleichartige Einträge in einer Liste und jeder nennt seinen Zustand selbst, fallen diese Titel weg.
 
 ### Jede Stufe ist sichtbar
 
@@ -251,6 +253,7 @@ Die Gliederung muss man auch sehen. Jede Titelstufe unterscheidet sich von der d
 |---|---|
 | Genau ein Titel in Titelstufe 1 pro Ansicht | hart |
 | Jeder Titel steht einmal da | hart |
+| Ein Titel benennt eine Sammlung, keinen Zustand | hart |
 | Die Titelstufen folgen der Schachtelung, keine wird übersprungen | hart |
 | Ein Titel steht vor seinem Inhalt, die Reihenfolge ist die Lesereihenfolge | hart |
 | Jede Titelstufe hebt sich von der darunter und von ihren Einträgen über Größe, Gewicht oder beides ab | hart |
@@ -266,6 +269,8 @@ Die Gliederung muss man auch sehen. Jede Titelstufe unterscheidet sich von der d
 - Eine Karte direkt unter dem Titel trägt ihn noch einmal als Kopf.
 - Titel und Untertitel sagen dasselbe mit anderen Worten.
 - Auf einen Titel in Titelstufe 1 folgt direkt einer in Titelstufe 3.
+- Ein Titel steht über genau einem Eintrag oder einem einzelnen Satz.
+- Ein Titel nennt einen Zustand, etwa „Offen“, „Fällig“ oder „Nächster Termin“.
 - Ein Titel ist nur über Größe und Gewicht gesetzt, ohne Überschriften-Element.
 - Ein Titel hat dieselbe Größe und dasselbe Gewicht wie die Einträge darunter.
 - Ein Titel hebt sich nur über ein zweites Icon oder eine Einrückung ab.
@@ -285,6 +290,8 @@ Die Gliederung muss man auch sehen. Jede Titelstufe unterscheidet sich von der d
 ### Grenzen
 
 Ein Abschnittstitel darf ein Wort mit dem Seitentitel teilen. Ein Pfad im Kopf der Anwendung („Bereich › Objekt“) ist Navigation und kein Titel. Dann trägt die Ansicht den Namen des Objekts als Titelstufe 1.
+
+Kann eine Sammlung wachsen und hat gerade nur einen Eintrag, bleibt ihr Titel stehen.
 
 Druckansichten und Exporte brauchen Titelstufe 1 im Dokument, weil dort der Kopf der Anwendung fehlt.
 
@@ -354,11 +361,13 @@ Layout · https://standby.design/docs/rules/layout-ein-bedienelement-steht-bei-d
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Setz jedes Bedienelement in dieselbe Fläche wie das, was es verändert.
+> Setz jedes Bedienelement in dieselbe Fläche wie das, was es verändert. Was eine ganze Liste betrifft, steht über ihr, nie unter der letzten Zeile.
 
 ### Warum
 
 Der Nutzer ordnet einen Knopf der Fläche zu, in der er steht. Steht „Speichern“ oben im Seitenkopf, fragt sich der Nutzer, ob es die Karte unten speichert oder die ganze Seite.
+
+Eine Liste wächst. Was unter ihr steht, rutscht mit jeder Zeile weiter nach unten, und der Nutzer muss erst ans Ende scrollen, um etwas anzulegen.
 
 ### Woran Du den Verstoß erkennst
 
@@ -366,6 +375,8 @@ Der Nutzer ordnet einen Knopf der Fläche zu, in der er steht. Steht „Speicher
 - Ein Filter steht über einer anderen Liste als der, die er filtert.
 - Die Sammelaktionen einer Tabelle stehen weit weg von ihr.
 - Der Löschen-Knopf einer Zeile steht außerhalb der Zeile.
+- „Hinzufügen“ ist die letzte Zeile einer Tabelle, die wachsen kann.
+- Die Sammelaktionen einer langen Tabelle stehen an ihrem Fuß.
 
 ### Hart und weich
 
@@ -374,6 +385,8 @@ Hart.
 ### Grenzen
 
 Handlungen, die die ganze Ansicht betreffen. Die stehen im Kopf der Ansicht.
+
+„Mehr laden“ und Blättern stehen am Ende der Liste. In einer kurzen Liste mit fester Länge, etwa drei Antwortoptionen, darf „Hinzufügen“ unten stehen. Eine fixierte Leiste am unteren Rand wandert nicht mit und ist erlaubt.
 
 ### Quelle
 
@@ -1330,7 +1343,7 @@ Fluss · https://standby.design/docs/rules/fluss-ein-fehler-steht-dort-wo-er-ent
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Zeige einen Fehler an der Stelle, die er betrifft, beim Feld das Feld, beim Bereich der Bereich. Sag, was zu tun ist, nicht was kaputt gegangen ist. Lass die Eingaben des Nutzers stehen. Jede Meldung ohne Seitenwechsel liegt in einem Live-Bereich, damit der Screenreader sie ansagt.
+> Zeige einen Fehler an der Stelle, die er betrifft, beim Feld das Feld, beim Bereich der Bereich. Sag, was zu tun ist, nicht was kaputt gegangen ist. Lass die Eingaben des Nutzers stehen. Jede Meldung ohne Seitenwechsel liegt in einem Live-Bereich, damit der Screenreader sie ansagt. Jeder Hinweis lässt sich schließen. Kommt er immer wieder, lässt er sich abschalten und in den Einstellungen zurückholen.
 
 ### Warum
 
@@ -1374,23 +1387,29 @@ Ist eine Handlung rückgängig zu machen, gehört das Angebot dazu in die Kurzme
 
 Eine Kurzmeldung mit Handlung bleibt stehen, solange der Mauszeiger auf ihr liegt oder sie den Fokus hat, und sie ist per Tastatur erreichbar. Sonst ist das Angebot weg, bevor ein langsamer Nutzer es nutzen kann.
 
+### Hinweise
+
+Hat der Nutzer einen Hinweis gelesen, ist dessen Aufgabe erfüllt. Bleibt er stehen, kostet er Platz, und der Nutzer übersieht irgendwann auch die wichtigen. Schließen und Abschalten sind Knöpfe, siehe Klickbares hat eine Fläche, und nur Klickbares sieht so aus.
+
+Muss der Nutzer etwas beheben, bleibt der Hinweis stehen und verschwindet von selbst, sobald es behoben ist. Das gilt etwa für eine fehlende Verbindung oder einen Fehler am Feld.
+
 ### Was in einer Meldung steht
 
-- Was der Nutzer tun kann, in seiner Sprache.
-- Kein Fehlercode, kein technischer Wortlaut, keine Meldung aus dem System durchgereicht.
+Für den Wortlaut gilt Text spricht die Sprache des Nutzers. Dazu kommt:
+
+- Was der Nutzer tun kann.
 - Keine Schuldzuweisung, weder an ihn noch an das System.
 - Bei einem Fehler, der nicht in seiner Hand liegt: was gerade gilt und wann er es erneut versuchen kann.
 
 ### Hart und weich
 
-Hart. Weich: `polite` oder `assertive`. Vorgabe `polite`.
+Hart. Weich: `polite` oder `assertive`, Vorgabe `polite`. Weich: ob ein wiederkehrender Hinweis „Nicht mehr anzeigen“ anbietet, Vorgabe ja.
 
 ### Woran Du den Verstoß erkennst
 
 - Ein Eingabefehler erscheint als Pop-up.
 - Alle Fehler eines Formulars stehen gesammelt oben statt bei den Feldern.
 - Das Formular ist nach einem Fehler leer.
-- Eine technische Meldung steht ungefiltert in der Oberfläche.
 - Eine Kurzmeldung trägt eine Information, die der Nutzer später wieder braucht.
 - Es gibt eine Bestätigungsfrage für etwas, das man auch rückgängig machen könnte.
 - Eine Kurzmeldung mit „Rückgängig“ verschwindet nach fester Zeit, auch wenn die Maus auf ihr liegt.
@@ -1399,6 +1418,8 @@ Hart. Weich: `polite` oder `assertive`. Vorgabe `polite`.
 - Kurzmeldung ohne `role="status"` oder `aria-live`.
 - Trefferzahl ändert sich still.
 - Der Live-Bereich wird erst mit der Meldung eingefügt.
+- Ein Hinweis über dem Inhalt hat kein X und keine Aktion, die ihn erledigt.
+- Derselbe Hinweis erscheint bei jedem Öffnen neu, ohne „Nicht mehr anzeigen“.
 
 ### Grenzen
 
@@ -1406,12 +1427,15 @@ Fehler, die die ganze Anwendung betreffen (etwa keine Verbindung oder eine abgel
 
 Fehler, die nach Der Fokus ist sichtbar und hat immer einen Ort ohnehin den Fokus bekommen.
 
+Fester Inhalt ist kein Hinweis und braucht kein X, etwa der Text in einer leeren Liste oder ein Statusfeld.
+
 ### Quelle
 
 WCAG 4.1.3 Status Messages. Vercel › Feedback („Use polite `aria-live` for toasts/inline validation").
 
 ### Verwandt
 
+- Text spricht die Sprache des Nutzers
 - Ein Pop-up unterbricht, es führt nicht
 - Leer ist ein Zustand, keine Lücke
 - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
@@ -2842,6 +2866,50 @@ WCAG 1.3.1 Info and Relationships. Vercel AGENTS.md › Content & Accessibility 
 - Alles geht mit der Tastatur, in der Reihenfolge des Bildes
 - Der Fokus ist sichtbar und hat immer einen Ort
 
+## Text spricht die Sprache des Nutzers
+
+Inhalt · https://standby.design/docs/rules/inhalt-text-spricht-die-sprache-des-nutzers
+
+**Geltung:** universal · web, react-native
+
+> **Regel**
+> Schreib, was für den Nutzer passiert, nicht was das System tut. Nenn die Sache beim Namen. Interne Namen, Codes und fremdsprachige Systemtexte erscheinen nie.
+
+### Warum
+
+Der Nutzer will wissen, was passiert ist und was er jetzt tun kann. „Das Foto wurde nicht gespeichert“ sagt ihm das. „Error 422“ muss er erst übersetzen, und meistens kann er es nicht.
+
+Das gilt für jeden Text der Oberfläche: Knöpfe, Hinweise, Dialoge, leere Listen und Fehler.
+
+### Woran Du den Verstoß erkennst
+
+- Ein Fehlercode oder eine Meldung aus dem System steht in der Oberfläche.
+- „Speichern fehlgeschlagen“ steht da, ohne zu sagen, was nicht gespeichert wurde.
+- Der Name eines Dienstes, einer Bibliothek oder einer Tabelle taucht auf.
+- In einem Dialog stehen zwei Sprachen.
+- Ein Text steht fest im Code statt in den Übersetzungsdateien.
+- Ein Satz enthält mehr als eine Aussage.
+
+### Hart und weich
+
+Hart. Weich: Satzlänge. Vorgabe: kurze, aktive Sätze mit einer Aussage.
+
+### Grenzen
+
+Fachwörter, die der Nutzer selbst verwendet. Eine Fehlernummer für den Support darf klein dabeistehen, aber nie allein.
+
+Welche Sprache die Oberfläche hat und ob sie duzt oder siezt, legt das Projekt fest.
+
+### Quelle
+
+Nielsen Norman Group, [10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) (Match Between the System and the Real World) und [Error-Message Guidelines](https://www.nngroup.com/articles/error-message-guidelines/). WCAG 3.1.5 Reading Level.
+
+### Verwandt
+
+- Ein Fehler steht dort, wo er entstanden ist
+- Eine Bedeutung, überall gleich
+- Die Sprache kommt aus der Einstellung, nicht aus dem Ort
+
 ## Alles hat eine Textfassung
 
 Inhalt · https://standby.design/docs/rules/inhalt-alles-hat-eine-textfassung
@@ -3065,7 +3133,7 @@ Zustand · https://standby.design/docs/rules/zustand-eine-bedeutung-ueberall-gle
 **Geltung:** universal · web, react-native
 
 > **Regel**
-> Leg jede Bedeutung einmal fest und halte sie im ganzen Produkt gleich. Eine Handlung hat überall denselben Namen und dasselbe Icon, und ein Icon steht nie für zwei Handlungen. Ein Wert hat überall dieselbe Grenze für gut, mittel und schlecht, und fehlt er, ist der Zustand neutral.
+> Leg jede Bedeutung einmal fest und halte sie im ganzen Produkt gleich. Eine Handlung hat überall denselben Namen und dasselbe Icon, und ein Icon steht nie für zwei Handlungen. Ein Wert hat überall dieselbe Grenze für gut, mittel und schlecht, und fehlt er, ist der Zustand neutral. Dieselbe Sorte Inhalt hat überall dieselbe Form. Das Produkt legt seine Formen fest und benennt sie, etwa Angaben, Liste und Formular.
 
 ### Warum
 
@@ -3080,6 +3148,12 @@ Farbe ist eine Aussage über Daten. Steht derselbe Wert auf einer Seite in Gelb 
 Das passiert auch bei sorgfältiger Arbeit, weil jede Stelle ihre Grenze einzeln setzt. Jede Grenze ist für sich plausibel gewählt. Zusammen ergeben sie vier verschiedene Skalen im selben Produkt.
 
 Die Regel greift überall, wo eine Zahl in einen Zustand übersetzt wird: Speicherplatz, der knapp wird. Passwortstärke. Akkustand. Lagerbestand. Temperatur, Luftqualität, Lieferzeit. Ein Fortschritt, der „hinter Plan" heißt. Sobald es eine Grenze gibt, ab der etwas anders aussieht, gilt sie.
+
+### Eine Sorte Inhalt, eine Form
+
+Eine eigene Form sagt: Das hier ist etwas anderes. Stehen drei gleichartige Dinge in drei Formen, sucht der Nutzer einen Unterschied, den es nicht gibt. Sehen Angaben auf jeder Seite anders aus, lernt er jede Seite neu.
+
+Mit festen Formen wählt auch, wer baut, eine Form, statt eine zu erfinden. Maßgeblich ist, was für den Nutzer dasselbe ist, nicht wie die Daten gespeichert sind.
 
 ### Ohne Daten kein Zustand
 
@@ -3099,7 +3173,7 @@ Davon getrennt ist festgelegt, wie ein Zustand aussieht. Wer die Grenzen ändert
 
 ### Hart und weich
 
-Hart: eins zu eins. Weich: welche Wörter und Icons. Das legt das Projekt fest.
+Hart: eins zu eins, und dass es eine benannte Menge an Formen gibt. Weich: welche Wörter, Icons und Formen. Das legt das Projekt fest.
 
 ### Woran Du den Verstoß erkennst
 
@@ -3114,6 +3188,9 @@ Hart: eins zu eins. Weich: welche Wörter und Icons. Das legt das Projekt fest.
 - Ein fehlender Wert wird zu null gemacht und dann eingefärbt.
 - Ein Feld ohne Daten ist grün, weil „kein Problem gemeldet" als gut gewertet wird.
 - Eine Kennzahl zeigt einen Strich und trotzdem einen farbigen Rand oder ein farbiges Badge.
+- Angaben stehen auf einer Seite als Paare aus Bezeichnung und Wert, auf der nächsten als lose Reihe.
+- Gleichrangige Einträge sind einmal Zeilen und einmal einzelne Karten.
+- Ein Abschnitt passt zu keiner benannten Form.
 
 ### Grenzen
 
@@ -3123,12 +3200,16 @@ Eine Kennzahl mit fachlich eigenen Grenzen (eine gesetzliche Quote, ein vertragl
 
 Ein leerer Zustand darf erklären, warum nichts da ist, und einen Weg anbieten („Noch keine Buchungen — Import starten"). Neutral bezieht sich nur auf die Farbe. Ein erklärender Text gehört trotzdem dazu.
 
+Passt ein Inhalt in keine Form, darf eine neue entstehen. Sie bekommt einen Namen und gilt dann überall. Auf schmalen Bildschirmen darf dieselbe Form anders angeordnet sein.
+
 ### Quelle
 
 Laws of UX › Jakob’s Law, https://lawsofux.com/jakobs-law/. WCAG 3.2.4 Consistent Identification, 3.2.3 Consistent Navigation.
 
 ### Verwandt
 
+- Jeder Textstil hat eine Rolle
+- Die Titel bilden eine Gliederung
 - Verhalten und Aussehen bleiben getrennt
 - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 - Farbe trägt nie allein
@@ -3370,7 +3451,7 @@ Typografie · https://standby.design/docs/rules/typografie-jeder-textstil-hat-ei
 **Geltung:** universal · web, react-native · **Korridor:** 4-7 Textstile pro Ansicht · **Vorgabe:** 5
 
 > **Regel**
-> Gib jedem Textstil einer Ansicht eine Rolle, etwa Titelstufe 1, Fließtext, Beschriftung, Kennzahl oder Meta. Zwei Stile ohne verschiedene Rolle sind einer zu viel. Zwei Stile unterscheiden sich deutlich: mindestens zwei Stufen der Skala auseinander oder durch ein anderes Mittel. Eine Familie neben der Textschrift trägt genau eine Rolle.
+> Gib jedem Textstil einer Ansicht eine Rolle, etwa Titelstufe 1, Fließtext, Beschriftung, Kennzahl oder Meta. Zwei Stile ohne verschiedene Rolle sind einer zu viel. Die Rolle bestimmt den Stil, nie der Datentyp. Zwei Stile unterscheiden sich deutlich: mindestens zwei Stufen der Skala auseinander oder durch ein anderes Mittel. Eine Familie neben der Textschrift trägt genau eine Rolle.
 
 ### Begriffe
 
@@ -3407,6 +3488,7 @@ Eine Display- oder Zierschrift hat einen eigenen Charakter. Steht sie an mehrere
 - Im gerenderten Screen gibt es mehr verschiedene Kombinationen aus Größe, Schnitt, Farbe und Schreibweise als benannte Rollen.
 - Zwei Texte unterscheiden sich nur um eine Stufe der Skala und sonst in nichts.
 - Eine Display-Schrift erscheint an mehr als einer Rolle, etwa am Seitentitel und an Beschriftungen.
+- Eine Nummer oder ein Datum hat einen eigenen Stil, obwohl daneben andere Werte derselben Rolle stehen.
 - Ein Textstil kommt nur an einer einzigen Stelle vor.
 - Eine Ansicht setzt Größe, Gewicht und Farbe einzeln, statt eine Rolle zu nehmen.
 
@@ -3439,6 +3521,7 @@ Die Farbe eines Zustands, etwa Rot für einen Fehler, ist kein eigener Textstil.
 
 ### Verwandt
 
+- Eine Bedeutung, überall gleich
 - Die Titel bilden eine Gliederung
 - Betone mit einem Mittel, nicht mit zweien
 - Werte kommen aus Tokens, nie aus der Hand

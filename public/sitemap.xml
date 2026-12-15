@@ -225,6 +225,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://standby.design/docs/rules/inhalt-text-spricht-die-sprache-des-nutzers</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://standby.design/docs/rules/inhalt-zahlen-daten-und-betraege-folgen-dem-sprachraum</loc>
     <priority>0.6</priority>
   </url>
