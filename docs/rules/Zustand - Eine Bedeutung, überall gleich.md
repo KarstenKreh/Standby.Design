@@ -81,5 +81,5 @@ Laws of UX › Jakob’s Law, https://lawsofux.com/jakobs-law/. WCAG 3.2.4 Consi
 ## Verwandt
 
 - [[Bedienung - Verhalten und Aussehen bleiben getrennt]]
-- [[Zustand - Rot ist nicht ein Rot]]
+- [[Zustand - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus]]
 - [[Farbe - Farbe trägt nie allein]]

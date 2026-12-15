@@ -17,7 +17,7 @@ tags:
 # Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um
 
 > [!TIP] Regel
-> Entscheide das Layout nach dem verfügbaren Platz, nie nach Gerätetyp oder Ausrichtung, und sperr die Ausrichtung nicht. Bau jede Ansicht so, dass der Inhalt bei 320 CSS-Pixeln umbricht, ohne waagerechtes Scrollen. Nichts wird abgeschnitten, nichts überlappt, und Text und Bedienelemente halten Abstand zu den Rändern des Geräts.
+> Entscheide das Layout nach dem verfügbaren Platz, nie nach Gerätetyp oder Ausrichtung, und sperr die Ausrichtung nicht. Bau jede Ansicht so, dass der Inhalt bei 320 CSS-Pixeln umbricht, ohne waagerechtes Scrollen. Nichts wird abgeschnitten, nichts überlappt, und Text und Bedienelemente halten Abstand zu den Rändern des Geräts und zu eigenen fixierten Leisten.
 
 ## Warum
 
@@ -60,6 +60,9 @@ Hart.
 - Beim Vergrößern auf 400 Prozent am Desktop bricht die Ansicht auseinander, obwohl sie am Telefon in Ordnung aussieht.
 - Eine fixierte Leiste unten sitzt auf dem Home-Strich oder der Navigationsleiste des Systems, oder ein Titel oben liegt unter der Statusleiste.
 - `viewport-fit=cover` ohne `env(safe-area-inset-*)`.
+- Inhalt liegt dauerhaft unter einer fixierten Leiste, weil darunter Platz in ihrer Höhe fehlt.
+- Logo oder Titel verschwindet unter einem fixierten Kopf.
+- Eine fixierte Leiste zeigt eine Trennlinie, obwohl kein Inhalt darunter läuft.
 - Layout hängt an `navigator.userAgent`, `isMobile` oder `Platform.isPad`.
 - Media Query auf `orientation`, die Inhalt ausblendet.
 - `screen.orientation.lock()`.

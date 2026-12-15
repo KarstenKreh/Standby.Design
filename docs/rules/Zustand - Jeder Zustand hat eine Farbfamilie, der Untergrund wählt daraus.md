@@ -14,10 +14,10 @@ tags:
   - farbe
 ---
 
-# Rot ist nicht ein Rot
+# Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus
 
 > [!TIP] Regel
-> Lege für jede Zustandsbedeutung (Fehler, Warnung, Erfolg, Hinweis) mehrere Werte fest, nicht einen. Welcher gilt, entscheidet der Untergrund, auf dem die Farbe landet.
+> Lege für jede Zustandsbedeutung (Fehler, Warnung, Erfolg, Hinweis) mehrere Werte fest, nicht einen. Welcher gilt, entscheidet der Untergrund, auf dem die Farbe landet. Fläche, Rand, Icon und Text eines Hinweises kommen aus derselben Zustandsfamilie.
 
 ## Warum
 
@@ -58,6 +58,8 @@ Wie die Werte heißen und wie viele es genau sind, entscheidet das Projekt. Dass
 - Ein voll eingefärbter Knopf hat weißen Text statt der zugehörigen Gegenfarbe.
 - Dieselbe Zustandsfarbe steht einmal als Fläche und einmal als Fließtext, und der Text ist schwer zu lesen.
 - Ein Zustand ist in einer Erscheinung gut lesbar und in der anderen nicht.
+- Ein Warn-Icon steht auf neutraler Fläche, etwa Gelb auf Grau.
+- Im Fehlerhinweis steht ein Teil in einer anderen Zustandsfarbe, etwa ein bläuliches Icon auf Rot.
 
 ## Zustandsfarben neben Markenfarben
 

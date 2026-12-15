@@ -102,6 +102,6 @@ WCAG 1.4.1 Use of Color mit der Erklärung „Understanding 1.4.1“: Ein Hellig
 ## Verwandt
 
 - [[Bedienung - Kurze Zustände verschieben, dauerhafte wechseln die Palette]]
-- [[Zustand - Rot ist nicht ein Rot]]
+- [[Zustand - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus]]
 - [[Farbe - Kontrast hat eine Untergrenze]]
 - [[Zustand - Eine Bedeutung, überall gleich]]

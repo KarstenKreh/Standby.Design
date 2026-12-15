@@ -60,7 +60,7 @@ Bekannte Paare aus Verhalten und Aussehen, die einen Namen tragen. Der Name der 
 | Fließtext-Link | navigable | text | verdickte Unterstreichung | `a` mit `href` |
 | Badge | readable | badge | — | Text |
 
-Chip und Badge sind verwandt, aber nicht gleich. Der Chip ist ein kleiner Umschalter, etwa ein Filter, der an oder aus ist. Das Badge hebt nur eine Information als Etikett hervor. Was gleich aussieht, hält der Nutzer für gleichartig. Deshalb sehen die beiden verschieden aus. Das Badge ist schmaler und hat nur ein knappes Padding, der Chip hat die Polsterung eines Bedienelements. So sieht man vor dem Klick, was sich drücken lässt.
+Chip und Badge sind verwandt, aber nicht gleich. Der Chip ist ein kleiner Umschalter, etwa ein Filter, der an oder aus ist. Das Badge hebt nur eine Information als Etikett hervor. Was gleich aussieht, hält der Nutzer für gleichartig. Deshalb sehen die beiden verschieden aus. Das Badge ist schmaler und hat nur ein knappes Padding, der Chip hat die Polsterung eines Bedienelements. So sieht man vor dem Klick, was sich drücken lässt. Alle Badges eines Produkts haben eine Form: gleiche Höhe, gleiches, optisch ausgeglichenes Padding, entweder alle mit Rahmen oder alle ohne.
 
 ## Woran Du den Verstoß erkennst
 

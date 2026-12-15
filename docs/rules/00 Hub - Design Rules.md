@@ -61,9 +61,9 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | [[Layout - Die Titel bilden eine Gliederung]] | universal | Titel als Inhaltsverzeichnis. Titelstufe 1 einmal, nichts doppelt, jede Titelstufe sichtbar |
 | [[Layout - Eine schmale Spalte steht in der Mitte]] | universal | Schmale Spalte mittig, Zurück und Titel an ihrer Kante. Vorgabe 48rem für Formulare |
 | [[Layout - Ein Bedienelement steht bei dem, was es verändert]] | universal | Steuerung steht in der Fläche dessen, was sie verändert |
-| [[Layout - Jeder Textbehälter hält jede Textmenge aus]] | universal | Keine feste Höhe, Schrift relativ, Überlänge bricht um oder wird gekürzt |
-| [[Layout - Erst Abstand, dann Fläche oder Linie]] | universal | Abstand gruppiert. Danach feine Linie für Einträge, Fläche für große Bereiche. Kräftige Linie nur zur Hervorhebung |
-| [[Layout - Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um]] | universal | Layout nach Platz, nicht Gerät. Umbruch bei 320 ohne waagerechtes Scrollen. Abstand zu Systemleisten |
+| [[Layout - Jeder Textbehälter hält jede Textmenge aus]] | universal | Keine feste Höhe, Schrift relativ, Überlänge bricht um oder wird gekürzt. Nichts endet an einer Kante |
+| [[Layout - Erst Abstand, dann Fläche oder Linie]] | universal | Abstand gruppiert, Gleichrangiges gleich weit. Danach feine Linie für Einträge, Fläche für große Bereiche. Kräftige Linie nur zur Hervorhebung |
+| [[Layout - Jede Ansicht folgt dem Platz und bricht bei 320 Pixeln um]] | universal | Layout nach Platz, nicht Gerät. Umbruch bei 320 ohne waagerechtes Scrollen. Abstand zu System- und fixierten Leisten |
 
 ## Fluss
 
@@ -73,7 +73,7 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | [[Fluss - Der Anlass schneidet, die Menge wählt die Form]] | universal | Ein Anlass, ein Abschnitt. Die Menge macht Screens daraus. Nie ein Menü im Menü |
 | [[Fluss - Ein Pop-up unterbricht, es führt nicht]] | universal | Mehr als eine Eingabe oder mehr als ein Hinweis: dann ein eigener Screen |
 | [[Fluss - Leer ist ein Zustand, keine Lücke]] | universal | Drei Sorten leer, drei Antworten. Eine unbeschriebene Fläche ist keine |
-| [[Fluss - Der Platz ist da, bevor die Daten kommen]] | universal | Nichts springt. Unter 200ms gar kein Ladehinweis |
+| [[Fluss - Der Platz ist da, bevor die Daten kommen]] | universal | Nichts springt, auch nicht durch die Scrollleiste. Unter 200ms gar kein Ladehinweis |
 | [[Fluss - Der Zustand der Ansicht steht in der Adresse]] | universal | Filter, Tab, Seite in der URL. Zurück stellt alles wieder her |
 | [[Fluss - Eine Eingabe wechselt nie von selbst den Ort]] | universal | Eine Auswahl allein öffnet keine Seite und sendet nichts ab |
 | [[Fluss - Eine Zeitgrenze warnt vorher]] | universal | Warnung vor Ablauf, Verlängern, Eingaben bleiben |
@@ -116,7 +116,7 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 | [[Bedienung - Der Fokus ist sichtbar und hat immer einen Ort]] | universal | Immer sichtbar, gleich gebaut, nie verdeckt. Nach jedem Wechsel ein festes Ziel |
 | [[Bedienung - Name und Zustand stehen im Code]] | universal | Zugänglicher Name mit sichtbarem Text, Zustand als Attribut |
 | [[Bedienung - Zerstörendes trifft man nicht aus Versehen]] | universal | Nie neben dem Häufigen. Im Dialog Fokus auf Abbrechen, Gegenstand genannt |
-| [[Bedienung - Klickbares hat eine Fläche, und nur Klickbares sieht so aus]] | universal | Echte Trefferfläche, nie unter 24 Pixel. Was nichts tut, sieht nicht klickbar aus |
+| [[Bedienung - Klickbares hat eine Fläche, und nur Klickbares sieht so aus]] | universal | Echte Trefferfläche, nie unter 24 Pixel. Was nichts tut, hebt sich nicht ab und sieht nicht klickbar aus |
 
 ## Formular
 
@@ -140,7 +140,7 @@ Dazu sagt `applies-to`, für welche Techniken eine Regel gedacht ist. Damit läs
 
 | Regel | Scope | Kern |
 |---|---|---|
-| [[Zustand - Rot ist nicht ein Rot]] | universal | Ein Wert kann nicht Text und Fläche zugleich sein. Der Untergrund entscheidet |
+| [[Zustand - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus]] | universal | Ein Wert kann nicht Text und Fläche zugleich sein. Der Untergrund entscheidet. Ein Hinweis bleibt in einer Familie |
 | [[Zustand - Eine Bedeutung, überall gleich]] | universal | Eine Handlung, ein Name, ein Icon. Ein Wert, eine Grenze, überall |
 
 ## Typografie

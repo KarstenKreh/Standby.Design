@@ -100,6 +100,6 @@ WCAG 4.1.3 Status Messages. Vercel › Feedback („Use polite `aria-live` for t
 
 - [[Fluss - Ein Pop-up unterbricht, es führt nicht]]
 - [[Fluss - Leer ist ein Zustand, keine Lücke]]
-- [[Zustand - Rot ist nicht ein Rot]]
+- [[Zustand - Jeder Zustand hat eine Farbfamilie, der Untergrund wählt daraus]]
 - [[Fluss - Der Platz ist da, bevor die Daten kommen]]
 - [[Bedienung - Der Fokus ist sichtbar und hat immer einen Ort]]
