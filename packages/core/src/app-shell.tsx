@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { DesktopToolNav, MobileToolNav, type Tool } from './tool-nav';
 import { PirateFooter } from './pirate-footer';
+import { useFavicon } from './use-favicon';
 
 interface AppShellProps {
   activeTool: Exclude<Tool, 'home'>;
@@ -15,6 +16,8 @@ interface AppShellProps {
  * content column with max-w-7xl, and pirate footer. App-specific content goes in children.
  */
 export function AppShell({ activeTool, hash, children, overflowXHidden }: AppShellProps) {
+  useFavicon(activeTool, hash);
+
   useEffect(() => {
     document.documentElement.classList.add('dark');
   }, []);

@@ -10,7 +10,6 @@ import { CodeExport } from '@/components/code-export';
 import { usePalette } from '@/hooks/use-palette';
 import { useThemeCss } from '@/hooks/use-theme-css';
 import { useThemeStore } from '@/store/theme-store';
-import { useFavicon } from '@/hooks/use-favicon';
 import { hashSync, sharedShape, sharedShapeTokens } from '@/lib/hash-sync';
 import { useCurrentHash } from '@core/use-hash';
 import { pageShareUrl } from '@core/share-link';
@@ -20,11 +19,9 @@ import { ToolHeader, ToolTitle } from '@core/tool-header';
 function App() {
   const palette = usePalette();
   const themeName = useThemeStore((s) => s.themeName);
-  const brandHex = useThemeStore((s) => s.brandHex);
   const hash = useCurrentHash(hashSync);
 
   useThemeCss(palette.brand, palette.surface, palette.neutral);
-  useFavicon(brandHex);
 
   const handleShare = useCallback(() => {
     const url = pageShareUrl(window.location.origin + window.location.pathname, hash);

@@ -69,6 +69,9 @@ file is the how-to-not-get-stuck.
   `resolveDesignSystem` (`design-system.ts`). Defaults per tool sit next to
   the codec in `packages/core/src/url-state/*.ts`. Rebuild the MCP server
   (`packages/mcp-server: npm run build`) after generator changes.
+- The tab icon of every tool comes from `packages/core/src/favicon.ts` and takes the
+  brand color from the hash (`useFavicon` in `AppShell`). The static icons in the
+  HTML files are the same output in the default color; `favicon.test.ts` compares them.
 - Each tool app syncs its store with the URL hash in `src/lib/hash-sync.ts`
   (`startHashSync` from `@core/hash-sync`), before the first render.
 - `color-react` has snapshot tests covering export output: review the diff

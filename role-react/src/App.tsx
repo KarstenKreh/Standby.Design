@@ -35,12 +35,7 @@ function App() {
       <ToolHeader
         tool="role"
         title={<ToolTitle>Role</ToolTitle>}
-        description={(
-          <>
-            See how your palette, shape and motion draw every state, from hover to invalid.
-            {theme.themeName ? <> Themed from <span className="text-foreground font-medium">{theme.themeName}</span>.</> : null}
-          </>
-        )}
+        description="See how your palette, shape and motion draw every state, from hover to invalid."
         action={(
           <button
             onClick={handleShare}
