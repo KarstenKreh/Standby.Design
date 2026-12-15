@@ -36,12 +36,12 @@ Then the command installs the package as a dev dependency, with the fixed versio
 - The `standbyDesignLint` settings in `package.json`, if they are missing.
 - The entry `.design-review/` in `.gitignore`.
 
-Run the same command again to update everything to the latest version. It never adds anything twice. Hooks from other tools and your own text in `CLAUDE.md` or `AGENTS.md` stay as they are. `init` only replaces its own hook entry, its own line in the pre-commit file and its own block between the markers `<!-- standby-design-lint:start -->` and `<!-- standby-design-lint:end -->`. The workflow file and the skill are written anew on each run, so local changes to these two files are lost. The workflow installs the dependencies from the lockfile and runs the installed version, so it never fetches a package past the lockfile.
+Run the same command again to update everything to the latest version. It never adds anything twice. Hooks from other tools and your own text in `CLAUDE.md` or `AGENTS.md` stay as they are. `init` only replaces its own hook entry, its own line in the pre-commit file and its own block between the markers `<!-- standby-design-lint:start -->` and `<!-- standby-design-lint:end -->`. The skill is written anew on each run, so local changes to it are lost. The workflow file carries a checksum in its first line: `init` updates it only while it is unchanged. A workflow you adjusted, for example with pinned actions or `permissions`, stays as it is, and the report says so. To get the template again, delete the file and run `init`. The workflow installs the dependencies from the lockfile and runs the installed version, so it never fetches a package past the lockfile.
 
 ### What init does in special cases
 
 - `init` uses the package manager of the project (npm, pnpm, yarn or bun). `--no-install` skips the install. If the project already has the version that runs `init`, nothing is installed.
-- **Minimum release age.** If the project only allows packages of a certain age (`minimumReleaseAge` in `pnpm-workspace.yaml`, `minimum-release-age` or npm's `min-release-age` in `.npmrc`), `init` asks the registry for the release dates before it changes anything. If the version that runs is too young, `init` installs the newest allowed version through the package manager and lets that version set up the project. If no allowed version can do this, `init` changes nothing and names the date from which the update works. No path goes around the lockfile, the age gate or `trustPolicy`. An entry for `standby-design-lint` in `minimumReleaseAgeExclude` lifts the gate.
+- **Minimum release age.** If the project only allows packages of a certain age (`minimumReleaseAge` in `pnpm-workspace.yaml`, `minimum-release-age` or npm's `min-release-age` in `.npmrc`), `init` asks the registry for the release dates before it changes anything. If the version that runs is too young, `init` installs the newest allowed version through the package manager and lets that version set up the project. If no allowed version can do this, `init` changes nothing and names the date from which the update works. No path goes around the lockfile, the age gate or `trustPolicy`. An entry for `standby-design-lint` in `minimumReleaseAgeExclude` lifts the gate, an entry such as `standby-design-lint@0.5.2` lifts it for this version only.
 - If `.claude` is a symlink, for example to `.agents`, the hook and the skill go into the folder it points to. This also holds in a checkout where Git wrote the symlink as a text file (`core.symlinks=false`, common on Windows). The report names the real folder.
 - `init` adds `vue-eslint-parser` if `package.json` declares `vue` or `nuxt`, or if Git tracks `.vue` files.
 - The pre-commit hook goes into `.husky/pre-commit` if the project uses husky. Otherwise it goes into the Git hooks folder. Without a Git repository, `init` skips it. Git worktrees share this folder, so `init` in one worktree sets the hook for all of them. Worktrees without the package skip the check.
@@ -49,7 +49,7 @@ Run the same command again to update everything to the latest version. It never 
 - The pre-commit line goes before a closing `exit` line of the hook file, so it runs. An empty `.husky/pre-commit` gets this one line and still never blocks a commit.
 - The CI workflow is only created if the project has a `.github` folder. It uses the package manager of the project (`npm ci`, `pnpm install --frozen-lockfile`, `yarn install --immutable` or `bun install --frozen-lockfile`) and the Node version from `.nvmrc` or `.node-version`, otherwise Node 22. It runs only the design rules, never the lint or check script of the project. If GitHub rejects the push because of the workflow file, run `gh auth refresh -s workflow`.
 - The rules block always goes into `AGENTS.md`, which Cursor, Codex and others read. If `CLAUDE.md` is missing, `init` creates one that imports `AGENTS.md` with `@AGENTS.md`. If `CLAUDE.md` exists and does not import `AGENTS.md`, it gets the block too. The block names the exception comment that works on the way of the project.
-- If the project keeps its own copy of the rules, name the file in `rulesFile` (see [Settings](#settings)). The block then says that this file counts and that `get_design_rules` is the reference.
+- If the project keeps its own copy of the rules, name the file in `rulesFile` (see [Settings](#settings)). The block then says that this file counts and that `get_design_rules` is the reference. It leaves out the note on `text-role-*`, because text roles are then up to that file.
 
 ### Update through an agent
 
@@ -373,7 +373,7 @@ The three titles sit two steps apart on the type scale.
 <!-- standby-design-lint:end -->
 ```
 
-On the Biome way, the second point names `// biome-ignore lint/plugin: <reason>` as the exception and says that `eslint-disable` does nothing in the project. If the project tracks `.astro` files, it also names the HTML comment. With `rulesFile` set, it names that file as the source that counts.
+On the Biome way, the second point names `// biome-ignore lint/plugin: <reason>` as the exception and says that `eslint-disable` does nothing in the project. If the project tracks `.astro` files, it also names the HTML comment. With `rulesFile` set, it names that file as the source that counts, and the first point leaves out the note on `text-role-*`.
 
 ## Commands
 

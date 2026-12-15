@@ -123,6 +123,16 @@ describe('init in a Biome project', () => {
     assert.match(read(project, 'AGENTS.md'), /Für dieses Projekt gelten die Regeln in `docs\/design\/README\.md`\..*gilt die Datei im Projekt\./);
   });
 
+  it('leaves the text roles to the rules file of the project', () => {
+    write(project, 'package.json', JSON.stringify({ name: 'mono', devDependencies: { '@biomejs/biome': '2.6.8' }, standbyDesignLint: { engine: 'biome', rulesFile: 'docs/design/README.md' } }));
+    runInit(project);
+    const first = read(project, 'AGENTS.md');
+    assert.doesNotMatch(first, /text-role/);
+    runInit(project);
+    assert.equal(read(project, 'AGENTS.md'), first);
+    assert.match(agentBlock({ route: 'biome' }), /text-role-\*/);
+  });
+
   it('writes through a .claude symlink into the folder it points to', () => {
     mkdirSync(path.join(project, '.agents'));
     symlinkSync('.agents', path.join(project, '.claude'), 'junction');
@@ -191,6 +201,11 @@ describe('minimumReleaseAge', () => {
     assert.equal(releaseAgeGate(project, 'pnpm'), null);
     write(project, 'pnpm-workspace.yaml', `${WORKSPACE}minimumReleaseAgeExclude:\n  - '@types/*'\n`);
     assert.equal(releaseAgeGate(project, 'pnpm').minutes, 10080);
+    write(project, 'pnpm-workspace.yaml', `${WORKSPACE}minimumReleaseAgeExclude:\n  - electron@45.0.0\n  - standby-design-lint@0.5.1\n`);
+    assert.equal(releaseAgeGate(project, 'pnpm', '0.5.1'), null);
+    assert.equal(releaseAgeGate(project, 'pnpm', '0.5.2').minutes, 10080);
+    write(project, 'pnpm-workspace.yaml', `${WORKSPACE}minimumReleaseAgeExclude:\n  - standby-design-lint@0.5.1 || 0.5.2\n`);
+    assert.equal(releaseAgeGate(project, 'pnpm', '0.5.2'), null);
     write(project, '.npmrc', 'min-release-age=3\n');
     assert.equal(releaseAgeGate(project, 'npm').minutes, 3 * 24 * 60);
     assert.equal(releaseAgeGate(project, 'yarn'), null);
@@ -231,6 +246,13 @@ describe('minimumReleaseAge', () => {
     assert.match(commands[1], /node_modules[\\/]standby-design-lint[\\/]bin[\\/]standby-design-lint\.js init$/);
     assert.match(result.delegated, /Eingerichtet ist 9\.0\.0, die neueste erlaubte Version\./);
     assert.equal(existsSync(path.join(project, 'AGENTS.md')), false);
+  });
+
+  it('runs through when the project excludes exactly the running version', () => {
+    write(project, 'pnpm-workspace.yaml', `${WORKSPACE}minimumReleaseAgeExclude:\n  - electron@45.0.0\n  - standby-design-lint@${version}\n`);
+    const result = initProject(project, { times: times({ '0.4.0': 30, [version]: 2 }), now: NOW, run });
+    assert.deepEqual(commands, [`pnpm add -D -w -E standby-design-lint@${version}`]);
+    assert.equal(result.delegated, undefined);
   });
 
   it('stops before it writes anything when the package manager refuses the install', () => {
