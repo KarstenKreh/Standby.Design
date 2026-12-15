@@ -44,7 +44,7 @@ function App() {
         action={(
           <button
             onClick={handleShare}
-            className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-caption font-medium cursor-pointer transition-colors"
+            className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-caption font-medium cursor-pointer transition-opacity hover:opacity-90"
           >
             {copied ? 'Copied!' : 'Share Config'}
           </button>
