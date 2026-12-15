@@ -41,7 +41,7 @@ function NavLink({ tool, activeTool, hash, className }: {
       className={`flex flex-col items-center gap-1 rounded-lg px-0.5 py-2 text-caption font-medium transition-colors ${
         isActive
           ? 'bg-tool-surface text-foreground'
-          : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
       } ${className || ''}`}
       aria-current={isActive ? 'page' : undefined}
     >
@@ -57,7 +57,7 @@ export function DesktopToolNav({ activeTool, hash }: ToolNavProps) {
       {/* Home */}
       <a
         href={toolUrl('home')}
-        className="flex flex-col items-center gap-1 rounded-lg px-0.5 py-2 text-caption font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors mb-1"
+        className="flex flex-col items-center gap-1 rounded-lg px-0.5 py-2 text-caption font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors mb-1"
       >
         <ToolIcon tool="home" className="size-5" />
         Home
@@ -84,7 +84,7 @@ export function DesktopToolNav({ activeTool, hash }: ToolNavProps) {
 
 export function MobileToolNav({ activeTool, hash }: ToolNavProps) {
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center bg-background/95 backdrop-blur border-t border-border px-1 py-1 safe-bottom">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center bg-background border-t border-border px-1 py-1 safe-bottom">
       {[...tools, systemTool].map((tool) => (
         <NavLink key={tool.key} tool={tool} activeTool={activeTool} hash={hash} className="min-w-0 max-w-18 flex-1 max-[25rem]:tracking-tighter" />
       ))}
