@@ -66,6 +66,20 @@ export function spaceRatioLabel(state: Pick<SpaceUrlState, 'spacingMode' | 'spac
 
 const SOURCE = 'standby.design/space';
 
+/** Spacing by relation: what a gap separates decides the step, not the size it should look like. */
+export const SPACE_RELATIONS: { name: string; step: string; usage: string }[] = [
+  { name: 'within', step: '3xs', usage: 'Stacked parts of one thing: title to subtitle, label to field' },
+  { name: 'inline', step: '2xs', usage: 'Neighbours in one row: chips, buttons, tags' },
+  { name: 'sibling', step: 'sm', usage: 'Peer blocks stacked: field to field, entry to entry' },
+  { name: 'group', step: 'lg', usage: 'Between groups: billing and shipping address, form and actions' },
+  { name: 'section', step: '2xl', usage: 'Between sections of a page' },
+];
+
+function spaceRelations(spacingTokens: SpacingToken[]) {
+  const names = new Set(spacingTokens.map((t) => t.name));
+  return SPACE_RELATIONS.filter((r) => names.has(r.step));
+}
+
 export function spaceOptsFromState(state: SpaceUrlState, spacingTokens: SpacingToken[] = spacingTokensFor(state)): SpaceExportOptions {
   return {
     spacingTokens,
@@ -93,6 +107,11 @@ export function generateSpaceCss(opts: SpaceExportOptions): string {
   css += `  /* Spacing Scale */\n`;
   for (const t of spacingTokens) {
     css += `  --space-${t.name}: ${t.rem}rem;\n`;
+  }
+  const relations = spaceRelations(spacingTokens);
+  if (relations.length > 0) {
+    css += `\n  /* Spacing by relation — pick by what the gap separates */\n`;
+    for (const r of relations) css += `  --space-${r.name}: var(--space-${r.step});\n`;
   }
 
   css += `\n  /* Breakpoints */\n`;
@@ -131,6 +150,11 @@ export function generateSpaceTailwind(opts: SpaceExportOptions): string {
 
   for (const t of spacingTokens) {
     css += `  --spacing-${t.name}: ${t.rem}rem;\n`;
+  }
+  const relations = spaceRelations(spacingTokens);
+  if (relations.length > 0) {
+    css += `\n  /* Spacing by relation — gap-within, gap-inline, gap-sibling, gap-group, gap-section */\n`;
+    for (const r of relations) css += `  --spacing-${r.name}: var(--spacing-${r.step});\n`;
   }
 
   const shadowed = spacingTokens.filter((t) => t.name in TW_DEFAULT_CONTAINER_SCALE);
@@ -178,6 +202,9 @@ export function spaceDesignTokens(opts: SpaceExportOptions): Record<string, unkn
   for (const t of opts.spacingTokens) {
     spacing[t.name] = { $type: 'dimension', $value: `${t.rem}rem` };
   }
+  for (const r of spaceRelations(opts.spacingTokens)) {
+    spacing[r.name] = { $type: 'dimension', $value: `{spacing.${r.step}}`, $description: r.usage };
+  }
 
   const breakpoint: Record<string, unknown> = {};
   for (const b of sortBreakpoints(opts.breakpoints)) {
@@ -221,6 +248,17 @@ export function generateSpaceLlmBriefing(opts: SpaceExportOptions): string {
     md += `| --space-${t.name} | ${t.rem}rem | ${t.px}px |\n`;
   }
 
+  const relations = spaceRelations(spacingTokens);
+  if (relations.length > 0) {
+    const byName = new Map(spacingTokens.map((t) => [t.name, t]));
+    md += `\n## Spacing by Relation\n\n`;
+    md += `Pick a gap by what it separates, not by the size it should look like. Same relation, same gap.\n\n`;
+    md += `| Token | Points to | px | Use for |\n`;
+    md += `|-------|-----------|----|---------|\n`;
+    for (const r of relations) md += `| --space-${r.name} | --space-${r.step} | ${byName.get(r.step)!.px}px | ${r.usage} |\n`;
+    md += `\nA control that belongs to a whole block (a card's button) sits at least \`--space-sibling\` from the block's last part. Padding inside cards, rows and badges is not part of this ladder: vertical padding is set optically smaller than horizontal (e.g. 14 / 16). Icon-to-text gaps are set per icon, not from this ladder.\n`;
+  }
+
   md += `\n## Breakpoints\n\n`;
   md += `| Name | Min Width |\n`;
   md += `|------|-----------|\n`;
@@ -243,7 +281,7 @@ export function generateSpaceLlmBriefing(opts: SpaceExportOptions): string {
 
   md += `\n## Usage\n\n`;
   md += `Use the CSS custom properties from the CSS or Tailwind export.\n`;
-  md += `Spacing tokens follow a ${ratioLabel} scale suitable for margins, padding, and gap values.\n`;
+  md += `Spacing tokens follow a ${ratioLabel} scale suitable for margins, padding, and gap values. For gaps between elements, prefer the relation tokens above over raw scale steps.\n`;
   md += `Combine with color tokens from standby.design/color, type tokens from standby.design/type, and shape tokens from standby.design/shape.\n`;
 
   if (includeReciprocals) {
