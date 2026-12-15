@@ -353,6 +353,9 @@ export function generateSemantic(
     [null as unknown as string, null, 'Border / Input / Ring'],
     ['border', 'surface', 300], ['border-muted', 'surface', 200],
     ['input', 'surface', 300], ['input-hover', 'surface', 400], ringLight,
+    [null as unknown as string, null, 'Selection / Grip'],
+    ['selection', '#direct', 'var(--primary)'], ['selection-foreground', '#direct', 'var(--primary-foreground)'],
+    ['grip', 'surface', 400],
     [null as unknown as string, null, 'Sidebar'],
     ['sidebar', 'surface', 25], ['sidebar-foreground', 'surface', 975],
     sbPrimLight, sbPrimFgLight,
@@ -392,6 +395,9 @@ export function generateSemantic(
     [null as unknown as string, null, 'Border / Input / Ring'],
     ['border', 'surface', 600], ['border-muted', 'surface', 700],
     ['input', 'surface', 600], ['input-hover', 'surface', 500], ringDark,
+    [null as unknown as string, null, 'Selection / Grip'],
+    ['selection', '#direct', 'var(--primary)'], ['selection-foreground', '#direct', 'var(--primary-foreground)'],
+    ['grip', 'surface', 400],
     [null as unknown as string, null, 'Sidebar'],
     ['sidebar', 'surface', 825], ['sidebar-foreground', 'surface', 25],
     sbPrimDark, sbPrimFgDark,
@@ -554,6 +560,8 @@ ${pinnedNote}${pinnedContrastWarning}${fillWarningBlock}
 | \`--input\` | surface-300 | surface-600 | Form-control borders (input, select, textarea) |
 | \`--input-hover\` | surface-400 | surface-500 | Form-control border on hover — one rung stronger, still neutral |
 | \`--ring\` | brand-600 | brand-400 | Focus rings — brand-colored, so focus never reads as "the border got darker" |
+| \`--selection\` | = \`--primary\` | = \`--primary\` | Text selection (\`::selection\`), paired with \`--selection-foreground\` |
+| \`--grip\` | surface-400 | surface-400 | Anything you grab and drag: scrollbar thumb, drawer handle, resize handle. At least 3:1 on background and card — a grip is not a border |
 
 ### Sidebar
 
@@ -585,7 +593,8 @@ ${accentPalettes.map(a => `- **${a.name}** (\`--${a.cssName}\`): \`-foreground\`
 5. **Borders**: Default to \`--border-muted\` for subtle separation (dividers, table rows). Use \`--border\` for visible borders (cards, panels). Form controls (\`input\`, \`select\`, \`textarea\`) always use \`--input\` — never \`--border\`.
 6. **Colored text**: For links, icons, and indicators placed directly on \`--background\` or \`--card\`, use \`--primary-emphasis\` / \`--destructive-emphasis\` / \`--{name}-emphasis\` — never the button colors (\`--primary\`, 600/400 steps), which may lack text contrast there.
 7. **Hover and pressed**: Filled controls use \`--primary-hover\` / \`--primary-pressed\`, \`--destructive-hover\` / \`--destructive-pressed\` and \`--{name}-hover\` / \`--{name}-pressed\`. Hover is one rung **lighter** (the element comes toward the pointer), pressed is one rung **darker** (it sinks in) — in light and dark mode alike, because the light does not change with the mode. Never build states from opacity (\`bg-primary/90\`) or a translucent veil. A persistent state (selected, current, on) switches the palette instead, e.g. to \`--primary-subtle\`.
-8. **Shadows and radii**: see standby.design/shape for hue-matched shadow tokens and border-radius scales.
+8. **Browser chrome**: The CSS export ends with a small \`@layer base\` block that colors text selection (\`--selection\`) and the scrollbar thumb (\`--grip\`). Keep it. Drawer handles and resize grips use \`--grip\` too, never \`--border\`.
+9. **Shadows and radii**: see standby.design/shape for hue-matched shadow tokens and border-radius scales.
 
 ## Primitive Scale Reference
 
@@ -646,8 +655,20 @@ export function colorSemanticExport(state: ColorSeedState, pal: ThemePalettes): 
   );
 }
 
+export const COLOR_BASE_CSS = `/* Browser chrome — text selection and scrollbar follow the theme */
+@layer base {
+  ::selection {
+    background-color: var(--selection);
+    color: var(--selection-foreground);
+  }
+  html {
+    scrollbar-color: var(--grip) transparent;
+  }
+}
+`;
+
 export function colorCssExport(state: ColorSeedState, pal: ThemePalettes): string {
-  return colorPrimitivesExport(state, pal, 'oklch') + '\n' + colorSemanticExport(state, pal);
+  return colorPrimitivesExport(state, pal, 'oklch') + '\n' + colorSemanticExport(state, pal) + '\n' + COLOR_BASE_CSS;
 }
 
 export function generateColorThemeInline(semanticCss: string): string {
