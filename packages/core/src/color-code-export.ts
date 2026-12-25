@@ -2,6 +2,7 @@
 
 import { hexToOklch, contrastRatio, invertHex } from './color-math';
 import type { PaletteEntry } from './palette';
+import { INPUT_STEPS } from './input-steps';
 import { stateLadder, type StateToken } from './state-ladder';
 import { encodeState as encodeColorState, type DecodedState as ColorSeedState, type FgContrastMode } from './url-state/color';
 import type { AccentPalette, ThemePalettes } from './theme-palettes';
@@ -352,7 +353,7 @@ export function generateSemantic(
     ['destructive-border', 'error-surface', 300],
     [null as unknown as string, null, 'Border / Input / Ring'],
     ['border', 'surface', 300], ['border-muted', 'surface', 200],
-    ['input', 'surface', 300], ['input-hover', 'surface', 400], ringLight,
+    ['input', 'surface', INPUT_STEPS.light.rest], ['input-hover', 'surface', INPUT_STEPS.light.hover], ringLight,
     [null as unknown as string, null, 'Selection / Grip'],
     ['selection', '#direct', 'var(--primary)'], ['selection-foreground', '#direct', 'var(--primary-foreground)'],
     ['grip', 'surface', 400],
@@ -394,7 +395,7 @@ export function generateSemantic(
     ['destructive-border', 'error-surface', 700],
     [null as unknown as string, null, 'Border / Input / Ring'],
     ['border', 'surface', 600], ['border-muted', 'surface', 700],
-    ['input', 'surface', 600], ['input-hover', 'surface', 500], ringDark,
+    ['input', 'surface', INPUT_STEPS.dark.rest], ['input-hover', 'surface', INPUT_STEPS.dark.hover], ringDark,
     [null as unknown as string, null, 'Selection / Grip'],
     ['selection', '#direct', 'var(--primary)'], ['selection-foreground', '#direct', 'var(--primary-foreground)'],
     ['grip', 'surface', 400],
@@ -443,7 +444,7 @@ export function generateSemantic(
       [`${n}-emphasis`, n, 700],
       [null as unknown as string, null, 'Border / Input / Ring'],
       [`${n}-border`, `${n}-surface`, 300], [`${n}-border-muted`, `${n}-surface`, 200],
-      [`${n}-input`, `${n}-surface`, 300], [`${n}-input-hover`, `${n}-surface`, 400], [`${n}-ring`, n, 600],
+      [`${n}-input`, `${n}-surface`, INPUT_STEPS.light.rest], [`${n}-input-hover`, `${n}-surface`, INPUT_STEPS.light.hover], [`${n}-ring`, n, 600],
     ]);
     const accentDark = buildBlock('.dark', [
       [null as unknown as string, null, `${entry.name} — dark`],
@@ -464,7 +465,7 @@ export function generateSemantic(
       [`${n}-emphasis`, n, 300],
       [null as unknown as string, null, 'Border / Input / Ring'],
       [`${n}-border`, `${n}-surface`, 600], [`${n}-border-muted`, `${n}-surface`, 700],
-      [`${n}-input`, `${n}-surface`, 600], [`${n}-input-hover`, `${n}-surface`, 500], [`${n}-ring`, n, 400],
+      [`${n}-input`, `${n}-surface`, INPUT_STEPS.dark.rest], [`${n}-input-hover`, `${n}-surface`, INPUT_STEPS.dark.hover], [`${n}-ring`, n, 400],
     ]);
     accentBlocks += `\n/* ${entry.name} Accent — semantic tokens */\n` + accentRoot + '\n' + accentDark;
   });
@@ -555,10 +556,10 @@ ${pinnedNote}${pinnedContrastWarning}${fillWarningBlock}
 | \`--destructive-subtle\` | error-100 | error-850 | Inline errors, alert backgrounds |
 | \`--destructive-emphasis\` | error-700 | error-300 | Error text and icons on background |
 | \`--destructive-border\` | error-surface-300 | error-surface-700 | Error borders |
-| \`--border\` | surface-300 | surface-600 | Default borders |
+| \`--border\` | surface-300 | surface-600 | Default borders, outline buttons and outline toggles |
 | \`--border-muted\` | surface-200 | surface-700 | Subtle separators |
-| \`--input\` | surface-300 | surface-600 | Form-control borders (input, select, textarea) |
-| \`--input-hover\` | surface-400 | surface-500 | Form-control border on hover — one rung stronger, still neutral |
+| \`--input\` | surface-${INPUT_STEPS.light.rest} | surface-${INPUT_STEPS.dark.rest} | Border of everything you fill in or tick: input, select, textarea, checkbox, radio button. At least 3:1 on background, card and elevated |
+| \`--input-hover\` | surface-${INPUT_STEPS.light.hover} | surface-${INPUT_STEPS.dark.hover} | The same border on hover — one rung stronger, still neutral |
 | \`--ring\` | brand-600 | brand-400 | Focus rings — brand-colored, so focus never reads as "the border got darker" |
 | \`--selection\` | = \`--primary\` | = \`--primary\` | Text selection (\`::selection\`), paired with \`--selection-foreground\` |
 | \`--grip\` | surface-400 | surface-400 | Anything you grab and drag: scrollbar thumb, drawer handle, resize handle. At least 3:1 on background and card — a grip is not a border |
@@ -590,7 +591,7 @@ ${accentPalettes.map(a => `- **${a.name}** (\`--${a.cssName}\`): \`-foreground\`
 2. **Tailwind v4**: The Tailwind export ends with an \`@theme inline\` block that maps every semantic token to a color utility (\`bg-primary\`, \`text-foreground\`, \`border-border-muted\` …). Paste it after the semantic tokens. The plain CSS export works without Tailwind.
 3. **Dark mode**: Add \`.dark\` to \`<html>\` or a container. All semantic tokens remap automatically.
 4. **Surface depth — three levels, never more**: \`--background\` (the page) → \`--card\` (sits on the page) → \`--elevated\` (sits on a card: input fills, lists inside cards, dropdowns, selected rows). Each level is exactly one step lighter than the one below it, in both light and dark mode. Depth does not stack: a field inside a list inside a card still uses \`--elevated\`, not a fourth tone. \`--muted\` runs the other way (recessed, one step darker than \`--card\`) and is not part of the ladder.
-5. **Borders**: Default to \`--border-muted\` for subtle separation (dividers, table rows). Use \`--border\` for visible borders (cards, panels). Form controls (\`input\`, \`select\`, \`textarea\`) always use \`--input\` — never \`--border\`.
+5. **Borders**: Default to \`--border-muted\` for subtle separation (dividers, table rows). Use \`--border\` for visible borders (cards, panels) and for outline buttons and outline toggles. Everything you fill in or tick (\`input\`, \`select\`, \`textarea\`, checkbox, radio button) uses \`--input\` — never \`--border\`. An empty checkbox or radio button keeps that neutral border; \`--primary\` appears only once it is checked.
 6. **Colored text**: For links, icons, and indicators placed directly on \`--background\` or \`--card\`, use \`--primary-emphasis\` / \`--destructive-emphasis\` / \`--{name}-emphasis\` — never the button colors (\`--primary\`, 600/400 steps), which may lack text contrast there.
 7. **Hover and pressed**: Filled controls use \`--primary-hover\` / \`--primary-pressed\`, \`--destructive-hover\` / \`--destructive-pressed\` and \`--{name}-hover\` / \`--{name}-pressed\`. Hover is one rung **lighter** (the element comes toward the pointer), pressed is one rung **darker** (it sinks in) — in light and dark mode alike, because the light does not change with the mode. Never build states from opacity (\`bg-primary/90\`) or a translucent veil. A persistent state (selected, current, on) switches the palette instead, e.g. to \`--primary-subtle\`.
 8. **Browser chrome**: The CSS export ends with a small \`@layer base\` block that colors text selection (\`--selection\`) and the scrollbar thumb (\`--grip\`). Keep it. Drawer handles and resize grips use \`--grip\` too, never \`--border\`.

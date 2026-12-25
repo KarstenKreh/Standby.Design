@@ -255,7 +255,7 @@ function PreviewPanel({ isDark }: { isDark: boolean }) {
               outline: ring.outline,
               outlineOffset: ring.outlineOffset,
               color: colors.textMuted,
-              ...(store.borderEnabled && { border: `${store.borderWidth}px solid ${isNeobrutalism ? brutalistBorderFor(colors.card) : colors.borderMuted}` }),
+              ...(store.borderEnabled && { border: `${store.borderWidth}px solid ${isNeobrutalism ? brutalistBorderFor(colors.card) : colors.input}` }),
               ...(ring.borderColor && { border: `${store.borderEnabled ? store.borderWidth : 1}px solid ${ring.borderColor}` }),
             }}
           >

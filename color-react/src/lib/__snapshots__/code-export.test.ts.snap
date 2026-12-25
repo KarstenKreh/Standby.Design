@@ -190,8 +190,8 @@ exports[`generateSemantic > snapshot stability 1`] = `
   /* Border / Input / Ring */
   --border: var(--color-surface-300);
   --border-muted: var(--color-surface-200);
-  --input: var(--color-surface-300);
-  --input-hover: var(--color-surface-400);
+  --input: var(--color-surface-400);
+  --input-hover: var(--color-surface-500);
   --ring: var(--color-brand-600);
   /* Selection / Grip */
   --selection: var(--primary);
@@ -250,8 +250,8 @@ exports[`generateSemantic > snapshot stability 1`] = `
   /* Border / Input / Ring */
   --border: var(--color-surface-600);
   --border-muted: var(--color-surface-700);
-  --input: var(--color-surface-600);
-  --input-hover: var(--color-surface-500);
+  --input: var(--color-surface-400);
+  --input-hover: var(--color-surface-300);
   --ring: var(--color-brand-400);
   /* Selection / Grip */
   --selection: var(--primary);

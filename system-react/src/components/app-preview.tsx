@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { PaletteEntry } from '@core/palette';
+import { INPUT_STEPS } from '@core/input-steps';
 import type { ThemePalettes, AccentPalette } from '@core/theme-palettes';
 import type { ComputedLevel } from '@core/scale';
 import type { SpacingToken } from '@core/spacing';
@@ -221,7 +222,7 @@ function buildTokens(
     destructiveSecondaryFg: secondaryFg(destructiveSecondaryHex, error),
     border: dark ? p(surface, 600) : p(surface, 300),
     borderMuted: dark ? p(surface, 700) : p(surface, 200),
-    input: dark ? p(surface, 600) : p(surface, 300),
+    input: p(surface, INPUT_STEPS[dark ? 'dark' : 'light'].rest),
     radius, borderW, shadow, shadowSm, shadowInset, isNeomorph,
     isGlass,
     isNeobrutalism,

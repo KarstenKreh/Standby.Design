@@ -26,7 +26,7 @@ export function RingControls() {
 
       <div className="space-y-1">
         <span className="text-caption font-medium text-muted-foreground">Style</span>
-        <div className="flex w-full rounded-md border border-input overflow-hidden">
+        <div className="flex w-full rounded-md border border-border overflow-hidden">
           {RING_STYLES.map(({ value, label, hint }) => (
             <button
               key={value}
@@ -35,7 +35,7 @@ export function RingControls() {
               onClick={() => setRingStyle(value)}
               className={cn(
                 'flex-1 px-2.5 py-1 text-caption font-medium transition-colors cursor-pointer',
-                'border-r border-input last:border-r-0',
+                'border-r border-border last:border-r-0',
                 ringStyle === value
                   ? 'bg-primary text-primary-foreground'
                   : 'hover:bg-muted',

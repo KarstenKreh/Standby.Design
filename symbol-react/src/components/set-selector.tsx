@@ -82,14 +82,14 @@ export function SetSelector() {
       {activeFamily.variants.length > 1 && (
         <div className="space-y-1.5">
           <span className="text-caption font-medium">Style</span>
-          <div className="flex rounded-md border border-input overflow-hidden">
+          <div className="flex rounded-md border border-border overflow-hidden">
             {activeFamily.variants.map((variant) => (
               <button
                 key={variant.id}
                 onClick={() => setSelectedSet(variant.id)}
                 className={cn(
                   'flex-1 px-2 py-1.5 text-caption font-medium transition-colors cursor-pointer',
-                  'border-r border-input last:border-r-0',
+                  'border-r border-border last:border-r-0',
                   variant.id === activeVariantId
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground',

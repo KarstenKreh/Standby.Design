@@ -242,7 +242,7 @@ assert(semantic.includes('--destructive-subtle: var(--color-error-100)'), 'Light
 assert(semantic.includes('--destructive-border: var(--color-error-surface-300)'), 'Light: destructive-border = error-surface-300');
 assert(semantic.includes('--border: var(--color-surface-300)'), 'Light: border = surface-300');
 assert(semantic.includes('--border-muted: var(--color-surface-200)'), 'Light: border-muted = surface-200');
-assert(semantic.includes('--input: var(--color-surface-300)'), 'Light: input = surface-300');
+assert(semantic.includes('--input: var(--color-surface-400)'), 'Light: input = surface-400');
 assert(semantic.includes('--ring: var(--color-surface-400)'), 'Light: ring = surface-400');
 
 // Dark mode checks (in .dark block)
@@ -258,7 +258,7 @@ assert(darkBlock.includes('--accent: var(--color-brand-800)'), 'Dark: accent = b
 assert(darkBlock.includes('--destructive: var(--color-error-400)'), 'Dark: destructive = error-400');
 assert(darkBlock.includes('--border: var(--color-surface-600)'), 'Dark: border = surface-600');
 assert(darkBlock.includes('--border-muted: var(--color-surface-700)'), 'Dark: border-muted = surface-700');
-assert(darkBlock.includes('--input: var(--color-surface-700)'), 'Dark: input = surface-700');
+assert(darkBlock.includes('--input: var(--color-surface-400)'), 'Dark: input = surface-400');
 assert(darkBlock.includes('--ring: var(--color-surface-500)'), 'Dark: ring = surface-500');
 
 section('3c. Semantic — Dark elevation order');
