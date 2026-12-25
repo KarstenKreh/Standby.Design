@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { PaletteEntry } from '@core/palette';
+import { INPUT_STEPS } from '@core/input-steps';
 import type { AccentPalette } from '@/hooks/use-palette';
 import type { FgContrastMode } from '@/store/theme-store';
 import type { ShapeUrlState, RingStyle } from '@core/url-state/shape';
@@ -9,7 +10,7 @@ import { generateShadows, type ShadowConfig } from '@core/shadows';
 import { LiquidGlass } from '@core/liquid-glass';
 import { BrutalistEcho, deriveBorderFromBg } from '@core/brutalist-echo';
 import { PanelSvg } from '@/components/panel-svg';
-import { Sun, Moon, SunDim, MoonStar } from 'lucide-react';
+import { Check, Sun, Moon, SunDim, MoonStar } from 'lucide-react';
 
 const microText = { fontSize: '0.6923rem', lineHeight: 1.4 } as const;
 
@@ -62,6 +63,7 @@ interface PanelConfig {
   isDark: boolean;
   cardHex: string;
   elevatedHex: string;
+  inputHex: string;
   inputHoverHex: string;
   mutedHex: string;
   mutedFgHex: string;
@@ -128,6 +130,45 @@ function PreviewField({
   );
 }
 
+interface PreviewCheckboxProps {
+  bgHex: string;
+  borderHex: string;
+  hoverBorderHex: string;
+  checkedBgHex: string;
+  checkedFgHex: string;
+  borderWidth: number;
+  radius: number;
+}
+
+function PreviewCheckbox({ bgHex, borderHex, hoverBorderHex, checkedBgHex, checkedFgHex, borderWidth, radius }: PreviewCheckboxProps) {
+  const [checked, setChecked] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const edgeHex = checked ? checkedBgHex : hovered ? hoverBorderHex : borderHex;
+
+  return (
+    <span
+      className="relative inline-flex size-4 shrink-0 items-center justify-center has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        backgroundColor: checked ? checkedBgHex : bgHex,
+        border: `${borderWidth}px solid ${edgeHex}`,
+        borderRadius: radius,
+        color: checkedFgHex,
+        outlineColor: checkedBgHex,
+      }}
+    >
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => setChecked(e.target.checked)}
+        className="absolute inset-0 m-0 size-full cursor-pointer opacity-0"
+      />
+      {checked && <Check size={12} aria-hidden />}
+    </span>
+  );
+}
+
 function getPanelConfig(
   panelType: SurfacePanelProps['panelType'],
   palette: Record<number, PaletteEntry>,
@@ -142,7 +183,8 @@ function getPanelConfig(
         isDark: false,
         cardHex: getHex(palette, 25),
         elevatedHex: getHex(palette, 0),
-        inputHoverHex: getHex(palette, 400),
+        inputHex: getHex(palette, INPUT_STEPS.light.rest),
+        inputHoverHex: getHex(palette, INPUT_STEPS.light.hover),
         mutedHex: getHex(palette, 75),
         mutedFgHex: getHex(palette, 700),
         borderHex: getHex(palette, 300),
@@ -156,7 +198,8 @@ function getPanelConfig(
         isDark: true,
         cardHex: getHex(palette, 825),
         elevatedHex: getHex(palette, 800),
-        inputHoverHex: getHex(palette, 500),
+        inputHex: getHex(palette, INPUT_STEPS.dark.rest),
+        inputHoverHex: getHex(palette, INPUT_STEPS.dark.hover),
         mutedHex: getHex(palette, 850),
         mutedFgHex: getHex(palette, 300),
         borderHex: getHex(palette, 600),
@@ -170,7 +213,8 @@ function getPanelConfig(
         isDark: false,
         cardHex: '#FFFFFF',
         elevatedHex: '#FFFFFF',
-        inputHoverHex: getHex(neutral, 500),
+        inputHex: getHex(neutral, 500),
+        inputHoverHex: getHex(neutral, 600),
         mutedHex: getHex(neutral, 200),
         mutedFgHex: getHex(neutral, 700),
         borderHex: getHex(neutral, 400),
@@ -184,7 +228,8 @@ function getPanelConfig(
         isDark: true,
         cardHex: getHex(neutral, 950),
         elevatedHex: getHex(neutral, 950),
-        inputHoverHex: getHex(neutral, 400),
+        inputHex: getHex(neutral, 300),
+        inputHoverHex: getHex(neutral, 200),
         mutedHex: getHex(neutral, 700),
         mutedFgHex: getHex(neutral, 300),
         borderHex: getHex(neutral, 500),
@@ -249,7 +294,7 @@ export function SurfacePanel({
   shape,
 }: SurfacePanelProps) {
   const config = getPanelConfig(panelType, palette, neutral);
-  const { label, bgHex, textHex, isDark, cardHex, elevatedHex, inputHoverHex, mutedFgHex, borderHex, borderMutedHex } = config;
+  const { label, bgHex, textHex, isDark, cardHex, elevatedHex, inputHex, inputHoverHex, mutedFgHex, borderHex, borderMutedHex } = config;
 
   const bw = shapeTokens?.borderEnabled !== false ? (shapeTokens?.borderWidth ?? 1) : 0;
   const br = shapeTokens?.borderRadius ?? 8;
@@ -501,7 +546,7 @@ export function SurfacePanel({
               placeholder="name@company.com"
               bgHex={elevatedHex}
               textHex={textHex}
-              borderHex={borderHex}
+              borderHex={inputHex}
               hoverBorderHex={inputHoverHex}
               focusBorderHex={primaryBg}
               ringHex={primaryBg}
@@ -511,6 +556,27 @@ export function SurfacePanel({
               ringWidth={ringWidth}
               ringOffset={ringOffset}
             />
+            <div className="flex items-center justify-between gap-3 pt-1">
+              <label className="flex items-center gap-2 text-caption cursor-pointer" style={{ color: textHex }}>
+                <PreviewCheckbox
+                  bgHex={elevatedHex}
+                  borderHex={inputHex}
+                  hoverBorderHex={inputHoverHex}
+                  checkedBgHex={primaryBg}
+                  checkedFgHex={primaryFg}
+                  borderWidth={bw || 1}
+                  radius={Math.min(4, br)}
+                />
+                Send a copy to me
+              </label>
+              <button
+                type="button"
+                className="px-3 py-1.5 text-caption font-medium cursor-pointer shrink-0"
+                style={{ color: textHex, border: `${bw || 1}px solid ${borderHex}`, borderRadius: innerRadius }}
+              >
+                Copy link
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">

@@ -20,7 +20,7 @@ export function BorderControls() {
       {borderEnabled && (
         <div className="space-y-1">
           <span className="text-caption font-medium text-muted-foreground">Width</span>
-          <div className="flex items-center rounded-md border border-input w-fit">
+          <div className="flex items-center rounded-md border border-border w-fit">
             {WIDTHS.map((w) => (
               <button
                 key={w}

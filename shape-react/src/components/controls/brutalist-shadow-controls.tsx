@@ -19,7 +19,7 @@ function NumInput({
   suffix?: string;
 }) {
   return (
-    <label className="inline-flex items-center gap-0.5 text-caption font-mono rounded px-1.5 py-0.5 border border-border/50 bg-muted/30 hover:border-border hover:bg-muted/60 focus-within:border-foreground/60 focus-within:bg-muted/60 transition-colors cursor-text">
+    <label className="inline-flex items-center gap-0.5 text-caption font-mono rounded px-1.5 py-0.5 border border-input bg-elevated hover:border-input-hover focus-within:border-foreground transition-colors cursor-text">
       <input
         type="number"
         value={Number.isFinite(value) ? value : ''}
@@ -60,7 +60,7 @@ export function BrutalistShadowControls() {
           {/* Variant */}
           <div className="space-y-1">
             <span className="text-caption font-medium text-muted-foreground">Variant</span>
-            <div className="flex w-full rounded-md border border-input overflow-hidden">
+            <div className="flex w-full rounded-md border border-border overflow-hidden">
               {(['outlined', 'solid'] as const).map((v) => (
                 <button
                   key={v}
@@ -68,7 +68,7 @@ export function BrutalistShadowControls() {
                   onClick={() => setBrutalistVariant(v)}
                   className={cn(
                     'flex-1 px-2.5 py-1 text-caption font-medium transition-colors cursor-pointer capitalize',
-                    'border-r border-input last:border-r-0',
+                    'border-r border-border last:border-r-0',
                     brutalistVariant === v
                       ? 'bg-primary text-primary-foreground'
                       : 'hover:bg-muted',

@@ -258,7 +258,7 @@ All tools export production-ready code. Copy and paste into your project:
 3. **Design Tokens (JSON)** — W3C Design Tokens Community Group format with `$type` and `$value`.
    Import into Figma, Style Dictionary, or any token pipeline.
 
-4. **LLM Briefing (Markdown)** — a usage guide for AI code generation: token tables, seed colors, and rules (e.g. form controls use `--input`, pair every background token with its `*-foreground`).
+4. **LLM Briefing (Markdown)** — a usage guide for AI code generation: token tables, seed colors, and rules (e.g. fields, checkboxes and radio buttons use `--input`, outline buttons use `--border`, pair every background token with its `*-foreground`).
 
 5. **Fontshare Embed** (Type tool only) — `<link>` tag to load the selected fonts from Fontshare CDN.
 

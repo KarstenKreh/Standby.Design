@@ -2,6 +2,7 @@
 // Shared between shape-react, system-react, color-react for coherent previews.
 
 import type { PaletteEntry, Step } from './palette';
+import { INPUT_STEPS } from './input-steps';
 import { contrastRatio, invertHex } from './color-math';
 import { fillForegroundHex } from './color-code-export';
 import type { ThemePalettes } from './theme-palettes';
@@ -21,6 +22,7 @@ export interface SurfaceColors {
   destructiveFg: string;
   border: string;
   borderMuted: string;
+  input: string;
   text: string;
   textMuted: string;
   primary: string;
@@ -86,6 +88,7 @@ export function deriveSurface(
       muted: isNeomorph ? monoBg : step(surface, 850),
       border: step(surface, 600),
       borderMuted: step(surface, 700),
+      input: step(surface, INPUT_STEPS.dark.rest),
       text: step(surface, 25),
       textMuted: step(surface, 300),
     };
@@ -101,6 +104,7 @@ export function deriveSurface(
     muted: isNeomorph ? monoBg : step(surface, 75),
     border: step(surface, 300),
     borderMuted: step(surface, 200),
+    input: step(surface, INPUT_STEPS.light.rest),
     text: step(surface, 975),
     textMuted: step(surface, 700),
   };

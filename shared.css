@@ -58,6 +58,8 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-elevated-foreground: var(--elevated-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -73,6 +75,7 @@
   --color-border: var(--border);
   --color-border-muted: var(--border-muted);
   --color-input: var(--input);
+  --color-input-hover: var(--input-hover);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -341,6 +344,9 @@
   /* Card */
   --card: var(--color-surface-25);
   --card-foreground: var(--color-surface-975);
+  /* Elevated */
+  --elevated: var(--color-surface-0);
+  --elevated-foreground: var(--color-surface-975);
   /* Popover */
   --popover: var(--color-surface-25);
   --popover-foreground: var(--color-surface-975);
@@ -365,7 +371,8 @@
   /* Border / Input / Ring */
   --border: var(--color-surface-300);
   --border-muted: var(--color-surface-200);
-  --input: var(--color-surface-300);
+  --input: var(--color-surface-400);
+  --input-hover: var(--color-surface-500);
   --ring: var(--color-surface-400);
   /* Shadows */
   --shadow-xs: 0 0.247rem 0.371rem oklch(0.05 0.01 89.88 / 0.052), 0 0.618rem 1.236rem oklch(0.05 0.01 89.88 / 0.078);
@@ -427,6 +434,9 @@
   /* Card */
   --card: var(--color-surface-825);
   --card-foreground: var(--color-surface-25);
+  /* Elevated */
+  --elevated: var(--color-surface-800);
+  --elevated-foreground: var(--color-surface-25);
   /* Popover */
   --popover: var(--color-surface-800);
   --popover-foreground: var(--color-surface-25);
@@ -451,7 +461,8 @@
   /* Border / Input / Ring */
   --border: var(--color-surface-600);
   --border-muted: var(--color-surface-700);
-  --input: var(--color-surface-700);
+  --input: var(--color-surface-400);
+  --input-hover: var(--color-surface-300);
   --ring: var(--color-surface-500);
   /* Shadows */
   --shadow-xs: 0 0.247rem 0.371rem oklch(0.02 0.005 89.88 / 0.104), 0 0.618rem 1.236rem oklch(0.02 0.005 89.88 / 0.156);

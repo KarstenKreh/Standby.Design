@@ -3,6 +3,7 @@ import { decodeState as decodeColorState, DEFAULT_COLOR_STATE } from '@core/url-
 import { decodeShapeOrDefault, type RingStyle } from '@core/url-state/shape';
 import { buildThemePalettes } from '@core/theme-palettes';
 import type { PaletteEntry, Step } from '@core/palette';
+import { INPUT_STEPS } from '@core/input-steps';
 import { contrastRatio } from '@core/color-math';
 import { stateLadder, stepLadder, type Ladder, type StateToken } from '@core/state-ladder';
 
@@ -35,10 +36,10 @@ function entryHex(pal: PaletteEntry[], step: Step): string {
   return pal.find(e => e.step === step)?.hex ?? '#888888';
 }
 
-function borderLadder(surface: PaletteEntry[], step: Step, isDark: boolean): Ladder {
-  const strongerStep: Step = isDark ? 500 : 400;
+function borderLadder(surface: PaletteEntry[], isDark: boolean): Ladder {
+  const { rest, hover } = INPUT_STEPS[isDark ? 'dark' : 'light'];
   const token = (s: Step): StateToken => ({ hex: entryHex(surface, s), label: `surface · ${s}`, step: s });
-  return { rest: token(step), hover: token(strongerStep), pressed: token(strongerStep), reversed: false };
+  return { rest: token(rest), hover: token(hover), pressed: token(hover), reversed: false };
 }
 
 function pickFg(bgHex: string, a: string, b: string): string {
@@ -55,7 +56,6 @@ export function buildRoleTheme(segments: Segments, isDark = true): RoleTheme {
   const brandStep: Step = isDark ? 400 : 600;
   const errorStep: Step = isDark ? 400 : 600;
   const trackStep: Step = isDark ? 700 : 300;
-  const fieldStep: Step = isDark ? 700 : 300;
   const navRowStep: Step = isDark ? 825 : 25;
   const navCurrentStep: Step = isDark ? 800 : 100;
 
@@ -87,7 +87,7 @@ export function buildRoleTheme(segments: Segments, isDark = true): RoleTheme {
     navCurrent: stepLadder(brand, 'brand', navCurrentStep),
     navMarker: brandLadder.rest,
     field: {
-      rest: borderLadder(surface, fieldStep, isDark),
+      rest: borderLadder(surface, isDark),
       focusBorder: brandLadder.rest,
       invalid: { hex: errorRest, label: color.errorPin ? 'pinned error' : `error · ${errorStep}`, step: color.errorPin ? null : errorStep },
     },

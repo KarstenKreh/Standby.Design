@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { PaletteEntry } from '@core/palette';
+import { INPUT_STEPS } from '@core/input-steps';
 import type { ThemePalettes as PaletteResult } from '@core/theme-palettes';
 
 /* ─── helpers ─── */
@@ -55,6 +56,14 @@ function buildRoles(palette: PaletteResult): ColorRole[] {
     description: 'Page and card backgrounds in dark mode.',
     hex: surfaceDarkHex,
     fg: fgFor(surfaceDarkHex),
+  });
+
+  const inputHex = p(palette.surface, INPUT_STEPS.light.rest);
+  roles.push({
+    label: 'Input',
+    description: 'Borders of fields, checkboxes, and radio buttons. Outline buttons use Border.',
+    hex: inputHex,
+    fg: fgFor(inputHex),
   });
 
   const gripHex = p(palette.surface, 400);
